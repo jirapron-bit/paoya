@@ -73,6 +73,7 @@ function App() {
   const [resetToken, setResetToken] = useState(urlReset || '');
   const [medicineId, setMedicineId] = useState(null);
   const [prevScreen, setPrevScreen] = useState('home');
+  const [prevParams, setPrevParams] = useState({}); // กดย้อนกลับจากหน้ายา → กลับไปหน้าเดิม (เช่น แท็บยาประจำ)
   const [searchState, setSearchState] = useState({ query: '', category: '' });
   const [chat, setChat] = useState({ open: false, initialText: '', key: 0 });
   const [chatMessages, setChatMessages] = useState([CHAT_WELCOME]);
@@ -130,8 +131,8 @@ function App() {
     go('welcome');
   };
 
-  const openMedicine = (m, { replace = false } = {}) => {
-    if (!replace && screen !== 'med_detail') setPrevScreen(screen);
+  const openMedicine = (m, { replace = false, backParams = {} } = {}) => {
+    if (!replace && screen !== 'med_detail') { setPrevScreen(screen); setPrevParams(backParams); }
     setMedicineId(m.id);
     go('med_detail');
   };
@@ -173,9 +174,9 @@ function App() {
               <HomeScreen user={user} go={go} openMedicine={openMedicine} searchState={searchState} setSearchState={setSearchState} />
             )}
             {screen === 'med_detail' && medicineId && (
-              <MedicineDetailScreen key={medicineId} medicineId={medicineId} goBack={() => go(prevScreen)} openMedicine={openMedicine} askAI={askAI} />
+              <MedicineDetailScreen key={medicineId} medicineId={medicineId} goBack={() => go(prevScreen, prevParams)} openMedicine={openMedicine} askAI={askAI} />
             )}
-            {screen === 'mymeds' && <MyMedsScreen user={user} go={go} initialTab={screenParams.tab} />}
+            {screen === 'mymeds' && <MyMedsScreen user={user} go={go} initialTab={screenParams.tab} openMedicine={openMedicine} />}
             {screen === 'scan' && <ScanScreen openMedicine={openMedicine} isActive={screen === 'scan'} askAI={askAI} />}
             {screen === 'pharmacy' && <PharmacyScreen go={go} />}
             {screen === 'settings' && <SettingsScreen user={user} setUser={setUser} go={go} onLogout={logout} />}

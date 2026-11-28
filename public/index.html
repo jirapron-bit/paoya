@@ -59,7 +59,21 @@
     // ลงทะเบียน service worker (ต้องเปิดผ่าน https หรือ localhost)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('/sw.js').catch(function (err) { console.warn('SW:', err); });
+        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (reg) {
+          // แอปที่ติดตั้งบนมือถือไม่ค่อยโหลดหน้าใหม่เอง: เช็กอัปเดตทุกครั้งที่กลับมาเปิดแอป
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') reg.update().catch(function () {});
+          });
+        }).catch(function (err) { console.warn('SW:', err); });
+        // มีเวอร์ชันใหม่มาแทนที่ → โหลดหน้าใหม่ 1 ครั้ง ให้เห็นของใหม่ทันที
+        var hadController = !!navigator.serviceWorker.controller;
+        var reloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!hadController) { hadController = true; return; } // ติดตั้งครั้งแรก ไม่ต้องโหลดซ้ำ
+          if (reloaded) return;
+          reloaded = true;
+          location.reload();
+        });
       });
     }
     // เก็บสัญญาณ "ติดตั้งแอป" ของ Android/Chrome ไว้ให้ปุ่มในหน้าตั้งค่าใช้

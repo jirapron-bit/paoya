@@ -3,7 +3,7 @@
 // - ไฟล์หน้าเว็บของเรา: ดึงจากเซิร์ฟเวอร์ก่อน ถ้าเน็ตหลุดค่อยใช้ของในแคช (อัปเดตแล้วเห็นของใหม่ทันที)
 // - ไลบรารีจาก CDN (React, Tailwind, ฟอนต์): ใช้ของในแคชก่อน เพราะเวอร์ชันไม่เปลี่ยน
 // เมื่อแก้ไฟล์ในรายการ APP_SHELL ให้เพิ่มเลข VERSION เพื่อล้างแคชเก่า
-const VERSION = 'paoya-v5';
+const VERSION = 'paoya-v6';
 const SHELL_CACHE = `${VERSION}-shell`;
 const CDN_CACHE = `${VERSION}-cdn`;
 
@@ -36,7 +36,7 @@ const CDN_HOSTS = ['unpkg.com', 'cdn.tailwindcss.com', 'fonts.googleapis.com', '
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => cache.addAll(APP_SHELL.map((u) => new Request(u, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -52,7 +52,9 @@ self.addEventListener('activate', (event) => {
 async function networkFirst(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await fetch(request);
+    // cache: 'no-store' = ข้ามแคชของเบราว์เซอร์ด้วย ให้ได้ไฟล์ล่าสุดจากเซิร์ฟเวอร์จริง ๆ
+    // (แอปที่ติดตั้งบน iPhone มักค้างไฟล์เก่าไว้ ถ้าไม่บังคับแบบนี้)
+    const response = await fetch(request, { cache: 'no-store' });
     if (response.ok) cache.put(request, response.clone());
     return response;
   } catch {

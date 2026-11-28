@@ -89,19 +89,32 @@ ${userContext(req.userId)}`;
 });
 
 // จับคู่ข้อความกับชื่อยาในฐานข้อมูล
+// ชื่อเรียกอื่นของยา (ชื่อ US/ชื่อเก่า → ชื่อที่ใช้ในบัญชียาหลัก)
+const NAME_SYNONYMS = {
+  acetaminophen: 'paracetamol', albuterol: 'salbutamol', amoxycillin: 'amoxicillin', frusemide: 'furosemide',
+  adrenaline: 'epinephrine', noradrenaline: 'norepinephrine', chlorphenamine: 'chlorpheniramine', lignocaine: 'lidocaine',
+  cephalexin: 'cefalexin', acetylsalicylic: 'aspirin', glyburide: 'glibenclamide', cyclosporin: 'ciclosporin', rifampin: 'rifampicin',
+};
+const COMMON_FIRST_WORDS = new Set(['oral', 'sodium', 'potassium', 'calcium', 'magnesium', 'water', 'aluminium', 'zinc', 'ferrous',
+  'human', 'normal', 'dextrose', 'glucose', 'vitamin', 'compound', 'concentrated', 'sterile', 'purified', 'activated']);
+const nameWords = (s) => [...new Set(String(s).toLowerCase().split(/[^a-z0-9-]+/).filter((w) => w.length >= 4).map((w) => NAME_SYNONYMS[w] || w))];
+
+// หายาในบัญชียาหลักจากข้อความ: ต้องเจอคำแรกของชื่อยาครบทั้งคำ แล้วเรียงตามจำนวนคำที่ตรง
+// เช่น "Amoxicillin 500 mg" → Amoxicillin ธรรมดาก่อน Amoxicillin + Clavulanate
 function findMedicinesInText(text, limit = 5) {
-  const words = [...new Set(String(text).toLowerCase().match(/[a-z][a-z-]{3,}/g) || [])];
-  if (!words.length) return [];
+  const tokens = new Set(nameWords(text));
+  if (!tokens.size) return [];
   const names = db.prepare('SELECT MIN(id) AS id, generic_name FROM medicines GROUP BY generic_name').all();
-  const hits = [];
+  const scored = [];
   for (const n of names) {
-    const first = n.generic_name.toLowerCase().split(/[\s(,]/)[0];
-    if (first.length >= 4 && words.some((w) => w === first || (w.length >= 5 && first.startsWith(w)))) {
-      hits.push(n.id);
-      if (hits.length >= limit) break;
-    }
+    const words = nameWords(n.generic_name);
+    if (!words.length || !tokens.has(words[0])) continue;
+    const hit = words.filter((w) => tokens.has(w)).length;
+    if (COMMON_FIRST_WORDS.has(words[0]) && (words.length < 2 || hit < words.length)) continue; // เช่น เจอแค่ "sodium" ไม่นับ ต้องเจอครบทุกคำ
+    scored.push({ id: n.id, score: hit * 10 - (words.length - hit) });
   }
-  return hits.map((id) => toMedicine(db.prepare('SELECT * FROM medicines WHERE id = ?').get(id)));
+  scored.sort((x, y) => y.score - x.score);
+  return scored.slice(0, limit).map((h) => toMedicine(db.prepare('SELECT * FROM medicines WHERE id = ?').get(h.id)));
 }
 
 // POST /api/ai/scan  { image: 'base64 jpeg (ไม่มี prefix)', ocrText: 'ข้อความที่ OCR อ่านได้' }
@@ -167,12 +180,33 @@ router.post('/scan', scanLimit, async (req, res) => {
     result.usedFor = ''; result.howToUse = ''; result.sideEffects = ''; result.cautions = '';
   }
 
-  const matches = findMedicinesInText(`${result.drugName} ${ocrText}`);
+  // จับคู่จากชื่อที่ AI อ่านได้ก่อน (แม่นกว่า) ถ้าไม่เจอค่อยใช้ข้อความจาก OCR
+  const byName = result.drugName ? findMedicinesInText(result.drugName) : [];
+  const matches = byName.length ? byName : findMedicinesInText(`${result.drugName} ${ocrText}`);
   const allergies = db.prepare('SELECT * FROM allergies WHERE user_id = ?').all(req.userId);
   const allergyWarnings = result.drugName
     ? allergyMatches(allergies, result.drugName).map((a) => ({ drugName: a.drug_name, symptom: a.symptom, severity: a.severity }))
     : [];
   res.json({ mode: 'ai', result, matches, allergyWarnings, disclaimer: DISCLAIMER });
+});
+
+// ชื่อที่คนทั่วไปเรียก สำหรับรายการยาประจำ: GET /api/ai/common-names?names=Paracetamol|Cetirizine
+// - หายาในบัญชียาหลักที่ตรงกับชื่อที่ผู้ใช้พิมพ์ (ไว้กดไปหน้ารายละเอียดยา)
+// - ดึงชื่อเรียกทั่วไปจากข้อมูล AI ที่เคยสรุปเก็บไว้แล้วเท่านั้น (ไม่เรียก AI ใหม่ ไม่เปลืองโควตา)
+router.get('/common-names', (req, res) => {
+  const names = String(req.query.names || '').split('|').map((n) => n.trim()).filter(Boolean).slice(0, 50);
+  const items = {};
+  for (const name of names) {
+    const exact = db.prepare('SELECT id, generic_name FROM medicines WHERE lower(generic_name) = lower(?) ORDER BY id LIMIT 1').get(name);
+    const med = exact || (() => { const m = findMedicinesInText(name, 1)[0]; return m && { id: m.id, generic_name: m.genericName }; })();
+    if (!med) { items[name] = { medicineId: null, commonName: '', genericName: '' }; continue; }
+    const prefix = `${med.generic_name.toLowerCase()}|`;
+    const rows = db.prepare("SELECT data FROM medicine_ai_info WHERE substr(cache_key, 1, ?) = ? AND cache_key LIKE '%|v3'").all(prefix.length, prefix);
+    let info = null;
+    for (const r of rows) { const d = parseJSON(r.data, null); if (d?.commonName) { info = d; break; } }
+    items[name] = { medicineId: med.id, genericName: med.generic_name, commonName: info?.commonName || info?.thaiName || '', thaiName: info?.thaiName || '' };
+  }
+  res.json({ items });
 });
 
 // สรุปข้อมูลการใช้ยาด้วย AI สำหรับหน้ารายละเอียดยา: GET /api/ai/medicine-info/:id

@@ -27,23 +27,141 @@ function canvasFrom(source, maxSize = 1280) {
   return c;
 }
 
-// หาชื่อยาจากข้อความที่กล้องอ่านได้: ต้องเจอชื่อหลักครบทั้งคำ (ไม่ใช่แค่ขึ้นต้นเหมือน)
-// ถ้าเจอหลายตัว เลือกตัวที่คำในชื่อตรงกับข้อความมากที่สุด เช่น "Amoxicillin" ธรรมดา ไม่ใช่ "Amoxicillin + Clavulanate"
-const escapeRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-function matchNames(text, names) {
-  const lower = ` ${text.toLowerCase()} `;
-  const hasWord = (w) => new RegExp(`(^|[^a-z])${escapeRe(w)}([^a-z]|$)`).test(lower);
-  let best = null;
-  let bestScore = 0;
-  for (const n of names) {
-    const words = [...new Set(n.name.toLowerCase().split(/[^a-z0-9-]+/).filter((w) => w.length >= 4))];
-    if (!words.length || !hasWord(words[0])) continue;
-    const hit = words.filter(hasWord).length;
-    const score = hit * 10 - (words.length - hit); // คำตรงมาก = ดี, คำเกินที่ไม่เจอ = หักคะแนน
-    if (score > bestScore) { best = n; bestScore = score; }
+// ---------- จับคู่ชื่อยาแบบฉลาด ----------
+// - ทนตัวอักษรที่กล้องอ่านเพี้ยนได้ (เช่น Paracetam0l, Amoxicilin) ด้วยการเทียบความใกล้เคียงของคำ
+// - รู้จักชื่อเรียกอื่นของยา (เช่น Acetaminophen = Paracetamol, Albuterol = Salbutamol)
+// - ถ้าเจอหลายตัว เลือกตัวที่คำตรงมากที่สุด เช่น "Amoxicillin" ธรรมดา ไม่ใช่ "Amoxicillin + Clavulanate"
+const NAME_SYNONYMS = {
+  acetaminophen: 'paracetamol', apap: 'paracetamol', albuterol: 'salbutamol', amoxycillin: 'amoxicillin',
+  frusemide: 'furosemide', adrenaline: 'epinephrine', noradrenaline: 'norepinephrine', chlorphenamine: 'chlorpheniramine',
+  lignocaine: 'lidocaine', cephalexin: 'cefalexin', acetylsalicylic: 'aspirin', glyburide: 'glibenclamide',
+  cyclosporin: 'ciclosporin', rifampin: 'rifampicin', levothyroxin: 'levothyroxine', dimenhydrinat: 'dimenhydrinate',
+};
+// ตัวเลขที่ OCR มักอ่านสลับกับตัวอักษร
+const OCR_FIX = { 0: 'o', 1: 'l', 5: 's', 8: 'b', 6: 'g' };
+function ocrTokens(text) {
+  const raw = String(text || '').toLowerCase().match(/[a-z0-9]{3,}/g) || [];
+  const out = new Set();
+  for (let t of raw) {
+    const digits = (t.match(/\d/g) || []).length;
+    if (digits === t.length) continue; // ตัวเลขล้วน เช่น 500
+    if (digits && digits <= 2 && t.length >= 5) t = t.replace(/\d/g, (d) => OCR_FIX[d] || d);
+    if (/\d/.test(t)) continue;        // ยังมีตัวเลข เช่น 500mg
+    out.add(NAME_SYNONYMS[t] || t);
+  }
+  return [...out];
+}
+function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < rowMin) rowMin = cur[j];
+    }
+    if (rowMin > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// คะแนนความตรงของคำหนึ่งคำ: ตรงเป๊ะ 10, ใกล้เคียง 7, ไม่ตรง 0
+function wordScore(word, tokens) {
+  let best = 0;
+  for (const t of tokens) {
+    if (t === word) return 10;
+    if (word.length < 5 || t.length < 5 || t[0] !== word[0]) continue;
+    const allowed = word.length >= 8 ? 2 : 1;
+    if (editDistance(t, word, allowed) <= allowed) best = 7;
   }
   return best;
 }
+function buildNameIndex(names) {
+  return names.map((n) => ({
+    item: n,
+    words: [...new Set(n.name.toLowerCase().split(/[^a-z0-9-]+/).filter((w) => w.length >= 4).map((w) => NAME_SYNONYMS[w] || w))],
+  })).filter((n) => n.words.length);
+}
+// คำที่พบบนฉลากยาแทบทุกกล่อง ถ้าชื่อยาขึ้นต้นด้วยคำเหล่านี้ ต้องเจอคำอื่นในชื่อด้วย ไม่งั้นจะจับคู่มั่ว
+// (เช่น เห็นคำว่า "oral" หรือ "sodium" บนกล่อง ไม่ได้แปลว่าเป็นยา ORS หรือ Sodium phosphates)
+const COMMON_FIRST_WORDS = new Set(['oral', 'sodium', 'potassium', 'calcium', 'magnesium', 'water', 'aluminium', 'zinc', 'ferrous',
+  'human', 'normal', 'dextrose', 'glucose', 'vitamin', 'compound', 'concentrated', 'sterile', 'purified', 'activated']);
+function matchNames(text, index) {
+  const tokens = ocrTokens(text);
+  if (!tokens.length) return null;
+  let best = null;
+  let bestScore = 0;
+  for (const n of index) {
+    const first = wordScore(n.words[0], tokens);
+    if (!first) continue;
+    let score = first;
+    let hits = 1;
+    for (const w of n.words.slice(1)) {
+      const ws = wordScore(w, tokens);
+      if (ws) hits += 1;
+      score += ws || -1; // คำที่ไม่เจอ หักคะแนน
+    }
+    if (COMMON_FIRST_WORDS.has(n.words[0]) && (n.words.length < 2 || hits < n.words.length)) continue; // ต้องเจอครบทุกคำ
+    if (score > bestScore) { best = n.item; bestScore = score; }
+  }
+  return best;
+}
+
+// ตัดเฉพาะส่วนในกรอบสแกน (ขยายขอบนิดหน่อย) + ขยายภาพ + ทำเป็นขาวดำเพิ่มความคมชัด ให้ OCR อ่านง่ายขึ้น
+function cropGuideArea(video, { gray = true, width = 1100 } = {}) {
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
+  const cw = video.clientWidth || vw;
+  const ch = video.clientHeight || vh;
+  const s = Math.max(cw / vw, ch / vh);           // วิดีโอแสดงแบบ object-cover
+  const offX = (cw - vw * s) / 2;
+  const offY = (ch - vh * s) / 2;
+  const box = { x: cw * 0.04, y: ch * 0.11, w: cw * 0.92, h: ch * 0.48 }; // กรอบเหลือง (left 9% top 15% กว้าง 82% สูง 40%) + ขอบเผื่อ
+  const sx = Math.max(0, (box.x - offX) / s);
+  const sy = Math.max(0, (box.y - offY) / s);
+  const sw = Math.min(vw - sx, box.w / s);
+  const sh = Math.min(vh - sy, box.h / s);
+  const scale = Math.min(2.5, width / sw);
+  const c = document.createElement('canvas');
+  c.width = Math.round(sw * scale);
+  c.height = Math.round(sh * scale);
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  if (gray) {
+    const img = g.getImageData(0, 0, c.width, c.height);
+    const d = img.data;
+    let lo = 255;
+    let hi = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
+      d[i] = v;
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+    }
+    const range = Math.max(40, hi - lo);
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.max(0, Math.min(255, ((d[i] - lo) * 255) / range));
+      d[i] = d[i + 1] = d[i + 2] = v;
+    }
+    g.putImageData(img, 0, 0);
+  }
+  // แปลงตำแหน่งในภาพที่ตัด กลับเป็น % บนหน้าจอ (ไว้วาดกรอบเหลืองรอบคำ)
+  const toScreen = (bb) => ({
+    x: ((offX + (sx + bb.x0 / scale) * s) / cw) * 100,
+    y: ((offY + (sy + bb.y0 / scale) * s) / ch) * 100,
+    w: (((bb.x1 - bb.x0) / scale) * s / cw) * 100,
+    h: (((bb.y1 - bb.y0) / scale) * s / ch) * 100,
+  });
+  return { canvas: c, toScreen };
+}
+
+// ไอคอนไฟฉาย (Lucide)
+if (window.PAOYA_ICONS && !window.PAOYA_ICONS.flashlight) {
+  window.PAOYA_ICONS.flashlight = [['path', { d: 'M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z' }], ['line', { x1: '6', x2: '18', y1: '6', y2: '6' }], ['line', { x1: '12', x2: '12', y1: '12', y2: '12' }]];
+}
+const AI_ASSIST_EVERY_MS = 8000; // ให้ AI ช่วยอ่านได้ไม่ถี่กว่านี้
+const AI_ASSIST_MAX = 5;         // ต่อการเปิดหน้าสแกนหนึ่งครั้ง (ประหยัดโควตา)
 
 // กันเปิดหน้ายาตัวเดิมซ้ำทันทีหลังกดย้อนกลับมาที่หน้าสแกน
 const AUTO_OPEN_COOLDOWN_MS = 30 * 1000;
@@ -95,6 +213,13 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
   const names = useApi('/medicines/names');
   const status = useApi('/ai/status');
   const nameList = names.data?.items || [];
+  const nameIndex = useMemo(() => buildNameIndex(nameList), [nameList]);
+  const aiEnabled = !!status.data?.enabled;
+  const streamRef = useRef(null);
+  const [torch, setTorch] = useState({ supported: false, on: false });
+  const [hint, setHint] = useState('');
+  const [aiAssist, setAiAssist] = useState({ busy: false, found: null }); // AI ช่วยอ่านอัตโนมัติ
+  const assist = useRef({ last: 0, count: 0, off: false });
 
   // เปิดกล้อง
   useEffect(() => {
@@ -104,20 +229,71 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
     (async () => {
       if (!navigator.mediaDevices?.getUserMedia) { setHasCamera(false); return; }
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
       } catch {
         try { stream = await navigator.mediaDevices.getUserMedia({ video: true }); } catch { stream = null; }
       }
       if (cancelled) { stream && stream.getTracks().forEach((t) => t.stop()); return; }
       if (stream && videoRef.current) {
         videoRef.current.srcObject = stream;
+        streamRef.current = stream;
         setHasCamera(true);
+        try {
+          const caps = stream.getVideoTracks()[0]?.getCapabilities?.() || {};
+          setTorch({ supported: !!caps.torch, on: false });
+          // ให้กล้องโฟกัสอัตโนมัติต่อเนื่อง (ถ้ารองรับ) ตัวหนังสือจะคมขึ้น
+          if (caps.focusMode?.includes?.('continuous')) await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+        } catch { /* ไม่รองรับ */ }
       } else {
         setHasCamera(false);
       }
     })();
-    return () => { cancelled = true; stream && stream.getTracks().forEach((t) => t.stop()); };
+    return () => { cancelled = true; streamRef.current = null; stream && stream.getTracks().forEach((t) => t.stop()); };
   }, [step, isActive]);
+
+  // เข้าหน้าสแกนใหม่ทุกครั้ง: เริ่มนับโควตา AI ช่วยอ่านใหม่
+  useEffect(() => {
+    if (!isActive) return;
+    assist.current = { last: 0, count: 0, off: false };
+    setAiAssist({ busy: false, found: null });
+    setHint('');
+  }, [isActive]);
+
+  const toggleTorch = async () => {
+    const track = streamRef.current?.getVideoTracks()[0];
+    if (!track) return;
+    try {
+      await track.applyConstraints({ advanced: [{ torch: !torch.on }] });
+      setTorch((t) => ({ ...t, on: !t.on }));
+    } catch { toast('เปิดไฟฉายไม่ได้ในเครื่องนี้', 'error'); }
+  };
+
+  // ให้ AI ช่วยอ่านภาพอัตโนมัติ เมื่อกล้องเห็นตัวหนังสือแต่ยังจับคู่ชื่อยาไม่ได้ (เช่น ชื่อการค้า ตัวอักษรไทย ตัวหนังสือเล็ก)
+  const runAiAssist = async (video, ocrText) => {
+    const a = assist.current;
+    if (!aiEnabled || a.off || a.count >= AI_ASSIST_MAX || Date.now() - a.last < AI_ASSIST_EVERY_MS) return;
+    a.last = Date.now();
+    a.count += 1;
+    setAiAssist({ busy: true, found: null });
+    try {
+      const image = cropGuideArea(video, { gray: false, width: 1024 }).canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+      const res = await api.post('/ai/scan', { image, ocrText });
+      const r = res.result || {};
+      const med = res.matches?.[0];
+      if (med && r.confidence !== 'low' && !ignored.current.has(med.id) && !recentlyAutoOpened(med.id)) {
+        setAiAssist({ busy: false, found: null });
+        setLiveMatch({ id: med.id, name: med.genericName });
+        setAutoOpen((cur) => cur || { id: med.id, name: med.genericName, viaAI: true });
+      } else if (r.drugName && r.confidence !== 'low') {
+        setAiAssist({ busy: false, found: res }); // ยานอกบัญชียาหลัก: ให้กดดูผลจาก AI เอง
+      } else {
+        setAiAssist({ busy: false, found: null });
+      }
+    } catch {
+      a.off = true; // เช่น โควตาเต็ม: หยุดช่วยอ่านในรอบนี้ ผู้ใช้ยังกดปุ่มเองได้
+      setAiAssist({ busy: false, found: null });
+    }
+  };
 
   // อ่านตัวหนังสือจากกล้องเป็นระยะ
   useEffect(() => {
@@ -125,10 +301,13 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
     let cancelled = false;
     let worker = null;
     let misses = 0;
+    const recent = [];
     (async () => {
       try {
         const T = await loadTesseract();
         worker = await T.createWorker('eng');
+        // โหมดอ่านตัวหนังสือกระจัดกระจาย เหมาะกับกล่อง/แผงยาที่มีข้อความหลายจุด
+        try { await worker.setParameters({ tessedit_pageseg_mode: '11' }); } catch { /* ใช้ค่าเริ่มต้น */ }
       } catch (err) {
         setOcrError(err.message);
         return;
@@ -138,24 +317,23 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
         if (video && video.readyState === 4) {
           setOcrBusy(true);
           try {
-            const canvas = canvasFrom(video, 640);
+            const { canvas, toScreen } = cropGuideArea(video);
             const { data } = await worker.recognize(canvas);
             if (cancelled) break;
             const words = (data.words || [])
-              .filter((w) => w.confidence > 55 && w.text.trim().length >= 2)
-              .map((w) => ({
-                text: w.text.trim(),
-                x: (w.bbox.x0 / canvas.width) * 100,
-                y: (w.bbox.y0 / canvas.height) * 100,
-                w: ((w.bbox.x1 - w.bbox.x0) / canvas.width) * 100,
-                h: ((w.bbox.y1 - w.bbox.y0) / canvas.height) * 100,
-              }));
+              .filter((w) => w.confidence > 45 && /[a-z]{2,}/i.test(w.text))
+              .map((w) => ({ text: w.text.trim(), ...toScreen(w.bbox) }));
             setBlocks(words);
             const text = words.map((w) => w.text).join(' ');
             setRawText(text);
-            const found = text.length >= 3 ? matchNames(text, nameList) : null;
+            // รวมข้อความ 3 เฟรมล่าสุด: ชื่อยายาว ๆ ที่อ่านได้ทีละท่อนก็ยังจับคู่ได้
+            recent.push(text);
+            if (recent.length > 3) recent.shift();
+            const found = text.length >= 3 ? (matchNames(text, nameIndex) || matchNames(recent.join(' '), nameIndex)) : null;
             if (found) {
               misses = 0;
+              setHint('');
+              setAiAssist((x) => (x.found ? { busy: false, found: null } : x));
               setLiveMatch(found);
               // อ่านเจอชื่อเดิมติดกัน 2 ครั้ง = มั่นใจพอ → เปิดหน้าข้อมูลยาให้อัตโนมัติ
               streak.current = streak.current.id === found.id
@@ -168,6 +346,9 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
               streak.current = { id: null, count: 0 };
               misses += 1;
               if (misses >= 3) setLiveMatch(null); // ไม่เห็นชื่อยาแล้ว ไม่ต้องค้างการ์ดเดิมไว้
+              const letters = text.replace(/[^a-z]/gi, '').length;
+              if (letters >= 6 && misses >= 3) runAiAssist(video, recent.join(' '));
+              if (misses >= 6 && (letters < 6 || !aiEnabled)) setHint('ขยับให้ชื่อยาอยู่ในกรอบสีเหลือง ถือให้นิ่ง และให้มีแสงสว่างพอ');
             }
           } catch { /* ข้ามเฟรมนี้ */ }
           setOcrBusy(false);
@@ -177,7 +358,7 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
       worker && worker.terminate();
     })();
     return () => { cancelled = true; };
-  }, [hasCamera, live, step, isActive, nameList.length]);
+  }, [hasCamera, live, step, isActive, nameIndex, aiEnabled]);
 
   const analyze = async (imageSource, ocrText) => {
     setLive(false);
@@ -294,8 +475,9 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
     setLive(true);
   };
 
+  // absolute inset-0 = สูงเท่าพื้นที่ที่มองเห็นพอดี (ไม่ยืดเกินจอ) ปุ่มด้านล่างจึงไม่จมใต้แถบเมนู
   return (
-    <div className="flex-1 bg-black h-full flex flex-col justify-between relative overflow-hidden" {...dropHandlers}>
+    <div className="absolute inset-0 bg-black flex flex-col justify-between overflow-hidden" {...dropHandlers}>
       {dragging && (
         <div className="absolute inset-0 z-[60] bg-[#004D25]/80 border-4 border-dashed border-white/70 m-3 rounded-3xl flex items-center justify-center text-white font-bold pointer-events-none">
           ปล่อยรูปที่นี่เพื่อสแกน
@@ -305,23 +487,20 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
         <div className="flex items-center gap-2 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
           <span className={`w-2 h-2 rounded-full ${live && hasCamera ? 'bg-green-400 animate-pulse' : 'bg-amber-400'}`} />
           <span className="text-[11px] font-medium">
-            {!hasCamera ? 'ไม่มีกล้อง' : live ? (ocrBusy ? 'กำลังอ่าน...' : 'อ่านฉลากสด') : 'หยุดภาพ'}
+            {!hasCamera ? 'ไม่มีกล้อง' : aiAssist.busy ? 'AI กำลังช่วยอ่าน...' : live ? (ocrBusy ? 'กำลังอ่าน...' : 'อ่านฉลากสด') : 'พบยาแล้ว'}
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className={`text-[10px] px-2 py-1 rounded-full border ${status.data?.gemini ? 'border-green-400 text-green-300' : 'border-white/30 text-white/70'}`}>
-            AI: {status.data?.gemini ? 'เปิด' : 'โหมดพื้นฐาน'}
-          </span>
+          {hasCamera && torch.supported && step === 'camera' && (
+            <button onClick={toggleTorch} aria-label={torch.on ? 'ปิดไฟฉาย' : 'เปิดไฟฉาย'}
+              className={`w-8 h-8 rounded-full border flex items-center justify-center ${torch.on ? 'bg-yellow-300 text-black border-yellow-200' : 'bg-black/50 border-white/20 text-white'}`}>
+              <Icon name="flashlight" className="w-4 h-4" />
+            </button>
+          )}
           {step === 'camera' && (
             <button onClick={() => galleryRef.current?.click()} aria-label="เพิ่มรูปถ่ายเพื่อสแกน"
               className="px-3 py-1.5 bg-[#388E3C] hover:bg-[#2e7d32] rounded-full border border-white/30 text-xs font-bold flex items-center gap-1 shadow">
               <Icon name="image" className="w-3.5 h-3.5" /> เพิ่มรูป
-            </button>
-          )}
-          {hasCamera && (
-            <button onClick={() => setLive(!live)}
-              className="px-3 py-1.5 bg-black/50 hover:bg-black/70 backdrop-blur-md rounded-full border border-white/20 text-xs font-medium flex items-center gap-1">
-              <Icon name={live ? 'pause' : 'play'} className="w-3.5 h-3.5" /> {live ? 'หยุด' : 'สแกนต่อ'}
             </button>
           )}
         </div>
@@ -349,7 +528,7 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
         )}
 
         {hasCamera && (
-          <div className="w-[82%] h-[42%] border border-white/30 rounded-2xl pointer-events-none relative z-10">
+          <div className="absolute left-[9%] top-[15%] w-[82%] h-[40%] border border-white/30 rounded-2xl pointer-events-none z-10">
             {['-top-0.5 -left-0.5 border-t-2 border-l-2 rounded-tl-lg', '-top-0.5 -right-0.5 border-t-2 border-r-2 rounded-tr-lg',
               '-bottom-0.5 -left-0.5 border-b-2 border-l-2 rounded-bl-lg', '-bottom-0.5 -right-0.5 border-b-2 border-r-2 rounded-br-lg'].map((c) => (
               <div key={c} className={`absolute w-5 h-5 border-yellow-400 ${c}`} />
@@ -395,8 +574,21 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
               <button onClick={() => openMedicine({ id: liveMatch.id })}
                 className="bg-[#388E3C] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow whitespace-nowrap active:scale-95">ดูข้อมูลยา</button>
             </div>
+          ) : aiAssist.found ? (
+            <div className="bg-white rounded-2xl p-3.5 shadow-xl border-2 border-[#388E3C] flex items-center justify-between pop-in">
+              <div className="pr-2 min-w-0">
+                <span className="text-[10px] bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-full">AI อ่านได้ (ไม่อยู่ในบัญชียาหลัก)</span>
+                <h4 className="font-bold text-gray-900 text-sm mt-1 truncate">
+                  {[aiAssist.found.result.brandName, aiAssist.found.result.drugName].filter(Boolean).join(' · ')}
+                </h4>
+              </div>
+              <button onClick={() => { setLive(false); setResult(aiAssist.found); setStep('result'); setAiAssist({ busy: false, found: null }); }}
+                className="bg-[#388E3C] text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow whitespace-nowrap active:scale-95">ดูผล</button>
+            </div>
           ) : hasCamera && (
-            <p className="text-center text-white/75 text-xs">ให้เห็นชื่อยาบนแผง ซอง หรือกล่องชัด ๆ (เอียงได้ ไม่ต้องตรง) แล้วกดปุ่มด้านล่าง</p>
+            <p className={`text-center text-xs ${hint ? 'text-yellow-300 font-bold' : 'text-white/75'}`}>
+              {aiAssist.busy ? 'AI กำลังช่วยอ่านภาพ รอสักครู่...' : hint || 'ให้ชื่อยาบนแผง ซอง หรือกล่องอยู่ในกรอบสีเหลือง (เอียงได้) ระบบจะเปิดข้อมูลยาให้เอง'}
+            </p>
           )}
           {hasCamera && (
             <button onClick={() => analyze(videoRef.current, rawText)}

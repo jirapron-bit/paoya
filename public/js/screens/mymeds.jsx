@@ -97,75 +97,155 @@ function ReminderTimePicker({ value, onChange }) {
   );
 }
 
-function MedsTab({ records }) {
+// ช่องกรอกข้อมูลยาประจำ (ใช้ทั้งฟอร์มเพิ่ม และ popup แก้ไข)
+function MedFormFields({ form, setForm }) {
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const hasTimes = form.reminderTimes.length > 0;
+  return (
+    <>
+      <input placeholder="ชื่อยา (เช่น Paracetamol)" value={form.name} onChange={set('name')} required className={smallInput} aria-label="ชื่อยา" />
+      <div className="grid grid-cols-2 gap-2">
+        <input placeholder="ขนาด (เช่น 500 mg)" value={form.dosage} onChange={set('dosage')} className={smallInput} aria-label="ขนาด" />
+        <input placeholder="วิธีทาน (เช่น หลังอาหาร)" value={form.time} onChange={set('time')} className={smallInput} aria-label="วิธีทาน" />
+      </div>
+      <ReminderTimePicker value={form.reminderTimes} onChange={(reminderTimes) => setForm({ ...form, reminderTimes })} />
+      <div className="grid grid-cols-3 gap-2">
+        {hasTimes ? (
+          <Field label="ครั้งละ (เม็ด)" hint={`วันละ ${(Number(form.doseAmount) || 1) * form.reminderTimes.length} เม็ด`}>
+            <input type="number" min="0.25" step="0.25" value={form.doseAmount} onChange={set('doseAmount')} className={smallInput} />
+          </Field>
+        ) : (
+          <Field label="ทานวันละ (เม็ด)"><input type="number" min="0" step="0.5" value={form.dailyDose} onChange={set('dailyDose')} className={smallInput} /></Field>
+        )}
+        <Field label="มีอยู่ (เม็ด)"><input type="number" min="0" value={form.stock} onChange={set('stock')} className={smallInput} /></Field>
+        <Field label="บรรจุเต็ม"><input type="number" min="1" value={form.totalCapacity} onChange={set('totalCapacity')} className={smallInput} /></Field>
+      </div>
+    </>
+  );
+}
+
+// popup แก้ไขยาประจำ
+function EditMedModal({ item, onSave, onClose }) {
+  const [form, setForm] = useState({
+    name: item.name, dosage: item.dosage || '', time: item.time || '', dailyDose: String(item.dailyDose),
+    doseAmount: String(item.doseAmount ?? 1), reminderTimes: item.reminderTimes || [],
+    totalCapacity: String(item.totalCapacity), stock: String(item.stock),
+  });
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try { await onSave(form); onClose(); } catch (err) { toast(err.message, 'error'); } finally { setBusy(false); }
+  };
+  return (
+    <Modal title="แก้ไขยาประจำ" icon="pencil" wide onClose={onClose}>
+      <form onSubmit={submit} className="space-y-2.5">
+        <MedFormFields form={form} setForm={setForm} />
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <Button type="button" variant="ghost" onClick={onClose}>ยกเลิก</Button>
+          <Button type="submit" disabled={busy}>{busy ? 'กำลังบันทึก...' : 'บันทึก'}</Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+// ชื่อที่คนทั่วไปเรียก + รหัสยาในบัญชียาหลัก ของยาประจำแต่ละตัว
+// ยาที่ยังไม่เคยสรุปด้วย AI จะค่อย ๆ ขอให้ AI สรุป (ทีละตัว ไม่เกิน 5 ตัวต่อครั้ง) แล้วอัปเดตชื่อให้
+function useMedCommonNames(items) {
+  const [map, setMap] = useState({});
+  const key = items.map((m) => m.name).sort().join('|');
+  useEffect(() => {
+    if (!key) return undefined;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await api.get(`/ai/common-names?names=${encodeURIComponent(key)}`);
+        if (cancelled) return;
+        setMap(res.items || {});
+        const missing = Object.entries(res.items || {}).filter(([, v]) => v.medicineId && !v.commonName).slice(0, 5);
+        for (const [name, v] of missing) {
+          try {
+            const r = await api.get(`/ai/medicine-info/${v.medicineId}`);
+            const info = r.info?.known ? r.info : null;
+            if (cancelled) return;
+            if (info?.commonName || info?.thaiName) setMap((cur) => ({ ...cur, [name]: { ...cur[name], commonName: info.commonName || info.thaiName, thaiName: info.thaiName } }));
+            if (r.enabled === false) break; // ยังไม่ได้เปิด AI
+          } catch { break; } // เช่น โควตาเต็ม: ใช้ชื่อทางการไปก่อน
+        }
+      } catch { /* ใช้ชื่อทางการไปก่อน */ }
+    })();
+    return () => { cancelled = true; };
+  }, [key]);
+  return map;
+}
+
+function MedsTab({ records, openMedicine }) {
   const empty = { name: '', dosage: '', time: '', dailyDose: '1', doseAmount: '1', reminderTimes: [], totalCapacity: '30', stock: '' };
   const [form, setForm] = useState(empty);
   const [editing, setEditing] = useState(null);
   const [confirmDel, setConfirmDel] = useState(null);
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-  const hasTimes = form.reminderTimes.length > 0;
+  const names = useMedCommonNames(records.items);
 
-  const submit = async () => {
-    const res = await records.save(editing?.id, form);
+  const save = async (id, data) => {
+    const res = await records.save(id, data);
+    const hasTimes = data.reminderTimes.length > 0;
     if (res.allergyWarnings) toast(`ระวัง! คุณเคยบันทึกว่าแพ้ ${res.allergyWarnings[0].drugName}`, 'error');
-    else toast(editing ? 'บันทึกการแก้ไขแล้ว' : hasTimes ? 'เพิ่มยาประจำและตั้งเวลาเตือนแล้ว' : 'เพิ่มยาประจำแล้ว');
+    else toast(id ? 'บันทึกการแก้ไขแล้ว' : hasTimes ? 'เพิ่มยาประจำและตั้งเวลาเตือนแล้ว' : 'เพิ่มยาประจำแล้ว');
     window.dispatchEvent(new Event('paoya:doses-changed'));
-    setEditing(null);
-    setForm(empty);
+  };
+  const submit = async () => { await save(null, form); setForm(empty); };
+
+  const openInfo = (item) => {
+    const id = names[item.name]?.medicineId;
+    if (id) openMedicine({ id }, { backParams: { tab: 'meds' } });
+    else toast('ไม่พบยานี้ในบัญชียาหลัก ลองแก้ชื่อยาให้เป็นชื่อสามัญ (ภาษาอังกฤษ)', 'info');
   };
 
   const withReminders = records.items.filter((m) => m.reminderTimes?.length);
 
   return (
     <div className="p-4 space-y-4">
-      <RecordForm title={editing ? 'แก้ไขยาประจำ' : 'เพิ่มยาประจำใหม่'} editing={editing} onSubmit={submit}
-        onCancel={() => { setEditing(null); setForm(empty); }} submitText={editing ? 'บันทึกการแก้ไข' : 'เพิ่มรายการ'}>
-        <input placeholder="ชื่อยา (เช่น Paracetamol)" value={form.name} onChange={set('name')} required className={smallInput} aria-label="ชื่อยา" />
-        <div className="grid grid-cols-2 gap-2">
-          <input placeholder="ขนาด (เช่น 500 mg)" value={form.dosage} onChange={set('dosage')} className={smallInput} aria-label="ขนาด" />
-          <input placeholder="วิธีทาน (เช่น หลังอาหาร)" value={form.time} onChange={set('time')} className={smallInput} aria-label="วิธีทาน" />
-        </div>
-        <ReminderTimePicker value={form.reminderTimes} onChange={(reminderTimes) => setForm({ ...form, reminderTimes })} />
-        <div className="grid grid-cols-3 gap-2">
-          {hasTimes ? (
-            <Field label="ครั้งละ (เม็ด)" hint={`วันละ ${(Number(form.doseAmount) || 1) * form.reminderTimes.length} เม็ด`}>
-              <input type="number" min="0.25" step="0.25" value={form.doseAmount} onChange={set('doseAmount')} className={smallInput} />
-            </Field>
-          ) : (
-            <Field label="ทานวันละ (เม็ด)"><input type="number" min="0" step="0.5" value={form.dailyDose} onChange={set('dailyDose')} className={smallInput} /></Field>
-          )}
-          <Field label="มีอยู่ (เม็ด)"><input type="number" min="0" value={form.stock} onChange={set('stock')} className={smallInput} /></Field>
-          <Field label="บรรจุเต็ม"><input type="number" min="1" value={form.totalCapacity} onChange={set('totalCapacity')} className={smallInput} /></Field>
-        </div>
+      <RecordForm title="เพิ่มยาประจำใหม่" onSubmit={submit} submitText="เพิ่มรายการ">
+        <MedFormFields form={form} setForm={setForm} />
       </RecordForm>
 
       {withReminders.length > 0 && <CalendarReminderCard />}
 
       <div className="space-y-2">
-        <h4 className="font-bold text-xs text-gray-500 px-1">รายการยาประจำของคุณ</h4>
+        <h4 className="font-bold text-xs text-gray-500 px-1">รายการยาประจำของคุณ <span className="font-normal">(แตะที่ยาเพื่อดูข้อมูลยา)</span></h4>
         {records.loading ? <Spinner /> : records.items.length === 0 ? (
           <EmptyState icon="pill" title="ยังไม่มีรายการยาประจำ" subtitle="เพิ่มจากฟอร์มด้านบน หรือจากหน้ารายละเอียดยา" />
-        ) : records.items.map((item) => (
-          <div key={item.id} className="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm flex justify-between items-center">
-            <div className="min-w-0">
-              <h5 className="font-bold text-sm text-gray-900">{item.name}</h5>
-              <p className="text-xs text-gray-500 mt-0.5">ขนาด: {item.dosage || '-'} | วิธีทาน: {item.time || '-'} | วันละ {item.dailyDose} เม็ด</p>
-              {item.reminderTimes?.length > 0 ? (
-                <div className="flex flex-wrap gap-1 mt-1.5">
-                  {item.reminderTimes.map((t) => (
-                    <span key={t} className="text-[10px] bg-green-50 text-[#2D7A4C] border border-green-200 px-1.5 py-0.5 rounded-md font-bold flex items-center gap-0.5">
-                      <Icon name="alarm" className="w-3 h-3" />{timeLabel(t) ? `${timeLabel(t)} ` : ''}{t}
-                    </span>
-                  ))}
-                </div>
-              ) : <p className="text-[10px] text-gray-400 mt-1">ยังไม่ได้ตั้งเวลาเตือน</p>}
+        ) : records.items.map((item) => {
+          const n = names[item.name] || {};
+          const common = n.commonName && n.commonName.toLowerCase() !== item.name.toLowerCase() ? n.commonName : '';
+          return (
+            <div key={item.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm flex justify-between items-center hover:border-green-200 transition-colors">
+              <button type="button" onClick={() => openInfo(item)} className="min-w-0 flex-1 text-left p-3.5 pr-1 active:bg-gray-50 rounded-l-2xl"
+                aria-label={`ดูข้อมูลยา ${common || item.name}`}>
+                <h5 className="font-bold text-base text-gray-900 leading-tight flex items-center gap-1">
+                  <span className="truncate">{common || item.name}</span>
+                  {n.medicineId && <Icon name="chevron-right" className="w-4 h-4 text-gray-300 flex-shrink-0" />}
+                </h5>
+                {common && <p className="text-xs text-gray-500 mt-0.5 truncate">{item.name}</p>}
+                <p className="text-xs text-gray-500 mt-1">ขนาด: {item.dosage || '-'} | วิธีทาน: {item.time || '-'} | วันละ {item.dailyDose} เม็ด</p>
+                {item.reminderTimes?.length > 0 ? (
+                  <div className="flex flex-wrap gap-1 mt-1.5">
+                    {item.reminderTimes.map((t) => (
+                      <span key={t} className="text-[10px] bg-green-50 text-[#2D7A4C] border border-green-200 px-1.5 py-0.5 rounded-md font-bold flex items-center gap-0.5">
+                        <Icon name="alarm" className="w-3 h-3" />{timeLabel(t) ? `${timeLabel(t)} ` : ''}{t}
+                      </span>
+                    ))}
+                  </div>
+                ) : <p className="text-[10px] text-gray-400 mt-1">ยังไม่ได้ตั้งเวลาเตือน</p>}
+              </button>
+              <div className="pr-2"><RowActions onEdit={() => setEditing(item)} onDelete={() => setConfirmDel(item)} /></div>
             </div>
-            <RowActions
-              onEdit={() => { setEditing(item); setForm({ name: item.name, dosage: item.dosage, time: item.time, dailyDose: String(item.dailyDose), doseAmount: String(item.doseAmount ?? 1), reminderTimes: item.reminderTimes || [], totalCapacity: String(item.totalCapacity), stock: String(item.stock) }); }}
-              onDelete={() => setConfirmDel(item)} />
-          </div>
-        ))}
+          );
+        })}
       </div>
+
+      {editing && <EditMedModal item={editing} onSave={(data) => save(editing.id, data)} onClose={() => setEditing(null)} />}
 
       {confirmDel && (
         <ConfirmModal title="ลบยาประจำ?" message={`ต้องการลบ ${confirmDel.name} ออกจากรายการใช่หรือไม่`} confirmText="ลบ" danger
@@ -533,7 +613,7 @@ function VitalsTab() {
 }
 
 // ---------- หน้ารวม ----------
-function MyMedsScreen({ user, go, initialTab }) {
+function MyMedsScreen({ user, go, initialTab, openMedicine }) {
   const [tab, setTab] = useState(initialTab || null);
   useEffect(() => { setTab(initialTab || null); }, [initialTab]);
   const meds = useRecords('/meds');
@@ -573,7 +653,7 @@ function MyMedsScreen({ user, go, initialTab }) {
         </div>
       )}
 
-      {tab === 'meds' && <MedsTab records={meds} />}
+      {tab === 'meds' && <MedsTab records={meds} openMedicine={openMedicine} />}
       {tab === 'appointments' && <AppointmentsTab />}
       {tab === 'stock' && <StockTab records={meds} go={go} />}
       {tab === 'allergies' && <AllergiesTab user={user} />}
