@@ -124,13 +124,14 @@ function MedFormFields({ form, setForm }) {
   );
 }
 
-// popup แก้ไขยาประจำ
-function EditMedModal({ item, onSave, onClose }) {
-  const [form, setForm] = useState({
+// popup เพิ่ม/แก้ไขยาประจำ (ไม่ส่ง item = เพิ่มใหม่)
+const EMPTY_MED_FORM = { name: '', dosage: '', time: '', dailyDose: '1', doseAmount: '1', reminderTimes: [], totalCapacity: '30', stock: '' };
+function MedFormModal({ item, onSave, onClose }) {
+  const [form, setForm] = useState(item ? {
     name: item.name, dosage: item.dosage || '', time: item.time || '', dailyDose: String(item.dailyDose),
     doseAmount: String(item.doseAmount ?? 1), reminderTimes: item.reminderTimes || [],
     totalCapacity: String(item.totalCapacity), stock: String(item.stock),
-  });
+  } : EMPTY_MED_FORM);
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
@@ -138,12 +139,12 @@ function EditMedModal({ item, onSave, onClose }) {
     try { await onSave(form); onClose(); } catch (err) { toast(err.message, 'error'); } finally { setBusy(false); }
   };
   return (
-    <Modal title="แก้ไขยาประจำ" icon="pencil" wide onClose={onClose}>
+    <Modal title={item ? 'แก้ไขยาประจำ' : 'เพิ่มยาประจำใหม่'} icon={item ? 'pencil' : 'plus-circle'} wide onClose={onClose}>
       <form onSubmit={submit} className="space-y-2.5">
         <MedFormFields form={form} setForm={setForm} />
         <div className="grid grid-cols-2 gap-2 pt-1">
           <Button type="button" variant="ghost" onClick={onClose}>ยกเลิก</Button>
-          <Button type="submit" disabled={busy}>{busy ? 'กำลังบันทึก...' : 'บันทึก'}</Button>
+          <Button type="submit" disabled={busy}>{busy ? 'กำลังบันทึก...' : item ? 'บันทึก' : 'เพิ่มรายการ'}</Button>
         </div>
       </form>
     </Modal>
@@ -181,9 +182,7 @@ function useMedCommonNames(items) {
 }
 
 function MedsTab({ records, openMedicine }) {
-  const empty = { name: '', dosage: '', time: '', dailyDose: '1', doseAmount: '1', reminderTimes: [], totalCapacity: '30', stock: '' };
-  const [form, setForm] = useState(empty);
-  const [editing, setEditing] = useState(null);
+  const [editing, setEditing] = useState(null); // null = ปิด, 'new' = เพิ่มใหม่, หรือรายการที่กำลังแก้
   const [confirmDel, setConfirmDel] = useState(null);
   const names = useMedCommonNames(records.items);
 
@@ -194,7 +193,6 @@ function MedsTab({ records, openMedicine }) {
     else toast(id ? 'บันทึกการแก้ไขแล้ว' : hasTimes ? 'เพิ่มยาประจำและตั้งเวลาเตือนแล้ว' : 'เพิ่มยาประจำแล้ว');
     window.dispatchEvent(new Event('paoya:doses-changed'));
   };
-  const submit = async () => { await save(null, form); setForm(empty); };
 
   const openInfo = (item) => {
     const id = names[item.name]?.medicineId;
@@ -206,16 +204,16 @@ function MedsTab({ records, openMedicine }) {
 
   return (
     <div className="p-4 space-y-4">
-      <RecordForm title="เพิ่มยาประจำใหม่" onSubmit={submit} submitText="เพิ่มรายการ">
-        <MedFormFields form={form} setForm={setForm} />
-      </RecordForm>
+      <Button onClick={() => setEditing('new')} className="w-full py-3.5 text-base flex items-center justify-center gap-2 shadow-md">
+        <Icon name="plus-circle" className="w-5 h-5" /> เพิ่มยาประจำ
+      </Button>
 
       {withReminders.length > 0 && <CalendarReminderCard />}
 
       <div className="space-y-2">
         <h4 className="font-bold text-xs text-gray-500 px-1">รายการยาประจำของคุณ <span className="font-normal">(แตะที่ยาเพื่อดูข้อมูลยา)</span></h4>
         {records.loading ? <Spinner /> : records.items.length === 0 ? (
-          <EmptyState icon="pill" title="ยังไม่มีรายการยาประจำ" subtitle="เพิ่มจากฟอร์มด้านบน หรือจากหน้ารายละเอียดยา" />
+          <EmptyState icon="pill" title="ยังไม่มีรายการยาประจำ" subtitle="กดปุ่ม “เพิ่มยาประจำ” ด้านบน หรือเพิ่มจากหน้ารายละเอียดยา" />
         ) : records.items.map((item) => {
           const n = names[item.name] || {};
           const common = n.commonName && n.commonName.toLowerCase() !== item.name.toLowerCase() ? n.commonName : '';
@@ -245,7 +243,10 @@ function MedsTab({ records, openMedicine }) {
         })}
       </div>
 
-      {editing && <EditMedModal item={editing} onSave={(data) => save(editing.id, data)} onClose={() => setEditing(null)} />}
+      {editing && (
+        <MedFormModal item={editing === 'new' ? null : editing}
+          onSave={(data) => save(editing === 'new' ? null : editing.id, data)} onClose={() => setEditing(null)} />
+      )}
 
       {confirmDel && (
         <ConfirmModal title="ลบยาประจำ?" message={`ต้องการลบ ${confirmDel.name} ออกจากรายการใช่หรือไม่`} confirmText="ลบ" danger

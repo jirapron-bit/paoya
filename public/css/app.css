@@ -23,8 +23,9 @@ html, body {
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 .fab-offset { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 /* เว้นที่ด้านล่างของแต่ละหน้า ไม่ให้เนื้อหาโดนแถบเมนูล่างบัง (จอใหญ่ไม่มีแถบล่าง) */
-.pb-nav { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
-@media (min-width: 768px) { .pb-nav { padding-bottom: 2rem; } }
+/* !important: Tailwind (โหลดจาก CDN ทีหลังไฟล์นี้) มีคลาส p-4 / p-3 ที่จะทับค่านี้ ทำให้ปุ่มจมใต้แถบเมนูใน iPhone */
+.pb-nav { padding-bottom: calc(6rem + env(safe-area-inset-bottom)) !important; }
+@media (min-width: 768px) { .pb-nav { padding-bottom: 2rem !important; } }
 
 /* ระหว่างลากปรับขนาดตัวอักษร: ปิดแอนิเมชันทั้งหมด ให้ขนาดเปลี่ยนทันทีตามนิ้ว */
 html.resizing-text *, html.resizing-text *::before, html.resizing-text *::after {
