@@ -36,6 +36,8 @@ function publicUser(u) {
     weight: u.weight,
     height: u.height,
     chronicDiseases: parseJSON(u.chronic_diseases, []),
+    // ยังไม่เคยกรอกโรคประจำตัว (และไม่เคยยืนยันว่าไม่มี) → แอปแจ้งเตือนให้กรอกที่หน้าตั้งค่า
+    needsDiseaseInfo: !u.disease_confirmed,
     emergencyContact: u.emergency_contact || '',
     email: u.email,
     username: u.username,
@@ -68,9 +70,13 @@ router.put('/', (req, res) => {
     ? [...new Set(b.chronicDiseases.map((d) => str(d, 100)).filter(Boolean))].slice(0, 30)
     : [];
 
+  // ยืนยันข้อมูลโรคแล้ว เมื่อมีโรคอย่างน้อย 1 โรค หรือเลือก "ไม่มีโรคประจำตัว" (เคยยืนยันแล้วก็คงไว้)
+  const current = getUser(req.userId);
+  const confirmed = diseases.length > 0 || b.noDisease === true || current.disease_confirmed ? 1 : 0;
+
   db.prepare(
     `UPDATE users SET first_name = ?, last_name = ?, age = ?, blood_type = ?, weight = ?, height = ?,
-       chronic_diseases = ?, emergency_contact = ? WHERE id = ?`
+       chronic_diseases = ?, emergency_contact = ?, disease_confirmed = ? WHERE id = ?`
   ).run(
     firstName, lastName,
     int(b.age, { min: 1, max: 130 }),
@@ -79,6 +85,7 @@ router.put('/', (req, res) => {
     num(b.height, { min: 30, max: 300 }),
     JSON.stringify(diseases),
     str(b.emergencyContact, 30),
+    confirmed,
     req.userId
   );
   res.json({ user: publicUser(getUser(req.userId)) });

@@ -49,8 +49,8 @@ router.post('/register', registerLimit, (req, res) => {
 
   const diseases = disease && disease !== '-' ? [disease] : [];
   const { lastInsertRowid } = db.prepare(
-    `INSERT INTO users (first_name, last_name, age, chronic_diseases, email, username, password_hash)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO users (first_name, last_name, age, chronic_diseases, email, username, password_hash, disease_confirmed)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 1)`
   ).run(firstName, lastName, age, JSON.stringify(diseases), email, username, hashPassword(b.password));
 
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(lastInsertRowid);

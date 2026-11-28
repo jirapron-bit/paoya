@@ -8,7 +8,7 @@ const MAIN_TABS = [
   { key: 'settings', icon: 'settings', label: 'ตั้งค่า' },
 ];
 
-function BottomNav({ screen, go }) {
+function BottomNav({ screen, go, alerts = {} }) {
   const activeKey = screen === 'med_detail' ? 'home' : screen;
   return (
     <nav className="md:hidden bg-[#E8F8F0] border-t border-[#D0EBE0] absolute bottom-0 left-0 right-0 z-40 safe-bottom">
@@ -23,7 +23,10 @@ function BottomNav({ screen, go }) {
       ) : (
         <button key={t.key} onClick={() => go(t.key)} aria-current={activeKey === t.key ? 'page' : undefined}
           className={`flex flex-col items-center flex-1 py-1 ${activeKey === t.key ? 'text-[#1B5E20]' : 'text-gray-400'}`}>
-          <Icon name={t.icon} className="w-5 h-5" />
+          <span className="relative">
+            <Icon name={t.icon} className="w-5 h-5" />
+            {alerts[t.key] && <span className="absolute -top-0.5 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-[#E8F8F0]" />}
+          </span>
           <span className={`text-[10px] mt-1 ${activeKey === t.key ? 'font-bold' : ''}`}>{t.label}</span>
         </button>
       ))}
@@ -49,6 +52,7 @@ function SideNav({ screen, go, user, onOpenChat }) {
           <button key={t.key} onClick={() => go(t.key)} aria-current={activeKey === t.key ? 'page' : undefined}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all ${activeKey === t.key ? 'bg-[#004D25] text-white font-bold shadow' : 'text-gray-600 hover:bg-white hover:text-[#004D25]'}`}>
             <Icon name={t.icon} className="w-5 h-5" /> {t.key === 'scan' ? 'สแกนฉลากยา' : t.label}
+            {t.key === 'settings' && user.needsDiseaseInfo && <span className="ml-auto w-2.5 h-2.5 rounded-full bg-red-500" aria-label="มีข้อมูลที่ยังไม่ได้กรอก" />}
           </button>
         ))}
       </nav>
@@ -190,7 +194,7 @@ function App() {
           </button>
         )}
 
-        <BottomNav screen={screen} go={go} />
+        <BottomNav screen={screen} go={go} alerts={{ settings: user.needsDiseaseInfo }} />
       </div>
 
       <ReminderCenter user={user} />

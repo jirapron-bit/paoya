@@ -133,6 +133,13 @@ function addColumn(table, column, definition) {
 }
 addColumn('my_meds', 'reminder_times', "TEXT NOT NULL DEFAULT '[]'"); // เวลาเตือน เช่น ["08:00","20:00"]
 addColumn('my_meds', 'dose_amount', 'REAL NOT NULL DEFAULT 1');         // ครั้งละกี่เม็ด
+// ผู้ใช้ยืนยันข้อมูลโรคประจำตัวแล้วหรือยัง (1 = กรอกโรคแล้ว หรือยืนยันว่า "ไม่มี")
+// ผู้ใช้เก่าที่มีโรคอยู่แล้วถือว่ายืนยันแล้ว ส่วนคนที่ว่างไว้จะมีแจ้งเตือนให้กรอกที่หน้าตั้งค่า
+{
+  const hadColumn = db.prepare('PRAGMA table_info(users)').all().some((c) => c.name === 'disease_confirmed');
+  addColumn('users', 'disease_confirmed', 'INTEGER NOT NULL DEFAULT 0');
+  if (!hadColumn) db.exec("UPDATE users SET disease_confirmed = 1 WHERE chronic_diseases IS NOT NULL AND chronic_diseases NOT IN ('', '[]')");
+}
 
 // บันทึกการกินยาแต่ละมื้อ (กินแล้ว / ข้าม)
 db.exec(`

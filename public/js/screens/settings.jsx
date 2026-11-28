@@ -7,12 +7,15 @@ function ProfileModal({ user, onClose, onSaved }) {
     chronicDiseases: user.chronicDiseases || [],
   });
   const [newDisease, setNewDisease] = useState('');
+  // "ไม่มีโรคประจำตัว": ติ๊กไว้แล้วถ้าเคยยืนยันว่าไม่มี
+  const [noDisease, setNoDisease] = useState(!user.needsDiseaseInfo && !(user.chronicDiseases || []).length);
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setP({ ...p, [k]: e.target.value });
 
   const addDisease = () => {
     const d = newDisease.trim();
     if (d && !p.chronicDiseases.includes(d)) setP({ ...p, chronicDiseases: [...p.chronicDiseases, d] });
+    if (d) setNoDisease(false);
     setNewDisease('');
   };
 
@@ -21,7 +24,10 @@ function ProfileModal({ user, onClose, onSaved }) {
     try {
       const pending = newDisease.trim();
       const body = pending && !p.chronicDiseases.includes(pending) ? { ...p, chronicDiseases: [...p.chronicDiseases, pending] } : p;
-      const { user: u } = await api.put('/me', body);
+      if (user.needsDiseaseInfo && !body.chronicDiseases.length && !noDisease) {
+        throw new Error('กรุณาเพิ่มโรคประจำตัว หรือกด “ไม่มีโรคประจำตัว”');
+      }
+      const { user: u } = await api.put('/me', { ...body, noDisease: noDisease && !body.chronicDiseases.length });
       onSaved(u);
       toast('บันทึกข้อมูลส่วนตัวแล้ว');
       onClose();
@@ -51,15 +57,24 @@ function ProfileModal({ user, onClose, onSaved }) {
         </div>
         {bmi && <p className="text-[11px] text-gray-500 -mt-1">ดัชนีมวลกาย (BMI): <b>{bmi}</b></p>}
 
-        <div className="space-y-1.5">
+        <div className={`space-y-1.5 ${user.needsDiseaseInfo && !p.chronicDiseases.length && !noDisease ? 'bg-amber-50 border border-amber-300 rounded-2xl p-2.5' : ''}`}>
           <span className="text-xs text-gray-700 block font-bold">โรคประจำตัว</span>
+          {user.needsDiseaseInfo && !p.chronicDiseases.length && !noDisease && (
+            <p className="text-[11px] text-amber-800 font-medium">ยังไม่ได้กรอก: เพิ่มโรคประจำตัว หรือกด “ไม่มีโรคประจำตัว”</p>
+          )}
           <div className="flex gap-2">
             <input placeholder="เช่น หอบหืด, ไตเรื้อรัง" value={newDisease} onChange={(e) => setNewDisease(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addDisease(); } }} className={`${inputCls} py-2`} />
             <Button size="sm" className="whitespace-nowrap" onClick={addDisease}>+ เพิ่ม</Button>
           </div>
           <div className="flex flex-wrap gap-1.5 pt-1">
-            {p.chronicDiseases.length === 0 ? <span className="text-gray-400 italic text-[11px]">ไม่มีโรคประจำตัว</span>
+            {p.chronicDiseases.length === 0 ? (
+              <button type="button" onClick={() => setNoDisease(!noDisease)} aria-pressed={noDisease}
+                className="px-3 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1"
+                style={{ border: '1.5px solid #2D7A4C', background: noDisease ? '#2D7A4C' : '#fff', color: noDisease ? '#fff' : '#2D7A4C' }}>
+                {noDisease && <Icon name="check" className="w-3 h-3" />} ไม่มีโรคประจำตัว
+              </button>
+            )
               : p.chronicDiseases.map((d) => (
                 <span key={d} className="bg-green-50 text-[#2D7A4C] border border-green-200 px-2.5 py-1 rounded-lg flex items-center gap-1 font-medium text-[11px]">
                   {d}
@@ -418,6 +433,19 @@ function SettingsScreen({ user, setUser, go, onLogout }) {
     <div className="flex-1 flex flex-col pb-nav bg-gray-50 min-h-full">
       <TopBar title="ตั้งค่า" />
       <div className="p-4 space-y-4">
+        {user.needsDiseaseInfo && (
+          <button onClick={() => setModal('profile')}
+            className="w-full text-left bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm active:scale-[0.99] transition-transform">
+            <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0">
+              <Icon name="alert-circle" className="w-6 h-6" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-bold text-sm text-amber-900">ยังไม่ได้กรอกโรคประจำตัว</p>
+              <p className="text-xs text-amber-800 mt-0.5">ช่วยให้แอปและเภสัชกร AI เตือนยาที่ไม่เหมาะกับโรคของคุณได้ ถ้าไม่มีให้กด “ไม่มีโรคประจำตัว”</p>
+            </div>
+            <span className="bg-amber-500 text-white text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap">กรอกเลย</span>
+          </button>
+        )}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex items-center gap-3">
           <div className="w-12 h-12 rounded-full bg-green-100 text-[#2D7A4C] flex items-center justify-center font-bold text-lg">
             {user.firstName.slice(0, 1)}
@@ -432,7 +460,9 @@ function SettingsScreen({ user, setUser, go, onLogout }) {
           <span className="text-xs font-bold text-gray-400 px-2 mb-2 block">ข้อมูลส่วนบุคคล & สุขภาพ</span>
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden divide-y divide-gray-100">
             <SettingsRow icon="user" box="bg-green-50 text-[#2D7A4C]" title="ข้อมูลส่วนตัว & โรคประจำตัว"
-              sub={`โรคประจำตัว ${user.chronicDiseases.length} โรค • เบอร์ฉุกเฉิน ${user.emergencyContact || 'ยังไม่ตั้ง'}`} onClick={() => setModal('profile')} />
+              sub={`${user.needsDiseaseInfo ? 'ยังไม่ได้กรอกโรคประจำตัว' : user.chronicDiseases.length ? `โรคประจำตัว ${user.chronicDiseases.length} โรค` : 'ไม่มีโรคประจำตัว'} • เบอร์ฉุกเฉิน ${user.emergencyContact || 'ยังไม่ตั้ง'}`}
+              right={user.needsDiseaseInfo ? <span className="w-2.5 h-2.5 rounded-full bg-red-500 flex-shrink-0" aria-label="ยังไม่ได้กรอก" /> : null}
+              onClick={() => setModal('profile')} />
             <SettingsRow icon="alert-triangle" box="bg-red-50 text-red-500" title="ประวัติแพ้ยา & บัตรแพ้ยา"
               sub="ระบบเตือนอัตโนมัติเมื่อเจอยาที่แพ้" onClick={() => go('mymeds', { tab: 'allergies' })} />
           </div>
