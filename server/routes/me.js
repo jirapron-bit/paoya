@@ -3,6 +3,7 @@ const express = require('express');
 const { db } = require('../db');
 const { hashPassword, verifyPassword, endAllSessions, clearSessionCookie } = require('../auth');
 const { HttpError, str, num, int, parseJSON, validatePassword } = require('../util');
+const { rateLimit } = require('../rateLimit');
 
 const router = express.Router();
 
@@ -114,12 +115,25 @@ router.put('/password', (req, res) => {
 });
 
 // ลบบัญชีและข้อมูลสุขภาพทั้งหมดของผู้ใช้
-router.delete('/', (req, res) => {
+// ลบบัญชี ยืนยันรหัสผ่าน 2 ชั้น:
+//  ชั้นที่ 1  POST /api/me/delete-check { password }            → ตรวจรหัสผ่าน (ยังไม่ลบ)
+//  ชั้นที่ 2  DELETE /api/me { password, confirmPassword }       → กรอกรหัสผ่านซ้ำอีกครั้ง แล้วลบถาวร
+// จำกัดจำนวนครั้ง กันการเดารหัสผ่าน
+const deleteLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, key: (req) => `del:${req.userId}`, message: 'ลองยืนยันรหัสผ่านถี่เกินไป' });
+function checkDeletePassword(req) {
   const u = getUser(req.userId);
   if (typeof req.body?.password !== 'string' || !verifyPassword(req.body.password, u.password_hash)) {
     throw new HttpError(400, 'รหัสผ่านไม่ถูกต้อง');
   }
-  db.prepare('DELETE FROM users WHERE id = ?').run(req.userId); // เซสชันถูกลบตามไปด้วย (ON DELETE CASCADE)
+}
+router.post('/delete-check', deleteLimit, (req, res) => {
+  checkDeletePassword(req);
+  res.json({ ok: true });
+});
+router.delete('/', deleteLimit, (req, res) => {
+  checkDeletePassword(req);
+  if (req.body?.confirmPassword !== req.body.password) throw new HttpError(400, 'รหัสผ่านยืนยันครั้งที่ 2 ไม่ตรงกัน');
+  db.prepare('DELETE FROM users WHERE id = ?').run(req.userId); // ข้อมูลทั้งหมดและเซสชันถูกลบตามไปด้วย (ON DELETE CASCADE)
   clearSessionCookie(res);
   res.json({ message: 'ลบบัญชีเรียบร้อย' });
 });

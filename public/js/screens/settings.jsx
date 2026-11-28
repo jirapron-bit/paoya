@@ -152,27 +152,83 @@ function SessionsModal({ onClose, onLoggedOutHere }) {
   );
 }
 
+// ลบบัญชี: ยืนยันรหัสผ่าน 2 ชั้น
+// ชั้นที่ 1 อ่านคำเตือน + กรอกรหัสผ่าน (ระบบตรวจว่าถูก) → ชั้นที่ 2 กรอกรหัสผ่านซ้ำ + ติ๊กยอมรับ แล้วจึงลบถาวร
 function DeleteAccountModal({ onClose, onDeleted }) {
+  const [step, setStep] = useState(1);
   const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [agree, setAgree] = useState(false);
   const [error, setError] = useState('');
-  const submit = async (e) => {
+  const [busy, setBusy] = useState(false);
+
+  const run = async (fn) => {
+    setBusy(true);
+    setError('');
+    try { await fn(); } catch (err) { setError(err.message); } finally { setBusy(false); }
+  };
+  const step1 = (e) => {
     e.preventDefault();
-    try {
-      await api.del('/me', { password });
+    if (!password) return setError('กรุณากรอกรหัสผ่าน');
+    run(async () => { await api.post('/me/delete-check', { password }); setStep(2); });
+  };
+  const step2 = (e) => {
+    e.preventDefault();
+    if (confirm !== password) return setError('รหัสผ่านไม่ตรงกับครั้งที่ 1');
+    if (!agree) return setError('กรุณาติ๊กยืนยันว่าเข้าใจว่าข้อมูลจะหายถาวร');
+    run(async () => {
+      await api.del('/me', { password, confirmPassword: confirm });
       toast('ลบบัญชีและข้อมูลทั้งหมดแล้ว', 'info');
       onDeleted();
-    } catch (err) {
-      setError(err.message);
-    }
+    });
   };
+
   return (
-    <Modal title="ลบบัญชี" icon="trash" iconClass="text-red-600" onClose={onClose}>
-      <form onSubmit={submit} className="space-y-3">
-        <p className="text-xs text-gray-600">ข้อมูลทั้งหมด (ยาประจำ นัดหมาย ประวัติแพ้ยา บันทึกสุขภาพ) จะถูกลบถาวร กู้คืนไม่ได้</p>
-        <Field label="ยืนยันด้วยรหัสผ่าน"><PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} required /></Field>
-        <ErrorText>{error}</ErrorText>
-        <Button type="submit" variant="danger" className="w-full">ลบบัญชีถาวร</Button>
-      </form>
+    <Modal title="ลบบัญชี" icon="trash" iconClass="text-red-600" onClose={onClose} wide>
+      <div className="flex items-center gap-2 text-xs font-bold">
+        {[1, 2].map((n) => (
+          <div key={n} className={`flex-1 flex items-center gap-1.5 ${step >= n ? 'text-red-600' : 'text-gray-400'}`}>
+            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] ${step >= n ? 'bg-red-600 text-white' : 'bg-gray-200 text-gray-500'}`}>{n}</span>
+            {n === 1 ? 'ยืนยันรหัสผ่าน' : 'ยืนยันอีกครั้ง'}
+          </div>
+        ))}
+      </div>
+
+      {step === 1 ? (
+        <form onSubmit={step1} className="space-y-3">
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-3 text-xs text-red-800 space-y-1">
+            <p className="font-bold">ข้อมูลต่อไปนี้จะถูกลบถาวร กู้คืนไม่ได้</p>
+            <p>• ข้อมูลส่วนตัวและโรคประจำตัว</p>
+            <p>• ยาประจำ เวลาเตือน และประวัติการกินยา</p>
+            <p>• วันนัดหมาย ประวัติแพ้ยา บันทึกสุขภาพ</p>
+            <p>• ยาที่บันทึกไว้ และการเข้าสู่ระบบทุกเครื่อง</p>
+          </div>
+          <Field label="ชั้นที่ 1: กรอกรหัสผ่านของคุณ">
+            <PasswordInput autoComplete="current-password" value={password} onChange={(e) => { setPassword(e.target.value); setError(''); }} />
+          </Field>
+          <ErrorText>{error}</ErrorText>
+          <div className="grid grid-cols-2 gap-2">
+            <Button type="button" variant="ghost" onClick={onClose}>ยกเลิก</Button>
+            <Button type="submit" variant="danger" disabled={busy}>{busy ? 'กำลังตรวจ...' : 'ถัดไป'}</Button>
+          </div>
+        </form>
+      ) : (
+        <form onSubmit={step2} className="space-y-3">
+          <p className="text-sm text-gray-700">ขั้นสุดท้าย: กรอกรหัสผ่านอีกครั้งเพื่อยืนยันว่าต้องการลบบัญชีจริง ๆ</p>
+          <Field label="ชั้นที่ 2: กรอกรหัสผ่านซ้ำอีกครั้ง">
+            <PasswordInput autoComplete="off" value={confirm} onChange={(e) => { setConfirm(e.target.value); setError(''); }} />
+          </Field>
+          <label className="flex items-start gap-2 text-xs text-gray-700 cursor-pointer">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 w-4 h-4 accent-red-600" />
+            <span>ฉันเข้าใจว่าบัญชีและข้อมูลทั้งหมดจะถูกลบถาวร และกู้คืนไม่ได้</span>
+          </label>
+          <ErrorText>{error}</ErrorText>
+          <div className="grid grid-cols-2 gap-2">
+            <Button type="button" variant="ghost" onClick={() => { setStep(1); setConfirm(''); setAgree(false); setError(''); }}>ย้อนกลับ</Button>
+            <Button type="submit" variant="danger" disabled={busy || !agree || !confirm}>{busy ? 'กำลังลบ...' : 'ลบบัญชีถาวร'}</Button>
+          </div>
+        </form>
+      )}
     </Modal>
   );
 }
@@ -448,7 +504,9 @@ function SettingsScreen({ user, setUser, go, onLogout }) {
           <SettingsRow icon="log-out" box="bg-red-50 text-red-600" title="ออกจากระบบ" danger onClick={() => setModal('logout')} />
         </div>
 
-        <button onClick={() => setModal('delete')} className="w-full text-center text-xs text-gray-400 hover:text-red-600 py-2">ลบบัญชีและข้อมูลทั้งหมด</button>
+        <div className="bg-white rounded-2xl border border-red-100 shadow-sm overflow-hidden">
+          <SettingsRow icon="trash" box="bg-red-50 text-red-600" title="ลบบัญชี" sub="ลบบัญชีและข้อมูลทั้งหมดถาวร (ยืนยันรหัสผ่าน 2 ชั้น)" danger onClick={() => setModal('delete')} />
+        </div>
       </div>
 
       {modal === 'profile' && <ProfileModal user={user} onClose={() => setModal(null)} onSaved={setUser} />}
