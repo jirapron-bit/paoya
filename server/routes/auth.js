@@ -34,6 +34,8 @@ router.post('/register', registerLimit, (req, res) => {
   const disease = str(b.disease, 200);
 
   if (!firstName || !lastName) throw new HttpError(400, 'กรุณากรอกชื่อและนามสกุล');
+  if (!age) throw new HttpError(400, 'กรุณากรอกอายุ (1-130 ปี)');
+  if (!disease) throw new HttpError(400, 'กรุณากรอกโรคประจำตัว ถ้าไม่มีให้ใส่ -');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, 'รูปแบบอีเมลไม่ถูกต้อง');
   if (!/^[a-zA-Z0-9_.-]{3,50}$/.test(username)) {
     throw new HttpError(400, 'ชื่อผู้ใช้ต้องเป็นภาษาอังกฤษ/ตัวเลข 3-50 ตัว (ใช้ _ . - ได้)');

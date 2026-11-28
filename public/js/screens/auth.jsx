@@ -89,6 +89,12 @@ function RegisterScreen({ go, onLoggedIn }) {
 
   const submit = async (e) => {
     e.preventDefault();
+    // บังคับกรอกทุกช่อง (บอกเป็นภาษาไทยว่าช่องไหนยังว่าง)
+    const labels = { firstName: 'ชื่อ', lastName: 'นามสกุล', age: 'อายุ', disease: 'โรคประจำตัว (ถ้าไม่มีให้ใส่ -)', email: 'อีเมล', username: 'ชื่อผู้ใช้', password: 'รหัสผ่าน', confirm: 'ยืนยันรหัสผ่าน' };
+    const missing = Object.keys(labels).filter((k) => !String(form[k]).trim());
+    if (missing.length) return setError(`กรุณากรอกให้ครบทุกช่อง: ${missing.map((k) => labels[k]).join(', ')}`);
+    const age = Number(form.age);
+    if (!Number.isInteger(age) || age < 1 || age > 130) return setError('อายุต้องเป็นตัวเลข 1-130 ปี');
     if (form.password !== form.confirm) return setError('รหัสผ่านทั้งสองช่องไม่ตรงกัน');
     if (form.password.length < 8) return setError('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');
     setBusy(true);
@@ -106,7 +112,7 @@ function RegisterScreen({ go, onLoggedIn }) {
 
   return (
     <AuthLayout onBack={() => go('login')} title="สร้างบัญชี">
-      <form onSubmit={submit} className="space-y-3.5 pb-4">
+      <form onSubmit={submit} noValidate className="space-y-3.5 pb-4">
         <div className="flex gap-2.5">
           <Field label="ชื่อ" className="flex-1 min-w-0">
             <input type="text" placeholder="ชื่อ" value={form.firstName} onChange={set('firstName')} required className={pillInput} />
@@ -118,8 +124,16 @@ function RegisterScreen({ go, onLoggedIn }) {
         <Field label="อายุ">
           <input type="number" min="1" max="130" placeholder="อายุ (ปี)" value={form.age} onChange={set('age')} required className={pillInput} />
         </Field>
-        <Field label="โรคประจำตัว (ถ้ามี)">
-          <input type="text" placeholder="ระบุโรคประจำตัว หรือเว้นว่าง" value={form.disease} onChange={set('disease')} className={pillInput} />
+        <Field label="โรคประจำตัว" hint="ถ้าไม่มีโรคประจำตัว ให้ใส่ - หรือกดปุ่ม “ไม่มี”">
+          <div className="flex gap-2">
+            <input type="text" placeholder="เช่น ความดันสูง, เบาหวาน (ไม่มีใส่ -)" value={form.disease} onChange={set('disease')} required
+              aria-label="โรคประจำตัว" className={`${pillInput} flex-1 min-w-0`} />
+            <button type="button" onClick={() => { setForm({ ...form, disease: '-' }); setError(''); }} aria-pressed={form.disease === '-'}
+              className="rounded-full text-sm font-bold whitespace-nowrap transition-colors"
+              style={{ padding: '0 1.25rem', border: '2px solid #2D7A4C', background: form.disease === '-' ? '#2D7A4C' : '#fff', color: form.disease === '-' ? '#fff' : '#2D7A4C' }}>
+              ไม่มี
+            </button>
+          </div>
         </Field>
         <Field label="อีเมล">
           <input type="email" autoComplete="email" placeholder="example@email.com" value={form.email} onChange={set('email')} required className={pillInput} />
