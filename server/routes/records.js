@@ -20,7 +20,8 @@ const resources = {
     table: 'my_meds',
     order: 'id',
     fields: [
-      { field: 'name', key: 'name', parse: (v) => str(v, 200), required: 'กรุณากรอกชื่อยา' },
+      { field: 'name', key: 'name', parse: (v) => str(v, 200) },
+      { field: 'nickname', key: 'nickname', parse: (v) => str(v, 100) },
       { field: 'dosage', key: 'dosage', parse: (v) => str(v, 100) },
       { field: 'time_note', key: 'time', parse: (v) => str(v, 200) },
       { field: 'daily_dose', key: 'dailyDose', parse: (v) => num(v, { min: 0, max: 100, fallback: 1 }) },
@@ -33,6 +34,9 @@ const resources = {
     extraOut: (row) => ({ photoVersion: row.photo ? row.photo_at || 1 : null }),
     // ถ้าตั้งเวลาเตือนไว้ ให้คำนวณ "วันละกี่เม็ด" จาก ครั้งละ x จำนวนเวลา
     finalize: (v) => {
+      // พิมพ์แค่ชื่อที่เรียก (เช่น "ยาพารา") ก็ได้ ใช้เป็นชื่อยาไปเลย
+      if (!v.name) v.name = v.nickname;
+      if (!v.name) throw new HttpError(400, 'กรุณากรอกชื่อยา หรือชื่อที่เรียก');
       const times = JSON.parse(v.reminder_times);
       if (times.length) v.daily_dose = v.dose_amount * times.length;
       return v;
@@ -212,7 +216,7 @@ const medsDoseList = (userId, date) => {
     for (const time of parseJSON(m.reminder_times, [])) {
       const log = logOf.get(`${m.id}|${time}`);
       doses.push({
-        medId: m.id, name: m.name, commonName: commonNameOf(m.name), photoVersion: m.photo ? m.photo_at || 1 : null,
+        medId: m.id, name: m.name, commonName: m.nickname && m.nickname !== m.name ? m.nickname : commonNameOf(m.name), photoVersion: m.photo ? m.photo_at || 1 : null,
         dosage: m.dosage, note: m.time_note, time,
         amount: m.dose_amount, stock: m.stock, status: log ? log.status : 'pending',
       });
@@ -254,7 +258,7 @@ built.meds.router.get('/history', (req, res) => {
   const logOf = new Map(logs.map((l) => [`${l.med_id}|${l.date}|${l.time}`, l]));
 
   const medInfo = new Map(meds.map((m) => [m.id, {
-    medId: m.id, name: m.name, commonName: commonNameOf(m.name), photoVersion: m.photo ? m.photo_at || 1 : null,
+    medId: m.id, name: m.name, commonName: m.nickname && m.nickname !== m.name ? m.nickname : commonNameOf(m.name), photoVersion: m.photo ? m.photo_at || 1 : null,
     taken: 0, skipped: 0, missed: 0,
   }]));
   const result = [];

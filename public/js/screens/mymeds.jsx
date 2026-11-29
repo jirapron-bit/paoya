@@ -161,6 +161,42 @@ function MedPhotoViewer({ src, title, subtitle, onClose }) {
   );
 }
 
+// ช่องชื่อยา: พิมพ์ชื่อที่คนทั่วไปเรียก (เช่น พารา, ยาความดัน) หรือชื่อภาษาอังกฤษก็ได้ แล้วมีรายการแนะนำให้แตะเลือก
+function MedNameInput({ value, onChange, onPick }) {
+  const [items, setItems] = useState([]);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const q = value.trim();
+    if (!open || q.length < 2) { setItems([]); return undefined; }
+    let cancelled = false;
+    const t = setTimeout(async () => {
+      try {
+        const res = await api.get(`/medicines/suggest?q=${encodeURIComponent(q)}`);
+        if (!cancelled) setItems((res.items || []).filter((x) => x.name.toLowerCase() !== q.toLowerCase() || x.label));
+      } catch { /* ไม่ต้องแนะนำ */ }
+    }, 250);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [value, open]);
+  return (
+    <div className="relative">
+      <input placeholder="ชื่อยา เช่น พารา หรือ Paracetamol" value={value} required aria-label="ชื่อยา" autoComplete="off"
+        onChange={(e) => { onChange(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
+        onBlur={() => setTimeout(() => setOpen(false), 150)} className={smallInput} />
+      {open && items.length > 0 && (
+        <div className="absolute left-0 right-0 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden" style={{ top: '100%', marginTop: '0.25rem', zIndex: 60 }}>
+          {items.map((x) => (
+            <button key={x.name} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { onPick(x); setOpen(false); }}
+              className="w-full text-left px-3 py-2 hover:bg-green-50 border-b border-gray-50 last:border-0">
+              <span className="block text-sm font-bold text-gray-800">{x.label ? x.label : x.name}</span>
+              {x.label && <span className="block text-[11px] text-gray-500">{x.name}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ช่องกรอกข้อมูลยาประจำ (ใช้ทั้งฟอร์มเพิ่ม และ popup แก้ไข)
 function MedFormFields({ form, setForm }) {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
@@ -170,7 +206,9 @@ function MedFormFields({ form, setForm }) {
       <div className="flex gap-2.5 items-start">
         <MedPhotoPicker value={form.photoPreview} onChange={(v) => setForm({ ...form, photo: v, photoPreview: v })} />
         <div className="flex-1 min-w-0 space-y-2">
-          <input placeholder="ชื่อยา (เช่น Paracetamol)" value={form.name} onChange={set('name')} required className={smallInput} aria-label="ชื่อยา" />
+          <MedNameInput value={form.name} onChange={(name) => setForm({ ...form, name })}
+            onPick={(x) => setForm({ ...form, name: x.name, nickname: form.nickname || (x.label ? x.label.split(' (')[0] : '') })} />
+          <input placeholder="ชื่อที่เรียก (ไม่บังคับ) เช่น ยาความดันเม็ดขาว" value={form.nickname || ''} onChange={set('nickname')} className={smallInput} aria-label="ชื่อที่เรียก" />
           <div className="grid grid-cols-2 gap-2">
             <input placeholder="ขนาด (500 mg)" value={form.dosage} onChange={set('dosage')} className={smallInput} aria-label="ขนาด" />
             <input placeholder="วิธีทาน" value={form.time} onChange={set('time')} className={smallInput} aria-label="วิธีทาน" />
@@ -194,15 +232,19 @@ function MedFormFields({ form, setForm }) {
 }
 
 // popup เพิ่ม/แก้ไขยาประจำ (ไม่ส่ง item = เพิ่มใหม่)
-const EMPTY_MED_FORM = { name: '', dosage: '', time: '', dailyDose: '1', doseAmount: '1', reminderTimes: [], totalCapacity: '30', stock: '' };
-function MedFormModal({ item, onSave, onClose }) {
+const EMPTY_MED_FORM = { name: '', nickname: '', dosage: '', time: '', dailyDose: '1', doseAmount: '1', reminderTimes: [], totalCapacity: '30', stock: '' };
+// initial = ค่าเริ่มต้นตอนเพิ่มจากหน้าอื่น (เช่น หน้ารายละเอียดยา / ผลสแกน) { name, dosage, nickname, photo }
+function MedFormModal({ item, initial, title, onSave, onClose }) {
   const [form, setForm] = useState(item ? {
-    name: item.name, dosage: item.dosage || '', time: item.time || '', dailyDose: String(item.dailyDose),
+    name: item.name, nickname: item.nickname || '', dosage: item.dosage || '', time: item.time || '', dailyDose: String(item.dailyDose),
     doseAmount: String(item.doseAmount ?? 1), reminderTimes: item.reminderTimes || [],
     totalCapacity: String(item.totalCapacity), stock: String(item.stock),
     // photo: undefined = ไม่เปลี่ยน, "data:..." = รูปใหม่, null = ลบรูป
     photo: undefined, photoPreview: item.photoVersion ? medPhotoUrl(item.id, item.photoVersion) : null,
-  } : { ...EMPTY_MED_FORM, photo: undefined, photoPreview: null });
+  } : {
+    ...EMPTY_MED_FORM, ...(initial || {}),
+    photo: initial?.photo || undefined, photoPreview: initial?.photo || null,
+  });
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
@@ -210,7 +252,7 @@ function MedFormModal({ item, onSave, onClose }) {
     try { await onSave(form); onClose(); } catch (err) { toast(err.message, 'error'); } finally { setBusy(false); }
   };
   return (
-    <Modal title={item ? 'แก้ไขยาประจำ' : 'เพิ่มยาประจำใหม่'} icon={item ? 'pencil' : 'plus-circle'} wide onClose={onClose}>
+    <Modal title={title || (item ? 'แก้ไขยาประจำ' : 'เพิ่มยาประจำใหม่')} icon={item ? 'pencil' : 'plus-circle'} wide onClose={onClose}>
       <form onSubmit={submit} className="space-y-2.5">
         <MedFormFields form={form} setForm={setForm} />
         <div className="grid grid-cols-2 gap-2 pt-1">
@@ -220,6 +262,22 @@ function MedFormModal({ item, onSave, onClose }) {
       </form>
     </Modal>
   );
+}
+
+// บันทึกยาประจำใหม่จากหน้าอื่น (หน้ารายละเอียดยา / ผลสแกน) พร้อมรูป
+async function createMyMed(data) {
+  const photo = data.photo;
+  const body = Object.assign({}, data);
+  delete body.photo;
+  delete body.photoPreview;
+  const res = await api.post('/meds', body);
+  if (photo) {
+    try { await api.put(`/meds/${res.item.id}/photo`, { image: photo }); } catch (err) { toast(`บันทึกยาแล้ว แต่อัปโหลดรูปไม่สำเร็จ: ${err.message}`, 'error'); }
+  }
+  if (res.allergyWarnings) toast(`บันทึกแล้ว แต่คุณเคยแพ้ ${res.allergyWarnings[0].drugName} โปรดปรึกษาแพทย์`, 'error');
+  else toast(body.reminderTimes?.length ? 'เพิ่มเป็นยาประจำและตั้งเวลาเตือนแล้ว' : 'เพิ่มเป็นยาประจำแล้ว');
+  window.dispatchEvent(new Event('paoya:doses-changed'));
+  return res;
 }
 
 // ชื่อที่คนทั่วไปเรียก + รหัสยาในบัญชียาหลัก ของยาประจำแต่ละตัว
@@ -299,7 +357,8 @@ function MedsTab({ records, openMedicine }) {
           <EmptyState icon="pill" title="ยังไม่มีรายการยาประจำ" subtitle="กดปุ่ม “เพิ่มยาประจำ” ด้านบน หรือเพิ่มจากหน้ารายละเอียดยา" />
         ) : records.items.map((item) => {
           const n = names[item.name] || {};
-          const common = n.commonName && n.commonName.toLowerCase() !== item.name.toLowerCase() ? n.commonName : '';
+          const nick = item.nickname && item.nickname !== item.name ? item.nickname : '';
+          const common = nick || (n.commonName && n.commonName.toLowerCase() !== item.name.toLowerCase() ? n.commonName : '');
           return (
             <div key={item.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm flex justify-between items-center hover:border-green-200 transition-colors">
               {item.photoVersion && (

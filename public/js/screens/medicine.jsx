@@ -13,45 +13,19 @@ function InfoBlock({ title, children, tone }) {
   );
 }
 
+// เพิ่มเป็นยาประจำ (ใช้ฟอร์มเดียวกับหน้ายาประจำ: ชื่อที่เรียก รูปยา เวลาเตือน)
+// medicine = { genericName, strength, commonName?, photo? (รูปจากการสแกน) }
 function AddToMyMedsModal({ medicine, onClose, onSaved }) {
-  const [form, setForm] = useState({
-    name: medicine.genericName.split(' (')[0],
-    dosage: medicine.strength && medicine.strength !== 'ไม่ระบุ' ? medicine.strength : '',
-    time: '', dailyDose: '1', stock: '', totalCapacity: '30',
-  });
-  const [busy, setBusy] = useState(false);
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-  const submit = async (e) => {
-    e.preventDefault();
-    setBusy(true);
-    try {
-      const res = await api.post('/meds', form);
-      if (res.allergyWarnings) toast(`บันทึกแล้ว แต่คุณเคยแพ้ ${res.allergyWarnings[0].drugName} โปรดปรึกษาแพทย์`, 'error');
-      else toast('เพิ่มเป็นยาประจำแล้ว');
-      onSaved && onSaved();
-      onClose();
-    } catch (err) {
-      toast(err.message, 'error');
-    } finally {
-      setBusy(false);
-    }
-  };
   return (
-    <Modal title="เพิ่มเป็นยาประจำ" icon="plus-circle" onClose={onClose} wide>
-      <form onSubmit={submit} className="space-y-2.5">
-        <Field label="ชื่อยา"><input className={inputCls} value={form.name} onChange={set('name')} required /></Field>
-        <div className="grid grid-cols-2 gap-2">
-          <Field label="ขนาด"><input className={inputCls} placeholder="เช่น 500 mg" value={form.dosage} onChange={set('dosage')} /></Field>
-          <Field label="วิธีทาน"><input className={inputCls} placeholder="เช่น หลังอาหาร เช้า" value={form.time} onChange={set('time')} /></Field>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          <Field label="วันละ (เม็ด)"><input type="number" min="0" step="0.5" className={inputCls} value={form.dailyDose} onChange={set('dailyDose')} /></Field>
-          <Field label="มีอยู่ (เม็ด)"><input type="number" min="0" className={inputCls} value={form.stock} onChange={set('stock')} /></Field>
-          <Field label="บรรจุเต็ม"><input type="number" min="1" className={inputCls} value={form.totalCapacity} onChange={set('totalCapacity')} /></Field>
-        </div>
-        <Button type="submit" className="w-full" disabled={busy}>{busy ? 'กำลังบันทึก...' : 'บันทึก'}</Button>
-      </form>
-    </Modal>
+    <MedFormModal title="เพิ่มเป็นยาประจำ"
+      initial={{
+        name: medicine.genericName.split(' (')[0],
+        nickname: medicine.commonName || '',
+        dosage: medicine.strength && medicine.strength !== 'ไม่ระบุ' ? medicine.strength : '',
+        photo: medicine.photo || undefined,
+      }}
+      onSave={async (data) => { await createMyMed(data); onSaved && onSaved(); }}
+      onClose={onClose} />
   );
 }
 
@@ -291,7 +265,7 @@ function MedicineDetailScreen({ medicineId, goBack, openMedicine, askAI }) {
         </div>
       )}
 
-      {showAdd && m && <AddToMyMedsModal medicine={m} onClose={() => setShowAdd(false)} />}
+      {showAdd && m && <AddToMyMedsModal medicine={{ ...m, commonName: aiInfo?.commonName || '' }} onClose={() => setShowAdd(false)} />}
     </div>
   );
 }

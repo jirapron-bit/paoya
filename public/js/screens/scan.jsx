@@ -276,8 +276,10 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
     a.count += 1;
     setAiAssist({ busy: true, found: null });
     try {
-      const image = cropGuideArea(video, { gray: false, width: 1024 }).canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+      const shot = cropGuideArea(video, { gray: false, width: 1024 }).canvas;
+      const image = shot.toDataURL('image/jpeg', 0.85).split(',')[1];
       const res = await api.post('/ai/scan', { image, ocrText });
+      res.photo = canvasFrom(shot, 640).toDataURL('image/jpeg', 0.8);
       const r = res.result || {};
       const med = res.matches?.[0];
       if (med && r.confidence !== 'low' && !ignored.current.has(med.id) && !recentlyAutoOpened(med.id)) {
@@ -366,6 +368,8 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
     try {
       const image = imageSource ? canvasFrom(imageSource).toDataURL('image/jpeg', 0.85).split(',')[1] : '';
       const res = await api.post('/ai/scan', { image, ocrText });
+      // เก็บรูปที่สแกนไว้ ใช้เป็นรูปยาตอนกด "เพิ่มเป็นยาประจำ" ได้เลย (ย่อให้เล็กลง)
+      res.photo = imageSource ? canvasFrom(imageSource, 640).toDataURL('image/jpeg', 0.8) : null;
       setResult(res);
       setStep('result');
     } catch (err) {
@@ -763,7 +767,7 @@ function ScanResult({ result, onClose, openMedicine, askAI }) {
 
       {showAdd && (
         <AddToMyMedsModal
-          medicine={{ genericName: r.brandName ? `${r.drugName} (${r.brandName})` : r.drugName, strength: r.strength }}
+          medicine={{ genericName: r.drugName, strength: r.strength, commonName: r.brandName || '', photo: result.photo }}
           onClose={() => setShowAdd(false)} />
       )}
     </div>

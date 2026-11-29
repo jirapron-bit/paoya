@@ -43,6 +43,38 @@ router.get('/names', (_req, res) => {
   res.json({ items: rows });
 });
 
+// แนะนำชื่อยาตอนพิมพ์ (ช่องชื่อยาประจำ): /api/medicines/suggest?q=พารา
+// พิมพ์ได้ทั้งชื่อไทยที่คนทั่วไปเรียก และชื่อสามัญภาษาอังกฤษ → ได้ { name: ชื่อสามัญ, label: ชื่อเรียกทั่วไป }
+const THAI_NAMES = require('../thaiDrugNames');
+const shortName = (g) => String(g).split(' (')[0];
+router.get('/suggest', (req, res) => {
+  const q = str(req.query.q, 60).toLowerCase();
+  if (!q) return res.json({ items: [] });
+  const out = new Map();
+  const add = (name, label) => { const k = name.toLowerCase(); if (!out.has(k)) out.set(k, { name, label: label || '' }); };
+  // 1) ชื่อไทยที่คนทั่วไปเรียก
+  for (const [aliases, name, label] of THAI_NAMES) {
+    if (aliases.some((a) => a.includes(q) || q.includes(a)) || label.includes(q) || name.toLowerCase().startsWith(q)) add(name, label);
+  }
+  // 2) ชื่อเรียกที่ AI เคยสรุปเก็บไว้ (ยาที่เคยเปิดดูในแอป)
+  try {
+    const like = `%${q.replace(/[%_\\]/g, '\\$&')}%`;
+    const rows = db.prepare(`SELECT cache_key, data FROM medicine_ai_info WHERE cache_key LIKE '%|v3'
+      AND (json_extract(data, '$.commonName') LIKE ? ESCAPE '\\' OR json_extract(data, '$.thaiName') LIKE ? ESCAPE '\\') LIMIT 10`).all(like, like);
+    for (const r of rows) {
+      const d = JSON.parse(r.data);
+      add(shortName(r.cache_key.split('|')[0].replace(/\b\w/g, (c) => c.toUpperCase())), d.commonName || d.thaiName);
+    }
+  } catch { /* ยังไม่มีตารางข้อมูล AI */ }
+  // 3) ชื่อสามัญในบัญชียาหลัก (ภาษาอังกฤษ)
+  if (/[a-z]/.test(q)) {
+    const like = `${q.replace(/[%_\\]/g, '\\$&')}%`;
+    const rows = db.prepare(`SELECT DISTINCT generic_name FROM medicines WHERE lower(generic_name) LIKE ? ESCAPE '\\' ORDER BY length(generic_name) LIMIT 8`).all(like);
+    for (const r of rows) add(shortName(r.generic_name), '');
+  }
+  res.json({ items: [...out.values()].slice(0, 8) });
+});
+
 // ค้นหา: /api/medicines?q=para&category=...&limit=30&offset=0
 router.get('/', optionalAuth, (req, res) => {
   const q = str(req.query.q, 100);
