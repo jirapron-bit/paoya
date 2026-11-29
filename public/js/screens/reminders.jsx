@@ -61,25 +61,40 @@ function TodayDosesCard({ go }) {
 
   const now = minutesOf(nowHHMM());
   const taken = doses.filter((d) => d.status === 'taken').length;
+  const pending = doses.filter((d) => d.status === 'pending');
+  const overdue = pending.filter((d) => now > minutesOf(d.time) + 30).length;
+  const pct = Math.round((taken / doses.length) * 100);
+  const alert = pending.length > 0; // ยังมียาที่ต้องกิน → การ์ดสีแดงเตือน
+  const theme = alert
+    ? { border: '#FCA5A5', head: '#FEF2F2', title: '#B91C1C', ring: '#DC2626', track: '#FECACA' }
+    : { border: '#BBF7D0', head: '#F0FDF4', title: '#004D25', ring: '#388E3C', track: '#DCFCE7' };
   const groups = [...new Set(doses.map((d) => d.time))].map((time) => ({ time, items: doses.filter((d) => d.time === time) }));
   const summaryForSpeech = () => {
-    const pending = doses.filter((d) => d.status === 'pending');
     if (!pending.length) return 'วันนี้กินยาครบทุกมื้อแล้ว เยี่ยมมาก';
     return `ยาที่ยังไม่ได้กินวันนี้ ${pending.map((d) => `เวลา ${d.time} ${doseText(d)}`).join(' ')}`;
   };
 
   return (
-    <div className="bg-white border border-green-200 rounded-2xl overflow-hidden shadow-sm">
-      <div className="px-4 py-3 bg-green-50 flex items-center justify-between gap-2">
-        <div>
-          <p className="font-bold text-sm text-[#004D25] flex items-center gap-1.5"><Icon name="alarm" className="w-4 h-4" /> ยาวันนี้</p>
-          <p className="text-xs text-gray-600">กินแล้ว {taken} จาก {doses.length} มื้อ</p>
+    <div className="bg-white rounded-2xl overflow-hidden shadow-sm" style={{ border: `1.5px solid ${theme.border}` }}>
+      <div className="px-4 py-3 flex items-center justify-between gap-2" style={{ background: theme.head }}>
+        <div className="min-w-0">
+          <p className="font-bold text-sm flex items-center gap-1.5" style={{ color: theme.title }}>
+            <Icon name={alert ? 'bell-ring' : 'check-circle'} className={`w-4 h-4 ${alert ? 'animate-pulse' : ''}`} />
+            {alert ? 'เตือนกินยาวันนี้' : 'ยาวันนี้ กินครบแล้ว'}
+          </p>
+          <p className="text-xs" style={{ color: alert ? '#991B1B' : '#4B5563' }}>
+            {alert
+              ? `ยังไม่ได้กินอีก ${pending.length} มื้อ${overdue ? ` • เลยเวลาแล้ว ${overdue} มื้อ` : ''}`
+              : `กินแล้ว ${taken} จาก ${doses.length} มื้อ`}
+          </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-shrink-0">
           <SpeakButton text={summaryForSpeech} id="today-doses" label="ฟัง" />
-          <div className="w-10 h-10 rounded-full border-4 border-green-200 flex items-center justify-center text-[11px] font-bold text-[#2D7A4C]"
-            style={{ borderTopColor: taken ? '#388E3C' : undefined }}>
-            {Math.round((taken / doses.length) * 100)}%
+          {/* วงกลมความคืบหน้า: สีเติมตามเปอร์เซ็นต์ที่กินแล้ว */}
+          <div className="rounded-full flex items-center justify-center" aria-label={`กินแล้ว ${pct}%`}
+            style={{ width: '2.9rem', height: '2.9rem', background: `conic-gradient(${theme.ring} ${pct * 3.6}deg, ${theme.track} 0deg)` }}>
+            <div className="rounded-full bg-white flex items-center justify-center text-[11px] font-bold"
+              style={{ width: '2.25rem', height: '2.25rem', color: theme.ring }}>{pct}%</div>
           </div>
         </div>
       </div>
@@ -91,7 +106,7 @@ function TodayDosesCard({ go }) {
               <p className="text-[11px] font-bold text-gray-500 mb-1.5">{timeLabel(g.time) ? `${timeLabel(g.time)} • ` : ''}{g.time} น.</p>
               <div className="space-y-1.5">
                 {g.items.map((d) => (
-                  <div key={`${d.medId}-${d.time}`} className={`flex items-center gap-2 p-2 rounded-xl ${d.status === 'taken' ? 'bg-green-50' : d.status === 'skipped' ? 'bg-gray-50' : overdue ? 'bg-red-50' : 'bg-white border border-gray-100'}`}>
+                  <div key={`${d.medId}-${d.time}`} className={`flex items-center gap-2 p-2 rounded-xl ${d.status === 'taken' ? 'bg-green-50' : d.status === 'skipped' ? 'bg-gray-50' : overdue ? 'bg-red-50 border border-red-200' : 'bg-white border border-red-100'}`}>
                     {d.photoVersion && <img src={medPhotoUrl(d.medId, d.photoVersion)} alt="" loading="lazy" className={`w-10 h-10 rounded-lg object-cover flex-shrink-0 ${d.status !== 'pending' ? 'opacity-50' : ''}`} />}
                     <div className="flex-1 min-w-0">
                       <p className={`text-sm font-bold truncate ${d.status !== 'pending' ? 'text-gray-400 line-through' : 'text-gray-800'}`}>{d.commonName || d.name}</p>
@@ -102,7 +117,7 @@ function TodayDosesCard({ go }) {
                     {d.status === 'pending' ? (
                       <>
                         <button onClick={() => markDose(d, 'skipped')} className="text-[11px] text-gray-500 px-2 py-1.5 rounded-lg hover:bg-gray-100">ข้าม</button>
-                        <button onClick={async () => { if (await markDose(d, 'taken')) toast(`บันทึกแล้ว: ${d.name}`); }}
+                        <button onClick={async () => { if (await markDose(d, 'taken')) toast(`บันทึกแล้ว: ${d.commonName || d.name}`); }}
                           className="text-xs font-bold bg-[#388E3C] text-white px-3 py-1.5 rounded-lg flex items-center gap-1 active:scale-95">
                           <Icon name="check" className="w-3.5 h-3.5" /> กินแล้ว
                         </button>
@@ -376,10 +391,10 @@ function ReminderCenter({ user }) {
   };
 
   return (
-    <Modal title={`ถึงเวลากินยา ${active.time} น.`} icon="bell-ring" onClose={() => close(String(Date.now() + SNOOZE_MIN * 60000))} wide>
+    <Modal title={`ถึงเวลากินยา ${active.time} น.`} icon="bell-ring" iconClass="text-red-600 animate-pulse" onClose={() => close(String(Date.now() + SNOOZE_MIN * 60000))} wide>
       <div className="space-y-2">
         {active.items.map((d) => (
-          <div key={d.medId} className="p-3 rounded-2xl bg-green-50 border border-green-100 flex gap-3 items-center">
+          <div key={d.medId} className="p-3 rounded-2xl flex gap-3 items-center" style={{ background: '#FEF2F2', border: '1.5px solid #FCA5A5' }}>
             {d.photoVersion && <img src={medPhotoUrl(d.medId, d.photoVersion)} alt={`รูปยา ${d.commonName || d.name}`} className="w-20 h-20 rounded-xl object-cover flex-shrink-0 bg-white" />}
             <div className="min-w-0">
             <p className="text-lg font-bold text-gray-900 leading-tight">{d.commonName || d.name}</p>
