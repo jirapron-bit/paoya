@@ -141,26 +141,19 @@ function ReminderTimePicker({ value, onChange }) {
 const medPhotoUrl = (medId, version) => `/api/meds/${medId}/photo?v=${version}`;
 
 // ย่อรูปเหลือด้านยาวสุด 640px แล้วแปลงเป็น JPEG (ไฟล์เล็ก โหลดเร็ว)
-function medPhotoFromFile(file) {
-  return new Promise((resolve, reject) => {
-    if (!file || !/^image\//.test(file.type)) return reject(new Error('กรุณาเลือกไฟล์รูปภาพ'));
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, 640 / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * scale);
-      c.height = Math.round(img.height * scale);
-      const g = c.getContext('2d');
-      g.fillStyle = '#fff';
-      g.fillRect(0, 0, c.width, c.height);
-      g.drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      resolve(c.toDataURL('image/jpeg', 0.8));
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปนี้ไม่ได้ ลองรูปอื่น')); };
-    img.src = url;
-  });
+async function medPhotoFromFile(file) {
+  // เปิดได้ทุกแบบเหมือนหน้าสแกน (รวม HEIC จาก iPhone, TIFF, PDF) แล้วย่อเหลือ 640 px เป็น JPEG
+  const { url, img } = await window.PaoyaImage.open(file);
+  const scale = Math.min(1, 640 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * scale);
+  c.height = Math.round(img.naturalHeight * scale);
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff';
+  g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url);
+  return c.toDataURL('image/jpeg', 0.8);
 }
 
 // ช่องรูปยาเล็ก ๆ ข้างชื่อยา: แตะเพื่อถ่าย/เลือกรูป, มีปุ่ม × ลบรูป
@@ -186,7 +179,7 @@ function MedPhotoPicker({ value, onChange }) {
           <Icon name="x" className="w-3.5 h-3.5" />
         </button>
       )}
-      <input ref={ref} type="file" accept="image/*" className="hidden" onChange={pick} />
+      <input ref={ref} type="file" accept={window.PaoyaImage.ACCEPT} className="hidden" onChange={pick} />
     </div>
   );
 }

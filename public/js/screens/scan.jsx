@@ -413,22 +413,17 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
   // นำเข้ารูปถ่าย: เลือกจากคลังรูป / ถ่ายด้วยแอปกล้อง / ลากมาวาง / วาง (Ctrl+V)
   const openImage = async (file) => {
     if (!file) return;
-    if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(file.name || '')) {
-      toast('กรุณาเลือกไฟล์รูปภาพ', 'error');
-      return;
-    }
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.src = url;
-    const ok = await img.decode().then(() => true).catch(() => false);
-    if (!ok) {
-      URL.revokeObjectURL(url);
-      toast('เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น (รองรับ JPG, PNG)', 'error');
+    let opened;
+    try {
+      // เปิดได้ทุกแบบ: JPG PNG WebP GIF BMP AVIF HEIC/HEIF (iPhone) TIFF และ PDF (หน้าแรก) — ดู js/imagefile.js
+      opened = await window.PaoyaImage.open(file);
+    } catch (err) {
+      toast(err.message || 'เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น', 'error');
       return;
     }
     setLive(false);
     if (preview) URL.revokeObjectURL(preview.url);
-    setPreview({ url, img });
+    setPreview(opened);
     setStep('preview');
   };
 
@@ -461,7 +456,7 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
   useEffect(() => {
     if (!isActive) return undefined;
     const onPaste = (e) => {
-      const item = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith('image/'));
+      const item = [...(e.clipboardData?.items || [])].find((i) => i.kind === 'file' && window.PaoyaImage.maybeImage(i.getAsFile()));
       if (item) openImage(item.getAsFile());
     };
     window.addEventListener('paste', onPaste);
@@ -610,7 +605,7 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
             </button>
           </div>
           {/* ไม่ใส่ capture = ให้เลือกจากคลังรูปได้ (iPhone/Android จะมีตัวเลือก คลังรูป / ไฟล์ / กล้อง) */}
-          <input ref={galleryRef} type="file" accept="image/*" className="hidden" onChange={onPickFile} aria-label="เลือกรูปจากคลังรูป" />
+          <input ref={galleryRef} type="file" accept={window.PaoyaImage.ACCEPT} className="hidden" onChange={onPickFile} aria-label="เลือกรูปจากคลังรูป" />
           <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onPickFile} aria-label="ถ่ายรูปใหม่" />
         </div>
       )}
@@ -637,7 +632,7 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
               </button>
             </div>
           </div>
-          <input ref={galleryRef} type="file" accept="image/*" className="hidden" onChange={onPickFile} />
+          <input ref={galleryRef} type="file" accept={window.PaoyaImage.ACCEPT} className="hidden" onChange={onPickFile} />
         </div>
       )}
 
