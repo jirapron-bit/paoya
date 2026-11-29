@@ -90,13 +90,18 @@ function explainOpenAI(status, bodyText) {
 // โมเดลบางรุ่นใส่ <think>...</think> มาด้วย ตัดออก
 const stripThinking = (s) => String(s || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
 
-async function callOpenAICompatible({ system, contents, json, maxTokens }) {
+// temperature: ต่ำ = ตอบคงที่/ไม่แต่งเติม (ใช้กับการอ่านฉลาก)
+// excludeModels: ข้ามรุ่นที่ระบุ (ใช้ขอ "ความเห็นที่สอง" จากโมเดลอีกตัว)
+// withMeta: คืน { text, model } แทนข้อความอย่างเดียว
+async function callOpenAICompatible({ system, contents, json, maxTokens, temperature = 0.3, excludeModels = [], withMeta = false }) {
   const p = provider();
   const preset = PRESETS[p];
   const key = clean(preset.key());
   const baseUrl = clean(p === 'openai' ? process.env.AI_BASE_URL || preset.baseUrl : preset.baseUrl).replace(/\/+$/, '');
   const messages = toOpenAIMessages(system, contents);
-  const models = workingModel[p] ? [workingModel[p], ...modelCandidates(p).filter((m) => m !== workingModel[p])] : modelCandidates(p);
+  const ordered = workingModel[p] ? [workingModel[p], ...modelCandidates(p).filter((m) => m !== workingModel[p])] : modelCandidates(p);
+  const models = ordered.filter((m) => !excludeModels.includes(m));
+  if (!models.length) throw new HttpError(503, 'ไม่มีโมเดลสำรองให้ตรวจซ้ำ');
 
   let last = null;
   for (const model of models) {
@@ -108,7 +113,7 @@ async function callOpenAICompatible({ system, contents, json, maxTokens }) {
         body: JSON.stringify({
           model,
           messages,
-          temperature: 0.3,
+          temperature,
           max_tokens: maxTokens || 1500,
           ...(json ? { response_format: { type: 'json_object' } } : {}),
         }),
@@ -124,11 +129,11 @@ async function callOpenAICompatible({ system, contents, json, maxTokens }) {
       const data = JSON.parse(text);
       const out = stripThinking(data.choices?.[0]?.message?.content);
       if (!out) throw new HttpError(502, 'AI ไม่ได้ส่งคำตอบกลับมา ลองใหม่อีกครั้ง');
-      if (workingModel[p] !== model) {
+      if (workingModel[p] !== model && !excludeModels.length) {
         if (clean(process.env.AI_MODEL) && model !== clean(process.env.AI_MODEL)) console.warn(`[AI] ใช้โมเดล ${process.env.AI_MODEL} ไม่ได้ เปลี่ยนไปใช้ ${model} แทน`);
         workingModel[p] = model;
       }
-      return out;
+      return withMeta ? { text: out, model } : out;
     }
     last = { status: res.status, info: explainOpenAI(res.status, text), raw: text };
     console.error(`[AI] ${preset.label} error (${model}) ${res.status} ${last.info.code}: ${last.info.th}\n${text.slice(0, 400)}`);
@@ -145,9 +150,16 @@ async function callOpenAICompatible({ system, contents, json, maxTokens }) {
 async function callAI(args) {
   const p = provider();
   if (!p) throw new HttpError(503, 'ยังไม่ได้ตั้งค่า AI');
-  if (p === 'gemini') return gemini.callGemini(args);
+  if (p === 'gemini') {
+    if (args.excludeModels?.length) throw new HttpError(503, 'ไม่มีโมเดลสำรองให้ตรวจซ้ำ');
+    const text = await gemini.callGemini(args);
+    return args.withMeta ? { text, model: 'gemini' } : text;
+  }
   return callOpenAICompatible(args);
 }
+
+// มีโมเดลอื่นให้ขอความเห็นที่สองไหม (Groq มีหลายรุ่นที่อ่านภาพได้)
+const hasSecondModel = () => provider() !== 'gemini' && modelCandidates().length > 1;
 
 async function listModels() {
   const p = provider();
@@ -179,4 +191,4 @@ function keyFormatProblem() {
   return null;
 }
 
-module.exports = { callAI, hasAI, aiInfo, listModels, keyFormatProblem, modelCandidates, provider };
+module.exports = { hasSecondModel, callAI, hasAI, aiInfo, listModels, keyFormatProblem, modelCandidates, provider };

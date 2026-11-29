@@ -16,6 +16,8 @@ function loadTesseract() {
 }
 
 // ย่อรูปให้ไม่เกิน maxSize px แล้วแปลงเป็น base64 (jpeg)
+// ขนาดรูปที่ส่งให้ AI อ่านฉลาก (ใหญ่ขึ้น = อ่านตัวหนังสือเล็กได้ดีขึ้น)
+const SCAN_UPLOAD_SIZE = 1600;
 function canvasFrom(source, maxSize = 1280) {
   const w = source.videoWidth || source.naturalWidth || source.width;
   const h = source.videoHeight || source.naturalHeight || source.height;
@@ -280,9 +282,9 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
     a.count += 1;
     setAiAssist({ busy: true, found: null });
     try {
-      const shot = cropGuideArea(video, { gray: false, width: 1024 }).canvas;
-      const image = shot.toDataURL('image/jpeg', 0.85).split(',')[1];
-      const res = await api.post('/ai/scan', { image, ocrText });
+      const shot = cropGuideArea(video, { gray: false, width: 1400 }).canvas;
+      const image = shot.toDataURL('image/jpeg', 0.9).split(',')[1];
+      const res = await api.post('/ai/scan', { image, ocrText, quick: true });
       res.photo = canvasFrom(shot, 640).toDataURL('image/jpeg', 0.8);
       const r = res.result || {};
       const med = res.matches?.[0];
@@ -370,7 +372,7 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
     setLive(false);
     setStep('analyzing');
     try {
-      const image = imageSource ? canvasFrom(imageSource).toDataURL('image/jpeg', 0.85).split(',')[1] : '';
+      const image = imageSource ? canvasFrom(imageSource, SCAN_UPLOAD_SIZE).toDataURL('image/jpeg', 0.9).split(',')[1] : '';
       const res = await api.post('/ai/scan', { image, ocrText });
       // เก็บรูปที่สแกนไว้ ใช้เป็นรูปยาตอนกด "เพิ่มเป็นยาประจำ" ได้เลย (ย่อให้เล็กลง)
       res.photo = imageSource ? canvasFrom(imageSource, 640).toDataURL('image/jpeg', 0.8) : null;
@@ -673,6 +675,43 @@ function ResultSection({ icon, title, children, tone = 'plain' }) {
   );
 }
 
+// บอกผู้ใช้ว่าผลนี้ตรวจซ้ำแล้วหรือยัง (OCR ตรงกับ AI / AI 2 ตัวตอบตรงกัน / พบชื่อยาบนฉลาก)
+function ScanVerification({ result }) {
+  const v = result.verification;
+  const r = result.result || {};
+  if (!v || result.mode === 'ocr') return null;
+  const good = [];
+  if (v.ocrAgree) good.push('ตรงกับตัวหนังสือที่อ่านได้จากฉลาก');
+  if (v.secondOpinion === 'agree') good.push('AI 2 ตัวอ่านได้ตรงกัน');
+  if (v.evidence && !v.ocrAgree) good.push('พบชื่อยานี้ในข้อความบนฉลาก');
+  if (v.secondOpinion === 'disagree') {
+    return (
+      <div className="rounded-xl p-3 bg-amber-50 border border-amber-200 text-xs text-amber-900 flex gap-2">
+        <Icon name="alert-triangle" className="w-4 h-4 flex-shrink-0" />
+        <span>
+          AI อ่านได้ไม่ตรงกัน{r.drugName && v.otherName ? ` (อาจเป็น ${r.drugName} หรือ ${v.otherName})` : ''} กรุณาเทียบชื่อยากับฉลากจริง
+          แล้วเลือกยาที่ถูกต้องด้านล่าง หรือถ่ายรูปใหม่ให้เห็นชื่อยาชัด ๆ
+        </span>
+      </div>
+    );
+  }
+  if (r.drugName && !v.evidence && !v.ocrAgree && v.secondOpinion !== 'agree') {
+    return (
+      <div className="rounded-xl p-3 bg-amber-50 border border-amber-200 text-xs text-amber-900 flex gap-2">
+        <Icon name="alert-triangle" className="w-4 h-4 flex-shrink-0" />
+        <span>ไม่พบชื่อยานี้ในข้อความที่อ่านได้จากฉลาก กรุณาตรวจชื่อยากับฉลากจริงก่อนใช้</span>
+      </div>
+    );
+  }
+  if (!good.length) return null;
+  return (
+    <div className="rounded-xl p-3 bg-green-50 border border-green-200 text-xs text-green-900 flex gap-2">
+      <Icon name="check-circle" className="w-4 h-4 flex-shrink-0" />
+      <span>ตรวจซ้ำแล้ว: {good.join(' · ')}</span>
+    </div>
+  );
+}
+
 function ScanResult({ result, onClose, openMedicine, askAI }) {
   const r = result.result || {};
   const [showAdd, setShowAdd] = useState(false);
@@ -754,9 +793,13 @@ function ScanResult({ result, onClose, openMedicine, askAI }) {
             </>
           )}
 
+          <ScanVerification result={result} />
+
           {result.matches?.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-bold text-gray-500 px-1">ข้อมูลในบัญชียาหลักแห่งชาติ</p>
+              <p className="text-xs font-bold text-gray-500 px-1">
+                {result.verification?.secondOpinion === 'disagree' ? 'อาจเป็นยาตัวใดตัวหนึ่งนี้ (แตะเพื่อดูข้อมูล)' : 'ข้อมูลในบัญชียาหลักแห่งชาติ'}
+              </p>
               {result.matches.map((m) => (
                 <button key={m.id} onClick={() => { onClose(); openMedicine(m); }}
                   className="w-full text-left p-3 rounded-xl border border-gray-200 bg-white hover:border-[#2D7A4C] flex justify-between items-center">

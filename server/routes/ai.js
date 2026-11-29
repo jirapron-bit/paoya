@@ -14,7 +14,12 @@ const router = express.Router();
 // จำกัดการใช้ AI ต่อผู้ใช้ (กันค่าใช้จ่าย API บานปลาย)
 const chatLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: Number(process.env.AI_CHAT_LIMIT) || 30, key: (req) => `u${req.userId}`, message: 'ถามบ่อยเกินไป' });
 const scanLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: Number(process.env.AI_SCAN_LIMIT) || 20, key: (req) => `u${req.userId}`, message: 'สแกนบ่อยเกินไป' });
-const { callAI, hasAI, aiInfo } = require('../llm');
+const { callAI, hasAI, aiInfo, hasSecondModel } = require('../llm');
+
+// โหมดทดสอบความแม่นยำ (หน้า /eval.html): ตั้ง EVAL_MODE=1 ตอนรันบนเครื่องตัวเอง เพื่อไม่ให้ติดจำกัดจำนวนครั้ง
+// ห้ามตั้งบน Railway — การจำกัดจำนวนครั้งช่วยกันโควตา AI หมด
+const evalMode = () => process.env.EVAL_MODE === '1' && process.env.NODE_ENV !== 'production';
+const unlessEval = (limiter) => (req, res, next) => (evalMode() ? next() : limiter(req, res, next));
 
 // เก็บผลสรุปข้อมูลยาจาก AI ไว้ (ยาตัวเดียวกันถามครั้งเดียว ประหยัดโควตา และเปิดเร็วขึ้น)
 db.exec(`
@@ -100,7 +105,47 @@ const NAME_SYNONYMS = {
 };
 const COMMON_FIRST_WORDS = new Set(['oral', 'sodium', 'potassium', 'calcium', 'magnesium', 'water', 'aluminium', 'zinc', 'ferrous',
   'human', 'normal', 'dextrose', 'glucose', 'vitamin', 'compound', 'concentrated', 'sterile', 'purified', 'activated']);
-const nameWords = (s) => [...new Set(String(s).toLowerCase().split(/[^a-z0-9-]+/).filter((w) => w.length >= 4).map((w) => NAME_SYNONYMS[w] || w))];
+// แก้ตัวเลขที่ OCR อ่านสลับกับตัวอักษร (เหมือนฝั่งเครื่อง): "AMLODIP1NE" → amlodipine, "PARACETAM0L" → paracetamol
+const OCR_FIX = { 0: 'o', 1: 'l', 5: 's', 8: 'b', 6: 'g' };
+const fixOcrWord = (w) => ((w.match(/[a-z]/g) || []).length >= 3 && /\d/.test(w) && !/^\d/.test(w) ? w.replace(/[01568]/g, (d) => OCR_FIX[d]) : w);
+const nameWords = (s) => [...new Set(String(s).toLowerCase().split(/[^a-z0-9-]+/).map(fixOcrWord)
+  .filter((w) => w.length >= 4 && !/\d/.test(w)).map((w) => NAME_SYNONYMS[w] || w))];
+
+// ระยะแก้ไข (Levenshtein) แบบหยุดเมื่อเกินเกณฑ์
+function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < best) best = cur[j];
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// คำในชื่อยาตรงกับคำในข้อความไหม: ตรงเป๊ะ = 1, สะกดผิดเล็กน้อย = 0.7, ไม่ตรง = 0
+function wordHit(word, tokens) {
+  if (tokens.has(word)) return 1;
+  if (word.length < 6) return 0;
+  const max = word.length >= 9 ? 2 : 1;
+  for (const t of tokens) if (t[0] === word[0] && editDistance(t, word, max) <= max) return 0.7;
+  return 0;
+}
+
+// คำในชื่อยาทุกตัว (คำนวณครั้งเดียว ใช้ซ้ำทุกการสแกน)
+let wordIndex = null;
+function medicineWordIndex() {
+  const count = db.prepare('SELECT COUNT(*) AS n FROM medicines').get().n;
+  if (!wordIndex || wordIndex.count !== count) {
+    const rows = db.prepare('SELECT MIN(id) AS id, generic_name FROM medicines GROUP BY generic_name').all();
+    wordIndex = { count, items: rows.map((r) => ({ id: r.id, words: nameWords(r.generic_name) })) };
+  }
+  return wordIndex.items;
+}
 
 // หายาในบัญชียาหลักจากข้อความ: ต้องเจอคำแรกของชื่อยาครบทั้งคำ แล้วเรียงตามจำนวนคำที่ตรง
 // เช่น "Amoxicillin 500 mg" → Amoxicillin ธรรมดาก่อน Amoxicillin + Clavulanate
@@ -109,14 +154,17 @@ function findMedicinesInText(text, limit = 5) {
   const viaAlias = ref.findAliasesInText(text, limit);
   const tokens = new Set(nameWords(text));
   if (!tokens.size && !viaAlias.length) return [];
-  const names = db.prepare('SELECT MIN(id) AS id, generic_name FROM medicines GROUP BY generic_name').all();
   const scored = [];
-  for (const n of names) {
-    const words = nameWords(n.generic_name);
-    if (!words.length || !tokens.has(words[0])) continue;
-    const hit = words.filter((w) => tokens.has(w)).length;
-    if (COMMON_FIRST_WORDS.has(words[0]) && (words.length < 2 || hit < words.length)) continue; // เช่น เจอแค่ "sodium" ไม่นับ ต้องเจอครบทุกคำ
-    scored.push({ id: n.id, score: hit * 10 - (words.length - hit) });
+  for (const n of medicineWordIndex()) {
+    const { words } = n;
+    if (!words.length) continue;
+    const first = wordHit(words[0], tokens);
+    if (!first) continue;
+    const hits = words.map((w) => wordHit(w, tokens));
+    const hit = hits.reduce((a, b) => a + b, 0);
+    const full = hits.filter(Boolean).length;
+    if (COMMON_FIRST_WORDS.has(words[0]) && (words.length < 2 || full < words.length)) continue; // เช่น เจอแค่ "sodium" ไม่นับ ต้องเจอครบทุกคำ
+    scored.push({ id: n.id, score: hit * 10 - (words.length - full) });
   }
   scored.sort((x, y) => y.score - x.score);
   const ids = [...new Set([...viaAlias.map((a) => a.id), ...scored.map((h) => h.id)])].slice(0, limit);
@@ -128,11 +176,123 @@ function findMedicinesInText(text, limit = 5) {
 }
 
 // POST /api/ai/scan  { image: 'base64 jpeg (ไม่มี prefix)', ocrText: 'ข้อความที่ OCR อ่านได้' }
-router.post('/scan', scanLimit, async (req, res) => {
+// ---------- อ่านฉลากยาด้วย AI ----------
+// ทำให้แม่นขึ้นด้วย 4 ชั้น:
+//   1) ส่ง "รายชื่อยาที่น่าจะเป็น" จาก OCR + ฐานข้อมูลไปให้ AI ด้วย (AI เลือกจากรายการได้ สะกดถูกเสมอ)
+//   2) prompt แบบเป็นขั้นตอน: อ่านข้อความทั้งหมดก่อน → หาตัวยาสำคัญ → แยกชื่อการค้า/ชื่อสามัญ → ระบุหลักฐาน
+//   3) ตรวจคำตอบ: ชื่อยาต้องอยู่ในฐานข้อมูล และต้องมีหลักฐานในข้อความบนฉลาก ไม่อย่างนั้นลดความมั่นใจ
+//   4) ไม่แน่ใจ → ขอความเห็นที่สองจากโมเดลอีกตัว ตอบตรงกัน = มั่นใจขึ้น, ตอบต่างกัน = ให้ผู้ใช้เลือก
+const CONF_LEVEL = { low: 0, medium: 1, high: 2 };
+const LEVEL_CONF = ['low', 'medium', 'high'];
+const sameMed = (a, b) => Boolean(a && b) && ref.genericKey(a.genericName) === ref.genericKey(b.genericName);
+
+function scanPrompts(ocrText, candidates, age) {
+  const candList = candidates.length
+    ? candidates.map((m) => `- ${m.genericName}${m.matchedAlias ? ` (บนฉลากอาจเขียนว่า "${m.matchedAlias}")` : ''}`).join('\n')
+    : '(ไม่มี)';
+  const system = `คุณคือเภสัชกรไทยที่อ่านฉลากยาเก่งมาก ดูภาพยา (ฉลาก กล่อง ขวด แผงยา ซองยาโรงพยาบาล ซึ่งอาจเอียง กลับหัว สะท้อนแสง หรือเห็นแค่บางส่วน) แล้วระบุว่าเป็นยาอะไร
+ตอบเป็น JSON เท่านั้น ข้อความอธิบายเป็นภาษาไทย ชื่อยาเป็นภาษาอังกฤษ
+
+ทำตามขั้นตอนนี้:
+1. อ่านข้อความทั้งหมดที่เห็นในภาพก่อน ทั้งภาษาไทยและอังกฤษ ใส่ใน extractedText (คัดตามที่เห็น ไม่แก้คำ)
+2. หา "ตัวยาสำคัญ" (active ingredient) มักอยู่ใต้ชื่อการค้า หรือหลังคำว่า "each tablet contains", "ประกอบด้วย", "ตัวยาสำคัญ", "สารสำคัญ" หรือเป็นชื่อที่ตามด้วยความแรง เช่น "500 mg"
+3. แยกชื่อการค้า (brandName เช่น SARA, TYLENOL, NORVASC) ออกจากชื่อสามัญ (drugName เช่น Paracetamol, Amlodipine) ถ้าเห็นแค่ชื่อการค้า ให้บอกชื่อสามัญของยี่ห้อนั้นเฉพาะเมื่อมั่นใจ
+4. ยาสูตรผสม ใส่ตัวยาสำคัญทุกตัวใน activeIngredients และ drugName ให้คั่นด้วย " + "
+5. evidence = คำบนฉลากที่ใช้ยืนยันชื่อยา คัดมาตรงตามที่เห็นในภาพ
+6. ถ้าชื่อยาตรงกับรายชื่อใน "รายชื่อยาที่น่าจะเป็น" ให้ใช้ชื่อตามรายการนั้น (สะกดตามนั้น) ถ้าไม่ตรงเลย ให้ตอบชื่อที่เห็นจริงในภาพ ห้ามเลือกจากรายการถ้าภาพไม่ได้เขียนแบบนั้น
+
+กติกา:
+- ระบุยาจากข้อความที่เห็นจริงในภาพเท่านั้น ถ้าอ่านชื่อยาไม่ได้ ให้ drugName เป็น "" และ confidence เป็น "low" ห้ามเดาจากสี รูปร่าง หรือรูปเม็ดยา
+- confidence: "high" = เห็นชื่อยาชัดเจนครบ, "medium" = เห็นบางส่วนหรือเบลอแต่ค่อนข้างแน่ใจ, "low" = ไม่แน่ใจ
+- ถ้าไม่ใช่ยา (เช่น ขนม อาหาร เครื่องสำอาง) ให้ isMedicine เป็น false และ drugName เป็น ""
+- labelInstruction: ใส่เฉพาะวิธีใช้ที่พิมพ์อยู่บนบรรจุภัณฑ์หรือซองยาในภาพ ถ้าไม่มี ให้ใส่ ""
+- usedFor / howToUse / sideEffects / cautions: ข้อมูลทั่วไปของยานี้ตามเอกสารกำกับยามาตรฐาน สำหรับผู้ใหญ่ เขียนสั้น เข้าใจง่ายสำหรับผู้สูงอายุ
+- howToUse: ขนาดยาปกติสำหรับผู้ใหญ่ตามความแรงที่เห็น ถ้าเป็นยาที่แพทย์ต้องปรับขนาดเฉพาะคน (เช่น ยาความดัน เบาหวาน ยาฆ่าเชื้อ ยาจิตเวช) ให้เขียนว่า "ใช้ตามที่แพทย์สั่ง" พร้อมข้อปฏิบัติทั่วไป
+- เด็ก หญิงตั้งครรภ์/ให้นมบุตร ผู้ป่วยโรคตับหรือไต ให้แนะนำปรึกษาเภสัชกร/แพทย์ก่อนใช้ ห้ามระบุขนาดยาเด็กเอง${age ? `\n- ผู้ใช้อายุ ${age} ปี` : ''}`;
+  const prompt = `ข้อความที่ระบบอ่านตัวหนังสือ (OCR) อ่านได้เบื้องต้น (อาจผิด ใช้ประกอบเท่านั้น): "${ocrText || '-'}"
+
+รายชื่อยาที่น่าจะเป็น (จากฐานข้อมูลบัญชียาหลัก เทียบกับข้อความ OCR):
+${candList}
+
+ตอบ JSON รูปแบบนี้:
+{"extractedText":"ข้อความทั้งหมดที่อ่านได้จากภาพ","isMedicine":true,"activeIngredients":["ชื่อสามัญของตัวยาสำคัญแต่ละตัว"],"drugName":"ชื่อสามัญทางยา","brandName":"ชื่อการค้า","strength":"ความแรง เช่น 10 mg","dosageForm":"รูปแบบยา เช่น ยาเม็ด","evidence":"คำบนฉลากที่ยืนยันชื่อยา","confidence":"high|medium|low","usedFor":"ใช้รักษาอะไร","howToUse":"วิธีใช้ทั่วไป","labelInstruction":"วิธีใช้ที่พิมพ์บนฉลาก","sideEffects":"ผลข้างเคียงที่พบบ่อย","cautions":"ข้อควรระวัง"}`;
+  return { system, prompt };
+}
+
+function parseScanAnswer(text) {
+  const raw = parseJSON(text, null) || parseJSON((String(text).match(/\{[\s\S]*\}/) || [''])[0], null);
+  if (!raw || typeof raw !== 'object') return null;
+  const field = (k, max = 600) => str(Array.isArray(raw[k]) ? raw[k].join(', ') : raw[k], max);
+  const ingredients = (Array.isArray(raw.activeIngredients) ? raw.activeIngredients : [])
+    .map((x) => str(x, 120)).filter(Boolean).slice(0, 6);
+  const isMedicine = raw.isMedicine !== false;
+  return {
+    isMedicine,
+    drugName: isMedicine ? field('drugName', 200) : '',
+    brandName: field('brandName', 200),
+    activeIngredients: ingredients,
+    strength: field('strength', 100),
+    dosageForm: field('dosageForm', 100),
+    usedFor: field('usedFor'),
+    howToUse: field('howToUse'),
+    labelInstruction: field('labelInstruction'),
+    sideEffects: field('sideEffects'),
+    cautions: field('cautions'),
+    evidence: field('evidence', 300),
+    extractedText: field('extractedText', 1500),
+    confidence: ['high', 'medium', 'low'].includes(raw.confidence) ? raw.confidence : 'low',
+  };
+}
+
+// ชื่อที่ AI ตอบ → ยาในบัญชียาหลัก (ลองชื่อสามัญ → ตัวยาสำคัญ → ชื่อการค้า)
+function matchAnswer(result) {
+  const tries = [result.drugName, result.activeIngredients.join(' + '), result.brandName].filter(Boolean);
+  for (const t of tries) {
+    const viaRef = ref.resolveName(t);
+    const found = findMedicinesInText(t);
+    if (viaRef && !found.some((m) => m.id === viaRef.id)) {
+      found.unshift(toMedicine(db.prepare('SELECT * FROM medicines WHERE id = ?').get(viaRef.id)));
+    }
+    if (found.length) return found;
+  }
+  return [];
+}
+
+// ชื่อยามีหลักฐานในข้อความบนฉลากไหม (กัน AI ตอบชื่อยาที่ไม่ได้เขียนไว้ในภาพ)
+function hasEvidence(result, med, ocrText) {
+  const tokens = new Set(nameWords(`${result.extractedText} ${result.evidence} ${ocrText}`));
+  if (!tokens.size) return false;
+  const names = [result.drugName, result.brandName, ...result.activeIngredients, med?.genericName, med?.matchedAlias].filter(Boolean);
+  return names.some((n) => {
+    const words = nameWords(n).filter((w) => !COMMON_FIRST_WORDS.has(w));
+    return words.length > 0 && wordHit(words[0], tokens) > 0;
+  });
+}
+
+async function askVision({ image, ocrText, candidates, age, excludeModels = [] }) {
+  const { system, prompt } = scanPrompts(ocrText, candidates, age);
+  const out = await callAI({
+    system,
+    json: true,
+    temperature: 0.1,
+    maxTokens: 1800,
+    excludeModels,
+    withMeta: true,
+    contents: [{ role: 'user', parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: image } }] }],
+  });
+  const result = parseScanAnswer(out.text);
+  if (!result) return null;
+  const matches = result.drugName || result.brandName ? matchAnswer(result) : [];
+  return { result, matches, model: out.model };
+}
+
+router.post('/scan', unlessEval(scanLimit), async (req, res) => {
   const ocrText = str(req.body?.ocrText, 3000);
   const image = typeof req.body?.image === 'string' ? req.body.image.replace(/^data:image\/\w+;base64,/, '') : '';
+  const quick = req.body?.quick === true; // สแกนสดอัตโนมัติ: ไม่ขอความเห็นที่สอง (ประหยัดโควตา)
 
-  if (!hasAI() || !image) {
+  // noAI: ใช้แค่ข้อความจาก OCR จับคู่กับฐานข้อมูล (หน้าทดสอบใช้เทียบผล "ไม่มี AI" กับ "มี AI")
+  if (!hasAI() || !image || req.body?.noAI === true) {
     const matches = findMedicinesInText(ocrText);
     return res.json({
       mode: 'ocr',
@@ -151,53 +311,74 @@ router.post('/scan', scanLimit, async (req, res) => {
   }
 
   const u = db.prepare('SELECT age FROM users WHERE id = ?').get(req.userId) || {};
-  const system = `คุณคือเภสัชกรไทย ดูภาพยา (ฉลาก กล่อง ขวด หรือแผงยา ซึ่งอาจเอียง กลับหัว สะท้อนแสง หรือมีแค่บางส่วน) แล้วระบุว่าเป็นยาอะไร
-ตอบเป็น JSON ภาษาไทยเท่านั้น (ชื่อยาเป็นภาษาอังกฤษ)
-กติกา:
-- ระบุยาจากข้อความที่เห็นจริงในภาพเท่านั้น ถ้าอ่านชื่อยาไม่ได้ ให้ drugName เป็น "" และ confidence เป็น "low" ห้ามเดา
-- labelInstruction: ใส่เฉพาะวิธีใช้ที่พิมพ์อยู่บนบรรจุภัณฑ์ในภาพ ถ้าไม่มี ให้ใส่ ""
-- usedFor / howToUse / sideEffects / cautions: ข้อมูลทั่วไปของยานี้ตามเอกสารกำกับยามาตรฐาน สำหรับผู้ใหญ่ เขียนสั้น เข้าใจง่ายสำหรับผู้สูงอายุ
-- howToUse: ระบุขนาดยาปกติสำหรับผู้ใหญ่ตามความแรงที่เห็นในภาพ ถ้าเป็นยาที่ต้องให้แพทย์สั่งและปรับขนาดตามคน (เช่น ยาความดัน เบาหวาน ยาฆ่าเชื้อ ยาจิตเวช) ให้เขียนว่า "ใช้ตามที่แพทย์สั่ง" พร้อมข้อปฏิบัติทั่วไป
-- เด็ก หญิงตั้งครรภ์/ให้นมบุตร ผู้ป่วยโรคตับหรือไต ให้แนะนำปรึกษาเภสัชกร/แพทย์ก่อนใช้ ห้ามระบุขนาดยาเด็กเอง${u.age ? `\n- ผู้ใช้อายุ ${u.age} ปี` : ''}`;
-  const prompt = `ข้อความที่ OCR อ่านได้เบื้องต้น (อาจผิด): "${ocrText}"
-ตอบ JSON รูปแบบนี้:
-{"isMedicine":true,"drugName":"ชื่อสามัญทางยา","brandName":"ชื่อการค้า","strength":"ความแรง เช่น 10 mg","dosageForm":"รูปแบบยา เช่น ยาเม็ด","usedFor":"ใช้รักษาอะไร","howToUse":"วิธีใช้ทั่วไป","labelInstruction":"วิธีใช้ที่พิมพ์บนฉลาก","sideEffects":"ผลข้างเคียงที่พบบ่อย","cautions":"ข้อควรระวัง","extractedText":"ข้อความที่อ่านได้จากภาพ","confidence":"high|medium|low"}`;
+  // 1) รายชื่อยาที่น่าจะเป็นจากข้อความ OCR (ชื่อสามัญ + ชื่อการค้า/ชื่อพ้อง สะกดผิดเล็กน้อยก็เจอ)
+  const candidates = ocrText ? findMedicinesInText(ocrText, 8) : [];
 
-  const text = await callAI({
-    system,
-    json: true,
-    contents: [{ role: 'user', parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: image } }] }],
-  });
-  const raw = parseJSON(text, null) || parseJSON((text.match(/\{[\s\S]*\}/) || [''])[0], null);
-  if (!raw || typeof raw !== 'object') throw new HttpError(502, 'AI อ่านฉลากไม่สำเร็จ กรุณาลองใหม่');
-  const field = (k, max = 600) => str(raw[k], max);
-  const result = {
-    isMedicine: raw.isMedicine !== false,
-    drugName: field('drugName', 200),
-    brandName: field('brandName', 200),
-    strength: field('strength', 100),
-    dosageForm: field('dosageForm', 100),
-    usedFor: field('usedFor'),
-    howToUse: field('howToUse'),
-    labelInstruction: field('labelInstruction'),
-    sideEffects: field('sideEffects'),
-    cautions: field('cautions'),
-    extractedText: field('extractedText', 1500),
-    confidence: ['high', 'medium', 'low'].includes(raw.confidence) ? raw.confidence : 'low',
-  };
+  const first = await askVision({ image, ocrText, candidates, age: u.age });
+  if (!first) throw new HttpError(502, 'AI อ่านฉลากไม่สำเร็จ กรุณาลองใหม่');
+  let { result, matches } = first;
+  const verification = { ocrAgree: false, evidence: false, secondOpinion: null, models: [first.model] };
+
+  // 3) ตรวจคำตอบ
+  const top = matches[0];
+  verification.ocrAgree = Boolean(top && candidates.length && sameMed(top, candidates[0]));
+  verification.evidence = result.drugName ? hasEvidence(result, top, ocrText) : false;
+  let level = CONF_LEVEL[result.confidence];
+  if (result.drugName) {
+    if (verification.ocrAgree) level = Math.max(level, 1) + (level >= 1 ? 1 : 0); // OCR กับ AI ตอบตรงกัน
+    else if (!verification.evidence) level -= 1; // ไม่เจอชื่อยาในข้อความบนฉลากเลย
+    if (!top) level = Math.min(level, 1); // ไม่อยู่ในบัญชียาหลัก/ชื่อการค้าที่รู้จัก
+  }
+  level = Math.max(0, Math.min(2, level));
+
+  // 4) ไม่แน่ใจ → ถามโมเดลอีกตัว
+  let alternatives = [];
+  if (!quick && result.isMedicine && level < 2 && hasSecondModel()) {
+    try {
+      const second = await askVision({ image, ocrText, candidates, age: u.age, excludeModels: [first.model] });
+      if (second) {
+        verification.models.push(second.model);
+        const a = matches[0];
+        const b = second.matches[0];
+        if (a && b && sameMed(a, b)) {
+          verification.secondOpinion = 'agree';
+          level = Math.min(2, level + 1);
+        } else if (!result.drugName && second.result.drugName && CONF_LEVEL[second.result.confidence] >= 1 && b) {
+          // ตัวแรกอ่านไม่ออก แต่ตัวที่สองอ่านได้ → ใช้คำตอบตัวที่สอง (ความมั่นใจปานกลาง)
+          verification.secondOpinion = 'filled';
+          ({ result, matches } = second);
+          verification.evidence = hasEvidence(second.result, b, ocrText);
+          level = verification.evidence ? 1 : 0;
+        } else if (a || b) {
+          verification.secondOpinion = 'disagree';
+          verification.otherName = second.result.drugName || second.result.brandName || '';
+          level = 0;
+          const seen = new Set();
+          alternatives = [...matches.slice(0, 2), ...second.matches.slice(0, 2)].filter((m) => {
+            const k = ref.genericKey(m.genericName);
+            return seen.has(k) ? false : seen.add(k);
+          });
+        }
+      }
+    } catch { /* โมเดลที่สองใช้ไม่ได้ (เช่น โควตา): ใช้คำตอบแรกตามเดิม */ }
+  }
+  result.confidence = LEVEL_CONF[level];
+
   // ความมั่นใจต่ำ = ไม่แสดงวิธีใช้ กันผู้ใช้ทำตามข้อมูลของยาผิดตัว
   if (!result.drugName || result.confidence === 'low') {
     result.usedFor = ''; result.howToUse = ''; result.sideEffects = ''; result.cautions = '';
   }
+  // ตอบต่างกัน: แสดงตัวเลือกทั้งหมดให้ผู้ใช้เลือกเอง
+  if (alternatives.length) matches = alternatives;
+  else if (!matches.length && result.drugName) matches = findMedicinesInText(`${result.drugName} ${ocrText}`);
 
-  // จับคู่จากชื่อที่ AI อ่านได้ก่อน (แม่นกว่า) ถ้าไม่เจอค่อยใช้ข้อความจาก OCR
-  const byName = result.drugName ? findMedicinesInText(result.drugName) : [];
-  const matches = byName.length ? byName : findMedicinesInText(`${result.drugName} ${ocrText}`);
   const allergies = db.prepare('SELECT * FROM allergies WHERE user_id = ?').all(req.userId);
-  const allergyWarnings = result.drugName
-    ? allergyHits(allergies, result.drugName).map((a) => ({ drugName: a.drug_name, symptom: a.symptom, severity: a.severity }))
-    : [];
-  res.json({ mode: 'ai', result, matches, allergyWarnings, disclaimer: DISCLAIMER });
+  const names = [result.drugName, ...matches.map((m) => m.genericName)].filter(Boolean);
+  const seenAllergy = new Set();
+  const allergyWarnings = names.flatMap((n) => allergyHits(allergies, n))
+    .filter((a) => (seenAllergy.has(a.id) ? false : seenAllergy.add(a.id)))
+    .map((a) => ({ drugName: a.drug_name, symptom: a.symptom, severity: a.severity }));
+  res.json({ mode: 'ai', result, matches, verification, allergyWarnings, disclaimer: DISCLAIMER });
 });
 
 // ชื่อที่คนทั่วไปเรียก สำหรับรายการยาประจำ: GET /api/ai/common-names?names=Paracetamol|Cetirizine
@@ -274,7 +455,7 @@ function applyOfficial(info, reference, aiFieldSource) {
 }
 
 // GET /api/ai/medicine-info/:id
-router.get('/medicine-info/:id', infoLimit, async (req, res) => {
+router.get('/medicine-info/:id', unlessEval(infoLimit), async (req, res) => {
   const row = db.prepare('SELECT * FROM medicines WHERE id = ?').get(Number(req.params.id));
   if (!row) throw new HttpError(404, 'ไม่พบข้อมูลยา');
   const reference = ref.referenceFor(row.generic_name);
