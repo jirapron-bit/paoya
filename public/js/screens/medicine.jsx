@@ -73,7 +73,7 @@ function DrugSection({ icon, title, text, tone = 'plain', badge, children }) {
     <div className={`rounded-2xl border p-3.5 ${SECTION_TONES[tone]}`}>
       <h4 className="font-bold text-gray-900 text-sm mb-1.5 flex items-center gap-1.5">
         {icon && <Icon name={icon} className="w-4 h-4 text-[#2D7A4C]" />} {title}
-        {badge && <span className="ml-auto text-[10px] font-medium text-gray-500 bg-white/70 border border-gray-200 px-1.5 py-0.5 rounded-full">{badge}</span>}
+        {badge && <span className="ml-auto pl-1 flex-shrink-0">{badge}</span>}
       </h4>
       {text && <InfoText text={text} />}
       {children}
@@ -81,24 +81,135 @@ function DrugSection({ icon, title, text, tone = 'plain', badge, children }) {
   );
 }
 
-// การ์ดชื่อยา: ชื่อสามัญ / ชื่อไทย / ชื่อวิทยาศาสตร์ / ชื่อการค้า / กลุ่มยา
-function DrugNamesCard({ m, ai }) {
+// ไอคอนเพิ่มเติม (Lucide)
+if (window.PAOYA_ICONS) {
+  const I = window.PAOYA_ICONS;
+  I['file-text'] = I['file-text'] || [['path', { d: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z' }], ['path', { d: 'M14 2v4a2 2 0 0 0 2 2h4' }], ['path', { d: 'M10 9H8' }], ['path', { d: 'M16 13H8' }], ['path', { d: 'M16 17H8' }]];
+  I['chevron-down'] = I['chevron-down'] || [['path', { d: 'm6 9 6 6 6-6' }]];
+  I['chevron-up'] = I['chevron-up'] || [['path', { d: 'm18 15-6-6-6 6' }]];
+  I['alert-octagon'] = I['alert-octagon'] || [['path', { d: 'M12 16h.01' }], ['path', { d: 'M12 8v4' }], ['path', { d: 'M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z' }]];
+}
+
+// ป้ายบอกที่มาของข้อมูลแต่ละส่วน
+const SOURCE_BADGES = {
+  fda_pil: { text: 'อย.', cls: 'bg-green-100 text-green-800 border-green-200' },
+  fda_th: { text: 'อย.', cls: 'bg-green-100 text-green-800 border-green-200' },
+  fda_reg: { text: 'อย.', cls: 'bg-green-100 text-green-800 border-green-200' },
+  tmt: { text: 'TMT', cls: 'bg-green-100 text-green-800 border-green-200' },
+  nlem: { text: 'บัญชียาหลัก', cls: 'bg-green-100 text-green-800 border-green-200' },
+  rxnorm: { text: 'RxNorm', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+  openfda: { text: 'FDA สหรัฐฯ · แปลโดย AI', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+  app: { text: 'เป๋ายา', cls: 'bg-gray-100 text-gray-600 border-gray-200' },
+  ai: { text: 'สรุปโดย AI', cls: 'bg-purple-50 text-purple-700 border-purple-200' },
+};
+function SourceBadge({ source }) {
+  const ids = String(source || '').split(',').filter(Boolean);
+  const seen = new Set();
+  const list = ids.map((id) => SOURCE_BADGES[id] || { text: id, cls: 'bg-gray-100 text-gray-600 border-gray-200' })
+    .filter((b) => (seen.has(b.text) ? false : seen.add(b.text)));
+  if (!list.length) return null;
+  return (
+    <span className="inline-flex flex-wrap gap-1 align-middle">
+      {list.map((b) => <span key={b.text} className={`text-[10px] font-medium border px-1.5 py-0.5 rounded-full whitespace-nowrap ${b.cls}`}>{b.text}</span>)}
+    </span>
+  );
+}
+
+// การ์ดชื่อยา: ชื่อสามัญ / ชื่อไทย / ชื่อพ้อง / ชื่อวิทยาศาสตร์ / ชื่อการค้า / กลุ่มยา (พร้อมป้ายที่มา)
+function DrugNamesCard({ m, ai, reference }) {
+  const [allTrade, setAllTrade] = useState(false);
+  const names = reference?.names || {};
+  const fs = ai.info?.fieldSources || {};
+  const trade = names.trade || [];
+  const synonyms = (names.synonym || []).filter((s) => s.name.toLowerCase() !== m.genericName.toLowerCase());
+  const tradeShown = allTrade ? trade : trade.slice(0, 8);
   const rows = [
-    ['ชื่อเรียกทั่วไป', ai.info?.commonName],
-    ['ชื่อสามัญ', m.genericName],
-    ['ชื่อภาษาไทย', ai.info?.thaiName],
-    ['ชื่อวิทยาศาสตร์', ai.info?.scientificName],
-    ['ชื่อการค้า', ai.info?.brandNames],
-    ['กลุ่มยา', [ai.info?.drugClass, m.subgroup].filter(Boolean).join('\n')],
-  ].filter(([, v]) => v);
+    ['ชื่อเรียกทั่วไป', ai.info?.commonName, ai.info?.commonName && 'ai'],
+    ['ชื่อสามัญ', m.genericName, 'nlem'],
+    ['ชื่อภาษาไทย', ai.info?.thaiName, ai.info?.thaiName && 'ai'],
+    ['ชื่อพ้อง/ชื่อสากล', synonyms.map((s) => s.name).join(', '), [...new Set(synonyms.flatMap((s) => s.sources))].join(',')],
+    ['ชื่อวิทยาศาสตร์', ai.info?.scientificName, 'ai'],
+  ];
+  if (!trade.length) rows.push(['ชื่อการค้า', ai.info?.brandNames, fs.brandNames || 'ai']);
+  rows.push(['กลุ่มยา', [ai.info?.drugClass, m.subgroup].filter(Boolean).join('\n'), m.subgroup ? (ai.info?.drugClass ? 'nlem,ai' : 'nlem') : 'ai']);
   return (
     <div className="bg-white rounded-2xl border border-gray-100 divide-y divide-gray-100">
-      {rows.map(([k, v]) => (
+      {rows.filter(([, v]) => v).map(([k, v, src]) => (
         <div key={k} className="flex gap-3 px-3.5 py-2.5">
           <span className="text-xs font-bold text-gray-500 flex-shrink-0 pt-0.5" style={{ width: '6.5rem' }}>{k}</span>
-          <span className="text-sm text-gray-800 leading-relaxed whitespace-pre-line break-words min-w-0">{v}</span>
+          <span className="text-sm text-gray-800 leading-relaxed whitespace-pre-line break-words min-w-0 flex-1">
+            {v} {src && <SourceBadge source={src} />}
+          </span>
         </div>
       ))}
+      {trade.length > 0 && (
+        <div className="flex gap-3 px-3.5 py-2.5">
+          <span className="text-xs font-bold text-gray-500 flex-shrink-0 pt-0.5" style={{ width: '6.5rem' }}>ชื่อการค้า</span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap gap-1.5">
+              {tradeShown.map((t) => (
+                <span key={t.name} className="text-xs bg-gray-50 border border-gray-200 text-gray-800 px-2 py-0.5 rounded-full">
+                  {t.name}{t.region === 'US' ? <span className="text-gray-400"> · สหรัฐฯ</span> : null}
+                </span>
+              ))}
+              {trade.length > 8 && (
+                <button onClick={() => setAllTrade((v) => !v)} className="text-xs text-[#2D7A4C] font-bold px-1">
+                  {allTrade ? 'ย่อ' : `+${(names.tradeTotal || trade.length) - 8} ชื่อ`}
+                </button>
+              )}
+            </div>
+            <div className="mt-1.5"><SourceBadge source={[...new Set(trade.flatMap((t) => t.sources))].join(',')} /></div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// เอกสารทางการที่ใช้ (อย. / FDA) — กดดูข้อความต้นฉบับและลิงก์ไปเอกสารจริงได้
+const DOC_SECTION_TITLES = {
+  boxedWarning: 'คำเตือนสำคัญ', indications: 'ข้อบ่งใช้', howToUse: 'วิธีใช้', contraindications: 'ข้อห้ามใช้', cautions: 'ข้อควรระวัง',
+  sideEffects: 'อันตราย/ผลข้างเคียง', interactions: 'ยาที่ใช้ร่วมกัน', pregnancy: 'หญิงตั้งครรภ์', storage: 'การเก็บรักษา',
+  overdose: 'ใช้ยาเกินขนาด', missedDose: 'ลืมใช้ยา', composition: 'ลักษณะและส่วนประกอบ',
+};
+function OfficialDocsCard({ docs }) {
+  const [open, setOpen] = useState(-1);
+  if (!docs?.length) return null;
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 p-3.5">
+      <h4 className="font-bold text-gray-900 text-sm mb-2 flex items-center gap-1.5">
+        <Icon name="file-text" className="w-4 h-4 text-[#2D7A4C]" /> เอกสารอ้างอิงทางการ
+      </h4>
+      <div className="space-y-2">
+        {docs.map((d, i) => (
+          <div key={i} className="rounded-xl border border-gray-100 bg-gray-50">
+            <button onClick={() => setOpen(open === i ? -1 : i)} className="w-full text-left px-3 py-2 flex items-start gap-2">
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-gray-800 leading-snug">{d.title}</p>
+                <p className="text-[11px] text-gray-500 mt-0.5">
+                  {d.source.label}{d.publishedAt ? ` · ${formatDateTH(d.publishedAt)}` : ''}{d.lang === 'en' ? ' · ภาษาอังกฤษ' : ''}
+                </p>
+              </div>
+              <Icon name={open === i ? 'chevron-up' : 'chevron-down'} className="w-4 h-4 text-gray-400 flex-shrink-0 mt-1" />
+            </button>
+            {open === i && (
+              <div className="px-3 pb-3 space-y-2">
+                {Object.entries(d.sections).map(([k, v]) => (
+                  <div key={k}>
+                    <p className="text-xs font-bold text-gray-600">{DOC_SECTION_TITLES[k] || k}</p>
+                    <p className="text-xs text-gray-700 leading-relaxed whitespace-pre-line break-words">{v}</p>
+                  </div>
+                ))}
+                {d.url && (
+                  <a href={d.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-[#2D7A4C] underline">
+                    เปิดเอกสารต้นฉบับ <Icon name="external" className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -135,6 +246,7 @@ function MedicineDetailScreen({ medicineId, goBack, openMedicine, askAI }) {
   const aiInfo = ai.info;
   const [showAdd, setShowAdd] = useState(false);
   const m = data?.medicine;
+  const src = (field) => aiInfo?.fieldSources?.[field] || (aiInfo?.[field] ? 'ai' : '');
 
   const onToggleFav = async () => {
     const isFavorite = await toggleFavorite(m);
@@ -204,33 +316,39 @@ function MedicineDetailScreen({ medicineId, goBack, openMedicine, askAI }) {
             </div>
           </div>
 
-          <DrugNamesCard m={m} ai={ai} />
+          <DrugNamesCard m={m} ai={ai} reference={data.reference} />
           <AIStatusNote ai={ai} />
 
-          <DrugSection icon="sparkles" title="สรรพคุณยา" text={aiInfo?.properties} tone="green" />
-          <DrugSection icon="pill" title="ข้อบ่งใช้" text={aiInfo?.indications} tone="green" />
-          <DrugSection icon="clock" title="วิธีใช้ / ขนาดยาทั่วไป (ผู้ใหญ่)" text={aiInfo?.howToUse} tone="blue" />
-          <DrugSection icon="check-circle" title="เงื่อนไขการใช้ยา" badge="บัญชียาหลัก"
+          <DrugSection icon="sparkles" title="สรรพคุณยา" text={aiInfo?.properties} tone="green" badge={<SourceBadge source={src('properties')} />} />
+          <DrugSection icon="pill" title="ข้อบ่งใช้" text={aiInfo?.indications} tone="green" badge={<SourceBadge source={src('indications')} />} />
+          <DrugSection icon="clock" title="วิธีใช้ / ขนาดยาทั่วไป (ผู้ใหญ่)" text={aiInfo?.howToUse} tone="blue" badge={<SourceBadge source={src('howToUse')} />} />
+          <DrugSection icon="clock" title="ถ้าลืมกินยา" text={aiInfo?.missedDose} badge={<SourceBadge source={src('missedDose')} />} />
+          <DrugSection icon="check-circle" title="เงื่อนไขการใช้ยา" badge={<SourceBadge source="nlem" />}
             text={m.conditions || 'ไม่มีเงื่อนไข'} tone={m.conditions && m.conditions !== 'ไม่มีเงื่อนไข' ? 'warn' : 'plain'} />
-          <DrugSection icon="x" title="ข้อห้ามใช้" text={aiInfo?.contraindications} tone="danger" />
-          <DrugSection icon="alert-triangle" title="ข้อควรระวัง / คำเตือน" text={aiInfo?.cautions} tone="warn">
+          <DrugSection icon="x" title="ข้อห้ามใช้" text={aiInfo?.contraindications} tone="danger" badge={<SourceBadge source={src('contraindications')} />} />
+          <DrugSection icon="alert-triangle" title="ข้อควรระวัง / คำเตือน" text={aiInfo?.cautions} tone="warn" badge={aiInfo?.cautions ? <SourceBadge source={src('cautions')} /> : <SourceBadge source="nlem" />}>
             {m.remarks && m.remarks !== 'ไม่มี' && (
               <p className={`text-sm text-gray-700 leading-relaxed ${aiInfo?.cautions ? 'mt-2 pt-2 border-t border-amber-200' : ''}`}>
                 <span className="font-bold">หมายเหตุจากบัญชียาหลัก:</span> {m.remarks.replace(/^\s*หมายเหตุ\s*:\s*/, '')}
               </p>
             )}
           </DrugSection>
-          <DrugSection icon="info" title="ผลข้างเคียง" text={aiInfo?.sideEffects} />
-          <DrugSection icon="alert-circle" title="ยา/อาหารที่ไม่ควรใช้ร่วมกัน" text={aiInfo?.interactions} />
-          <DrugSection icon="heart" title="หญิงตั้งครรภ์และให้นมบุตร" text={aiInfo?.pregnancy} />
-          <DrugSection icon="package" title="การเก็บรักษา" text={aiInfo?.storage} />
-          <DrugSection icon="sparkles" title="คำแนะนำเพิ่มเติม" text={aiInfo?.tips} />
+          <DrugSection icon="info" title="ผลข้างเคียง" text={aiInfo?.sideEffects} badge={<SourceBadge source={src('sideEffects')} />} />
+          <DrugSection icon="alert-circle" title="ยา/อาหารที่ไม่ควรใช้ร่วมกัน" text={aiInfo?.interactions} badge={<SourceBadge source={src('interactions')} />} />
+          <DrugSection icon="heart" title="หญิงตั้งครรภ์และให้นมบุตร" text={aiInfo?.pregnancy} badge={<SourceBadge source={src('pregnancy')} />} />
+          <DrugSection icon="alert-octagon" title="ถ้ากินยาเกินขนาด" text={aiInfo?.overdose} tone="danger" badge={<SourceBadge source={src('overdose')} />} />
+          <DrugSection icon="package" title="การเก็บรักษา" text={aiInfo?.storage} badge={<SourceBadge source={src('storage')} />} />
+          <DrugSection icon="sparkles" title="คำแนะนำเพิ่มเติม" text={aiInfo?.tips} badge={<SourceBadge source={src('tips')} />} />
           {aiInfo && (
             <p className="text-[11px] text-gray-400 px-1 flex gap-1">
-              <Icon name="sparkles" className="w-3 h-3 flex-shrink-0 mt-0.5" />
-              <span>ชื่อภาษาไทย ชื่อวิทยาศาสตร์ ชื่อการค้า สรรพคุณ ข้อบ่งใช้ วิธีใช้ ข้อห้ามใช้ และข้อควรระวัง สรุปโดย AI จากข้อมูลยามาตรฐาน {ai.disclaimer} ถ้าแพทย์สั่งวิธีใช้ต่างจากนี้ ให้ทำตามแพทย์</span>
+              <Icon name="info" className="w-3 h-3 flex-shrink-0 mt-0.5" />
+              <span>
+                ป้ายสีเขียว = ข้อมูลจากหน่วยงานในไทย (อย. / TMT / บัญชียาหลัก) · ป้ายสีฟ้า = เอกสารทางการต่างประเทศ แปลเป็นไทยโดย AI · ป้ายสีม่วง = สรุปโดย AI (ไม่มีเอกสารอ้างอิง)
+                {' '}{ai.disclaimer} ถ้าแพทย์สั่งวิธีใช้ต่างจากนี้ ให้ทำตามแพทย์
+              </span>
             </p>
           )}
+          <OfficialDocsCard docs={data.reference?.docs} />
 
           <InfoBlock title="ข้อมูลบัญชียาหลัก">
             {accountText(m.accountNew)}{m.accountOld ? ` (เดิม: บัญชี ${m.accountOld})` : ''}{'\n'}
@@ -260,7 +378,8 @@ function MedicineDetailScreen({ medicineId, goBack, openMedicine, askAI }) {
           </div>
 
           <p className="text-[11px] text-gray-400 text-center px-4 pt-2">
-            ข้อมูลนี้มาจากบัญชียาหลักแห่งชาติ ใช้เพื่อการอ้างอิงเท่านั้น วิธีใช้และขนาดยาให้ทำตามแพทย์ เภสัชกร หรือฉลากยา
+            ที่มา: บัญชียาหลักแห่งชาติ{(data.reference?.sources || []).filter((x) => x.id !== 'nlem' && x.id !== 'app').map((x) => `, ${x.label}`).join('')}
+            {' '}ใช้เพื่อการอ้างอิงเท่านั้น วิธีใช้และขนาดยาให้ทำตามแพทย์ เภสัชกร หรือฉลากยา
           </p>
         </div>
       )}

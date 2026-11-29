@@ -3,6 +3,7 @@ const express = require('express');
 const { db } = require('../db');
 const { requireAuth, optionalAuth } = require('../auth');
 const { HttpError, str, int, allergyMatches } = require('../util');
+const ref = require('../refdata');
 
 const router = express.Router();
 
@@ -40,7 +41,17 @@ router.get('/categories', (_req, res) => {
 // รายชื่อยาแบบสั้น (ไม่ซ้ำชื่อ) สำหรับจับคู่ข้อความจากกล้องสแกนในเบราว์เซอร์
 router.get('/names', (_req, res) => {
   const rows = db.prepare('SELECT MIN(id) AS id, generic_name AS name FROM medicines GROUP BY generic_name ORDER BY name').all();
-  res.json({ items: rows });
+  // ชื่อการค้า/ชื่อพ้องจากแหล่งทางการ (TMT, อย., RxNorm) → กล้องอ่านกล่องยาที่มีแต่ชื่อการค้าได้
+  res.json({ items: rows, aliases: ref.scanAliases() });
+});
+
+// ที่มาของข้อมูลยา (บัญชียาหลัก + แหล่งอ้างอิงที่โหลดอยู่)
+router.get('/sources', (_req, res) => {
+  const nlem = db.prepare('SELECT COUNT(*) AS n, MAX(announced_at) AS at FROM medicines').get();
+  res.json({
+    nlem: { label: 'บัญชียาหลักแห่งชาติ', count: nlem.n, announcedAt: nlem.at },
+    sources: ref.sourcesSummary(),
+  });
 });
 
 // แนะนำชื่อยาตอนพิมพ์ (ช่องชื่อยาประจำ): /api/medicines/suggest?q=พารา
@@ -56,17 +67,22 @@ router.get('/suggest', (req, res) => {
   for (const [aliases, name, label] of THAI_NAMES) {
     if (aliases.some((a) => a.includes(q) || q.includes(a)) || label.includes(q) || name.toLowerCase().startsWith(q)) add(name, label);
   }
-  // 2) ชื่อเรียกที่ AI เคยสรุปเก็บไว้ (ยาที่เคยเปิดดูในแอป)
+  // 2) ชื่อการค้า/ชื่อไทยจากแหล่งทางการ (อย., TMT, RxNorm)
+  for (const a of ref.suggestAliases(q)) {
+    const tag = a.kind === 'trade' ? 'ชื่อการค้า' : a.kind === 'synonym' ? 'ชื่อพ้อง' : '';
+    add(shortName(a.generic), tag ? `${a.alias} (${tag})` : a.alias);
+  }
+  // 3) ชื่อเรียกที่ AI เคยสรุปเก็บไว้ (ยาที่เคยเปิดดูในแอป)
   try {
     const like = `%${q.replace(/[%_\\]/g, '\\$&')}%`;
-    const rows = db.prepare(`SELECT cache_key, data FROM medicine_ai_info WHERE cache_key LIKE '%|v3'
+    const rows = db.prepare(`SELECT cache_key, data FROM medicine_ai_info WHERE cache_key LIKE '%|v3%'
       AND (json_extract(data, '$.commonName') LIKE ? ESCAPE '\\' OR json_extract(data, '$.thaiName') LIKE ? ESCAPE '\\') LIMIT 10`).all(like, like);
     for (const r of rows) {
       const d = JSON.parse(r.data);
       add(shortName(r.cache_key.split('|')[0].replace(/\b\w/g, (c) => c.toUpperCase())), d.commonName || d.thaiName);
     }
   } catch { /* ยังไม่มีตารางข้อมูล AI */ }
-  // 3) ชื่อสามัญในบัญชียาหลัก (ภาษาอังกฤษ)
+  // 4) ชื่อสามัญในบัญชียาหลัก (ภาษาอังกฤษ)
   if (/[a-z]/.test(q)) {
     const like = `${q.replace(/[%_\\]/g, '\\$&')}%`;
     const rows = db.prepare(`SELECT DISTINCT generic_name FROM medicines WHERE lower(generic_name) LIKE ? ESCAPE '\\' ORDER BY length(generic_name) LIMIT 8`).all(like);
@@ -86,8 +102,11 @@ router.get('/', optionalAuth, (req, res) => {
   const params = [];
   if (q) {
     const like = `%${q.replace(/[%_\\]/g, '\\$&')}%`;
-    where.push(`(generic_name LIKE ? ESCAPE '\\' OR dosage_form LIKE ? ESCAPE '\\' OR subgroup LIKE ? ESCAPE '\\' OR main_group LIKE ? ESCAPE '\\')`);
-    params.push(like, like, like, like);
+    // ค้นด้วยชื่อการค้า/ชื่อไทยได้ด้วย เช่น "Tylenol", "ซาร่า", "ยาพารา"
+    const viaAlias = [...new Set([ref.resolveName(q), ...ref.suggestAliases(q, 10)].filter(Boolean).map((a) => a.generic))];
+    const aliasSql = viaAlias.length ? ` OR generic_name IN (${viaAlias.map(() => '?').join(', ')})` : '';
+    where.push(`(generic_name LIKE ? ESCAPE '\\' OR dosage_form LIKE ? ESCAPE '\\' OR subgroup LIKE ? ESCAPE '\\' OR main_group LIKE ? ESCAPE '\\'${aliasSql})`);
+    params.push(like, like, like, like, ...viaAlias);
   }
   if (category) {
     where.push('main_group = ?');
@@ -140,7 +159,7 @@ router.get('/:id', optionalAuth, (req, res) => {
        ON CONFLICT(user_id, medicine_id) DO UPDATE SET viewed_at = strftime('%Y-%m-%d %H:%M:%f', 'now')`
     ).run(req.userId, id);
     const allergies = db.prepare('SELECT * FROM allergies WHERE user_id = ?').all(req.userId);
-    allergyWarnings = allergyMatches(allergies, row.generic_name)
+    allergyWarnings = ref.allergyHits(allergies, row.generic_name)
       .map((a) => ({ drugName: a.drug_name, symptom: a.symptom, severity: a.severity }));
   }
 
@@ -152,6 +171,7 @@ router.get('/:id', optionalAuth, (req, res) => {
     medicine: toMedicine(row, favs),
     otherForms: otherForms.map((r) => toMedicine(r, favs)),
     allergyWarnings,
+    reference: ref.referenceFor(row.generic_name),
   });
 });
 

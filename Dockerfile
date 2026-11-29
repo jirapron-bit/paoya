@@ -14,6 +14,8 @@ RUN npm install --omit=dev --no-audit --no-fund && npm cache clean --force
 COPY server ./server
 COPY public ./public
 COPY data/medicines.json ./data/medicines.json
+# ข้อมูลอ้างอิงจากแหล่งทางการ (TMT, อย., RxNorm, openFDA) ที่สร้างด้วย scripts/ref/
+COPY data/ref ./data/ref
 RUN mkdir -p /data
 
 EXPOSE 3000

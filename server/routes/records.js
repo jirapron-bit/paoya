@@ -5,6 +5,7 @@ const { db } = require('../db');
 const { HttpError, str, int, num, allergyMatches, parseJSON } = require('../util');
 
 const { resolveThaiName } = require('../thaiDrugNames');
+const ref = require('../refdata');
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^\d{2}:\d{2}$/;
 const VALID_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -60,6 +61,13 @@ const resources = {
       if (thai) {
         if (!v.nickname) v.nickname = v.name;
         v.name = thai.name;
+      } else if (v.name) {
+        // ชื่อการค้า/ชื่อพ้องที่รู้จักจากแหล่งทางการ (เช่น "Sara", "ไทลินอล") → ชื่อสามัญ + เก็บชื่อเดิมเป็นชื่อที่เรียก
+        const r = ref.resolveName(v.name);
+        if (r && r.kind !== 'generic') {
+          if (!v.nickname) v.nickname = v.name;
+          v.name = r.generic.split(' (')[0];
+        }
       }
       if (!v.name) throw new HttpError(400, 'กรุณากรอกชื่อยา หรือชื่อที่เรียก');
       const times = JSON.parse(v.reminder_times);
@@ -165,7 +173,7 @@ function makeRouter({ table, order, fields, finalize = (v) => v, extraOut = () =
 function extraInfo(table, userId, row) {
   if (table !== 'my_meds') return {};
   const allergies = db.prepare('SELECT * FROM allergies WHERE user_id = ?').all(userId);
-  const hits = allergyMatches(allergies, row.name);
+  const hits = require('../refdata').allergyHits(allergies, row.name);
   return hits.length ? { allergyWarnings: hits.map((a) => ({ drugName: a.drug_name, symptom: a.symptom, severity: a.severity })) } : {};
 }
 
@@ -217,7 +225,8 @@ const SALT_WORDS = new Set(['hydrochloride', 'dihydrochloride', 'hcl', 'sodium',
 // ชื่อยา → คีย์ของตัวยา เช่น "Norethisterone 5mg" → "norethisterone", "ยาพารา" → "paracetamol"
 function drugKey(name) {
   const thai = resolveThaiName(name);
-  const n = String(thai ? thai.name : name || '').toLowerCase().replace(/\([^)]*\)/g, ' ');
+  const viaRef = !thai && ref.resolveName(name); // ชื่อการค้า เช่น "Tylenol" = Paracetamol
+  const n = String(thai ? thai.name : viaRef ? viaRef.generic : name || '').toLowerCase().replace(/\([^)]*\)/g, ' ');
   const words = n.split(/[^a-z0-9\u0E00-\u0E7F-]+/).filter((w) => w && !/^\d/.test(w));
   const core = words.filter((w) => !SALT_WORDS.has(w));
   return (core[0] || words[0] || '').trim();
@@ -261,7 +270,9 @@ function commonNameOf(name) {
 }
 function lookupCommonName(name) {
   const thai = resolveThaiName(name);
+  const viaRef = !thai && ref.resolveName(name);
   if (thai) name = thai.name;
+  else if (viaRef) name = viaRef.generic;
   const n = String(name || '').trim().toLowerCase();
   if (!n) return '';
   // ตรงทั้งชื่อก่อน แล้วค่อยหาชื่อที่ขึ้นต้นด้วยชื่อนี้ เช่น "Paracetamol" → "Paracetamol (Acetaminophen)"
@@ -269,7 +280,7 @@ function lookupCommonName(name) {
     || db.prepare("SELECT generic_name FROM medicines WHERE lower(generic_name) LIKE ? || ' %' ORDER BY length(generic_name) LIMIT 1").get(n);
   if (!med) return '';
   const prefix = `${med.generic_name.toLowerCase()}|`;
-  const rows = db.prepare("SELECT data FROM medicine_ai_info WHERE substr(cache_key, 1, ?) = ? AND cache_key LIKE '%|v3'").all(prefix.length, prefix);
+  const rows = db.prepare("SELECT data FROM medicine_ai_info WHERE substr(cache_key, 1, ?) = ? AND cache_key LIKE '%|v3%'").all(prefix.length, prefix);
   for (const r of rows) {
     const d = parseJSON(r.data, null);
     if (d?.commonName || d?.thaiName) return d.commonName || d.thaiName;

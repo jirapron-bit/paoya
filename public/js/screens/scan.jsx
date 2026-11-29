@@ -80,7 +80,7 @@ function wordScore(word, tokens) {
 function buildNameIndex(names) {
   return names.map((n) => ({
     item: n,
-    words: [...new Set(n.name.toLowerCase().split(/[^a-z0-9-]+/).filter((w) => w.length >= 4).map((w) => NAME_SYNONYMS[w] || w))],
+    words: [...new Set((n.matchName || n.name).toLowerCase().split(/[^a-z0-9-]+/).filter((w) => w.length >= 4).map((w) => NAME_SYNONYMS[w] || w))],
   })).filter((n) => n.words.length);
 }
 // คำที่พบบนฉลากยาแทบทุกกล่อง ถ้าชื่อยาขึ้นต้นด้วยคำเหล่านี้ ต้องเจอคำอื่นในชื่อด้วย ไม่งั้นจะจับคู่มั่ว
@@ -212,7 +212,11 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
   const [result, setResult] = useState(null);
   const names = useApi('/medicines/names');
   const status = useApi('/ai/status');
-  const nameList = names.data?.items || [];
+  // ชื่อสามัญจากบัญชียาหลัก + ชื่อการค้า/ชื่อพ้องจากแหล่งทางการ (TMT, อย., RxNorm) เช่น เห็น "TYLENOL" → Paracetamol
+  const nameList = useMemo(() => [
+    ...(names.data?.items || []),
+    ...(names.data?.aliases || []).map((a) => ({ id: a.id, matchName: a.name, name: `${a.name} (${String(a.generic).split(' (')[0]})` })),
+  ], [names.data]);
   const nameIndex = useMemo(() => buildNameIndex(nameList), [nameList]);
   const aiEnabled = !!status.data?.enabled;
   const streamRef = useRef(null);

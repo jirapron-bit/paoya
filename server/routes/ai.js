@@ -8,6 +8,8 @@ const { toMedicine } = require('./medicines');
 const { rateLimit } = require('../rateLimit');
 
 const { resolveThaiName } = require('../thaiDrugNames');
+const ref = require('../refdata');
+const { allergyHits } = ref;
 const router = express.Router();
 // จำกัดการใช้ AI ต่อผู้ใช้ (กันค่าใช้จ่าย API บานปลาย)
 const chatLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: Number(process.env.AI_CHAT_LIMIT) || 30, key: (req) => `u${req.userId}`, message: 'ถามบ่อยเกินไป' });
@@ -103,8 +105,10 @@ const nameWords = (s) => [...new Set(String(s).toLowerCase().split(/[^a-z0-9-]+/
 // หายาในบัญชียาหลักจากข้อความ: ต้องเจอคำแรกของชื่อยาครบทั้งคำ แล้วเรียงตามจำนวนคำที่ตรง
 // เช่น "Amoxicillin 500 mg" → Amoxicillin ธรรมดาก่อน Amoxicillin + Clavulanate
 function findMedicinesInText(text, limit = 5) {
+  // ชื่อการค้า/ชื่อพ้องจากแหล่งทางการ (เช่น "TYLENOL", "ซาร่า", "Acetaminophen") มาก่อน
+  const viaAlias = ref.findAliasesInText(text, limit);
   const tokens = new Set(nameWords(text));
-  if (!tokens.size) return [];
+  if (!tokens.size && !viaAlias.length) return [];
   const names = db.prepare('SELECT MIN(id) AS id, generic_name FROM medicines GROUP BY generic_name').all();
   const scored = [];
   for (const n of names) {
@@ -115,7 +119,12 @@ function findMedicinesInText(text, limit = 5) {
     scored.push({ id: n.id, score: hit * 10 - (words.length - hit) });
   }
   scored.sort((x, y) => y.score - x.score);
-  return scored.slice(0, limit).map((h) => toMedicine(db.prepare('SELECT * FROM medicines WHERE id = ?').get(h.id)));
+  const ids = [...new Set([...viaAlias.map((a) => a.id), ...scored.map((h) => h.id)])].slice(0, limit);
+  return ids.map((id) => {
+    const m = toMedicine(db.prepare('SELECT * FROM medicines WHERE id = ?').get(id));
+    const a = viaAlias.find((x) => x.id === id);
+    return a ? { ...m, matchedAlias: a.alias, matchedVia: a.source } : m;
+  });
 }
 
 // POST /api/ai/scan  { image: 'base64 jpeg (ไม่มี prefix)', ocrText: 'ข้อความที่ OCR อ่านได้' }
@@ -186,7 +195,7 @@ router.post('/scan', scanLimit, async (req, res) => {
   const matches = byName.length ? byName : findMedicinesInText(`${result.drugName} ${ocrText}`);
   const allergies = db.prepare('SELECT * FROM allergies WHERE user_id = ?').all(req.userId);
   const allergyWarnings = result.drugName
-    ? allergyMatches(allergies, result.drugName).map((a) => ({ drugName: a.drug_name, symptom: a.symptom, severity: a.severity }))
+    ? allergyHits(allergies, result.drugName).map((a) => ({ drugName: a.drug_name, symptom: a.symptom, severity: a.severity }))
     : [];
   res.json({ mode: 'ai', result, matches, allergyWarnings, disclaimer: DISCLAIMER });
 });
@@ -202,10 +211,12 @@ router.get('/common-names', (req, res) => {
     const thai = resolveThaiName(name);
     const lookup = thai ? thai.name : name;
     const exact = db.prepare('SELECT id, generic_name FROM medicines WHERE lower(generic_name) = lower(?) ORDER BY id LIMIT 1').get(lookup);
-    const med = exact || (() => { const m = findMedicinesInText(lookup, 1)[0]; return m && { id: m.id, generic_name: m.genericName }; })();
+    const viaRef = !exact && ref.resolveName(lookup); // ชื่อการค้า/ชื่อพ้อง เช่น "Tylenol" → Paracetamol
+    const med = exact || (viaRef && { id: viaRef.id, generic_name: viaRef.generic })
+      || (() => { const m = findMedicinesInText(lookup, 1)[0]; return m && { id: m.id, generic_name: m.genericName }; })();
     if (!med) { items[name] = { medicineId: null, commonName: '', genericName: '' }; continue; }
     const prefix = `${med.generic_name.toLowerCase()}|`;
-    const rows = db.prepare("SELECT data FROM medicine_ai_info WHERE substr(cache_key, 1, ?) = ? AND cache_key LIKE '%|v3'").all(prefix.length, prefix);
+    const rows = db.prepare("SELECT data FROM medicine_ai_info WHERE substr(cache_key, 1, ?) = ? AND cache_key LIKE '%|v3%'").all(prefix.length, prefix);
     let info = null;
     for (const r of rows) { const d = parseJSON(r.data, null); if (d?.commonName) { info = d; break; } }
     items[name] = { medicineId: med.id, genericName: med.generic_name, commonName: info?.commonName || info?.thaiName || (thai ? thai.label.split(' (')[0] : ''), thaiName: info?.thaiName || '' };
@@ -213,15 +224,83 @@ router.get('/common-names', (req, res) => {
   res.json({ items });
 });
 
-// สรุปข้อมูลการใช้ยาด้วย AI สำหรับหน้ารายละเอียดยา: GET /api/ai/medicine-info/:id
+// ---------- ข้อมูลยาสำหรับหน้ารายละเอียดยา ----------
+// ลำดับความน่าเชื่อถือของแต่ละหัวข้อ:
+//   1) เอกสารกำกับยาสำหรับประชาชนของ อย. (ภาษาไทย) — แสดงข้อความจากเอกสารตรง ๆ ไม่ผ่าน AI
+//   2) เอกสารกำกับยา FDA สหรัฐฯ (openFDA) — ให้ AI แปล/สรุปเป็นภาษาไทยจากเอกสารนี้เท่านั้น
+//   3) ไม่มีเอกสาร — AI สรุปจากความรู้ทั่วไป (ติดป้าย "สรุปโดย AI")
+// info.fieldSources บอกที่มาของแต่ละหัวข้อ: 'fda_pil' | 'openfda' | 'ai'
+const DOC_FIELDS = ['indications', 'howToUse', 'contraindications', 'cautions', 'sideEffects', 'interactions', 'pregnancy', 'storage', 'missedDose', 'overdose'];
+const DOC_LABELS = {
+  boxedWarning: 'Boxed warning', indications: 'Indications', howToUse: 'Dosage and administration', contraindications: 'Contraindications',
+  cautions: 'Warnings and precautions', sideEffects: 'Adverse reactions', interactions: 'Drug interactions', pregnancy: 'Pregnancy',
+  storage: 'Storage', overdose: 'Overdosage', missedDose: 'Missed dose', composition: 'Composition',
+};
+const crypto = require('node:crypto');
+
+function docSections(doc) {
+  const s = { ...doc.sections };
+  if (s.boxedWarning) s.cautions = `[คำเตือนสำคัญ] ${s.boxedWarning}\n${s.cautions || ''}`.trim();
+  return s;
+}
+
+// ชื่อการค้าจากแหล่งทางการ (ยี่ห้อที่ขายในไทยก่อน)
+function officialBrandNames(reference) {
+  const trade = reference.names.trade || [];
+  const thai = trade.filter((t) => t.region !== 'US');
+  const list = (thai.length ? thai : trade).slice(0, 8).map((t) => t.name);
+  if (!list.length) return null;
+  return { text: list.join(', ') + (thai.length ? '' : ' (ชื่อการค้าในสหรัฐฯ)'), sources: [...new Set((thai.length ? thai : trade).slice(0, 8).flatMap((t) => t.sources))] };
+}
+
+// ใส่ข้อมูลจากเอกสาร อย. ทับผลจาก AI + บอกที่มาของทุกหัวข้อ
+function applyOfficial(info, reference, aiFieldSource) {
+  const out = { ...info, fieldSources: {} };
+  for (const f of DOC_FIELDS) if (out[f]) out.fieldSources[f] = aiFieldSource(f);
+  for (const f of ['properties', 'tips', 'scientificName', 'drugClass']) if (out[f]) out.fieldSources[f] = 'ai';
+  const thaiDoc = reference.docs.find((d) => d.source.id === 'fda_pil');
+  if (thaiDoc) {
+    const s = docSections(thaiDoc);
+    for (const f of DOC_FIELDS) if (s[f]) { out[f] = s[f]; out.fieldSources[f] = 'fda_pil'; }
+  }
+  const brands = officialBrandNames(reference);
+  if (brands) { out.brandNames = brands.text; out.fieldSources.brandNames = brands.sources.join(','); } else if (out.brandNames) out.fieldSources.brandNames = 'ai';
+  out.usedFor = out.indications;
+  out.basis = {
+    type: reference.docs.length ? 'docs' : 'ai',
+    docs: reference.docs.map((d) => ({ source: d.source, title: d.title, url: d.url, publishedAt: d.publishedAt, lang: d.lang })),
+  };
+  return out;
+}
+
+// GET /api/ai/medicine-info/:id
 router.get('/medicine-info/:id', infoLimit, async (req, res) => {
   const row = db.prepare('SELECT * FROM medicines WHERE id = ?').get(Number(req.params.id));
   if (!row) throw new HttpError(404, 'ไม่พบข้อมูลยา');
-  // v3 = เพิ่มชื่อที่คนทั่วไปเรียก + สรุปสั้นว่าใช้ทำอะไร; v2 = ข้อมูลแบบละเอียด (ชื่อวิทยาศาสตร์ ชื่อการค้า สรรพคุณ ข้อบ่งใช้ ข้อห้ามใช้ ฯลฯ)
-  const key = `${row.generic_name.toLowerCase()}|${String(row.dosage_form || '').toLowerCase()}|v3`;
-  const cached = db.prepare('SELECT data, created_at FROM medicine_ai_info WHERE cache_key = ?').get(key);
-  if (cached) return res.json({ info: parseJSON(cached.data, null), cached: true, disclaimer: DISCLAIMER });
-  if (!hasAI()) return res.json({ info: null, enabled: false });
+  const reference = ref.referenceFor(row.generic_name);
+  const enDoc = reference.docs.find((d) => d.lang === 'en');
+  const thaiDoc = reference.docs.find((d) => d.source.id === 'fda_pil');
+  const groundDocs = [thaiDoc, enDoc].filter(Boolean);
+  // v3 = รูปแบบข้อมูลปัจจุบัน; ถ้ามีเอกสารอ้างอิง key จะผูกกับเวอร์ชันเอกสาร (เอกสารอัปเดต → สรุปใหม่)
+  const docSig = groundDocs.map((d) => `${d.source.id}:${d.publishedAt}:${JSON.stringify(d.sections).length}`).join(',');
+  const key = `${row.generic_name.toLowerCase()}|${String(row.dosage_form || '').toLowerCase()}|v3`
+    + (docSig ? `|d${crypto.createHash('md5').update(docSig).digest('hex').slice(0, 8)}` : '');
+  const aiFieldSource = (f) => (enDoc && docSections(enDoc)[f] ? 'openfda' : thaiDoc && docSections(thaiDoc)[f] ? 'fda_pil' : 'ai');
+  const finish = (info, cached) => res.json({ info: info && applyOfficial(info, reference, aiFieldSource), cached, disclaimer: DISCLAIMER });
+
+  const cached = db.prepare('SELECT data FROM medicine_ai_info WHERE cache_key = ?').get(key);
+  if (cached) return finish(parseJSON(cached.data, null), true);
+  if (!hasAI()) {
+    // ไม่มี AI แต่มีเอกสาร อย. ภาษาไทย → แสดงจากเอกสารได้เลย
+    if (thaiDoc) return finish({ known: true, commonName: '', oneLine: '' }, false);
+    return res.json({ info: null, enabled: false, reference: { docs: reference.docs.length } });
+  }
+
+  const docText = groundDocs.map((d) => {
+    const s = docSections(d);
+    const body = Object.entries(s).filter(([k]) => k !== 'boxedWarning').map(([k, v]) => `## ${DOC_LABELS[k] || k}\n${String(v).slice(0, 1500)}`).join('\n');
+    return `### ${d.title} (${d.source.label}${d.publishedAt ? `, ${d.publishedAt}` : ''})\n${body}`;
+  }).join('\n\n').slice(0, 9000);
 
   const system = `คุณคือเภสัชกรไทย ให้ข้อมูลยาทั่วไปตามเอกสารกำกับยามาตรฐาน ตอบเป็น JSON ภาษาไทยเท่านั้น (ยกเว้นชื่อยาภาษาอังกฤษ) เขียนสั้น ชัด เข้าใจง่ายสำหรับผู้สูงอายุ
 กติกา:
@@ -230,10 +309,14 @@ router.get('/medicine-info/:id', infoLimit, async (req, res) => {
 - howToUse: ขนาดยาทั่วไปสำหรับผู้ใหญ่ตามรูปแบบยา ถ้าเป็นยาที่แพทย์ต้องปรับขนาดเฉพาะคน (เช่น ยาความดัน เบาหวาน ยาฆ่าเชื้อ ยาจิตเวช ยาฉีด ยาเคมีบำบัด) ให้เขียน "ใช้ตามขนาดที่แพทย์สั่ง" พร้อมข้อปฏิบัติทั่วไป
 - ห้ามระบุขนาดยาเด็ก ให้แนะนำปรึกษาแพทย์/เภสัชกร
 - ช่องที่เป็นรายการ ให้คั่นแต่ละข้อด้วยการขึ้นบรรทัดใหม่ (\\n) ไม่เกิน 5 ข้อ ข้อละไม่เกิน 1 ประโยค
-- ช่องอื่นไม่เกิน 3 ประโยค`;
+- ช่องอื่นไม่เกิน 3 ประโยค${docText ? `
+- มี "เอกสารอ้างอิงทางการ" แนบมา: ช่อง indications, howToUse, contraindications, cautions, sideEffects, interactions, pregnancy, storage, missedDose, overdose
+  ถ้าเอกสารมีหัวข้อนั้น ให้แปล/สรุปเป็นภาษาไทยจากเอกสารเท่านั้น ห้ามเพิ่มข้อมูลที่ไม่มีในเอกสาร
+  ถ้าเอกสารไม่มีหัวข้อนั้น ตอบจากความรู้ทั่วไปได้ตามกติกาข้างบน (แอปจะติดป้ายว่า "สรุปโดย AI")
+- เอกสาร FDA เป็นของสหรัฐฯ ถ้ามีข้อมูลเฉพาะสหรัฐฯ (เช่น ชื่อยี่ห้อ หน่วยออนซ์ เบอร์โทร) ให้ตัดออก` : ''}`;
   const prompt = `ยา: ${row.generic_name}
 รูปแบบยา: ${row.dosage_form || '-'}${row.strength && row.strength !== 'ไม่ระบุ' ? `\nความแรง: ${row.strength}` : ''}
-กลุ่มยา: ${row.subgroup || row.main_group || '-'}
+กลุ่มยา: ${row.subgroup || row.main_group || '-'}${docText ? `\n\nเอกสารอ้างอิงทางการ:\n${docText}\n` : ''}
 ตอบ JSON:
 {"known":true,
 "commonName":"ชื่อที่คนไทยทั่วไปเรียกยานี้ สั้น ๆ เข้าใจง่าย เช่น ยาพารา, ยาแก้แพ้, ยาลดกรด, ยาฆ่าเชื้อ (ห้ามใช้ศัพท์แพทย์)",
@@ -251,6 +334,7 @@ router.get('/medicine-info/:id', infoLimit, async (req, res) => {
 "interactions":"ยาหรืออาหารที่ไม่ควรใช้ร่วมกัน (รายการ)",
 "pregnancy":"หญิงตั้งครรภ์และให้นมบุตร",
 "storage":"การเก็บรักษา",
+"overdose":"ถ้าใช้ยาเกินขนาดควรทำอย่างไร",
 "tips":"คำแนะนำเพิ่มเติม เช่น กินพร้อมอาหารได้ไหม ลืมกินทำอย่างไร"}`;
 
   const text = await callAI({ system, json: true, maxTokens: 3000, contents: [{ role: 'user', parts: [{ text: prompt }] }] });
@@ -258,7 +342,7 @@ router.get('/medicine-info/:id', infoLimit, async (req, res) => {
   if (!raw || typeof raw !== 'object') throw new HttpError(502, 'AI สรุปข้อมูลยาไม่สำเร็จ ลองใหม่อีกครั้ง');
   const f = (k, max = 800) => str(Array.isArray(raw[k]) ? raw[k].join('\n') : raw[k], max);
   const info = {
-    known: raw.known !== false,
+    known: raw.known !== false || groundDocs.length > 0,
     commonName: f('commonName', 80),
     oneLine: f('oneLine', 200),
     thaiName: f('thaiName', 120),
@@ -274,13 +358,13 @@ router.get('/medicine-info/:id', infoLimit, async (req, res) => {
     interactions: f('interactions'),
     pregnancy: f('pregnancy'),
     storage: f('storage', 400),
+    overdose: f('overdose', 400),
     tips: f('tips'),
   };
-  info.usedFor = info.indications; // ชื่อเดิม ให้ส่วนอื่นของแอปใช้ต่อได้
-  if (info.known && (info.indications || info.howToUse)) {
+  if (info.known && (info.indications || info.howToUse || groundDocs.length)) {
     db.prepare('INSERT OR REPLACE INTO medicine_ai_info (cache_key, data) VALUES (?, ?)').run(key, JSON.stringify(info));
   }
-  res.json({ info, cached: false, disclaimer: DISCLAIMER });
+  finish(info, false);
 });
 
 router.get('/status', (_req, res) => {

@@ -1,0 +1,6 @@
+# ใช้เฉพาะตอนดึง/แปลงข้อมูลอ้างอิง (ไม่ต้องติดตั้งบน Railway)
+pandas
+openpyxl
+xlrd
+pdfplumber
+lxml

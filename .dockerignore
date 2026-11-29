@@ -5,3 +5,7 @@ data/*.db-*
 data/datadrug.xlsx
 .git
 *.log
+# ไฟล์ดิบที่ดาวน์โหลดมา (ZIP/PDF) และ cache ของสคริปต์ดึงข้อมูล — เก็บแค่ผลลัพธ์ data/ref/*.json
+data/ref/source/
+data/ref/cache/
+scripts/
