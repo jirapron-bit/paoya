@@ -66,6 +66,33 @@ function SideNav({ screen, go, user, onOpenChat }) {
   );
 }
 
+// กันจอขาว: ถ้าหน้าไหนพัง ให้แสดงข้อความแทน พร้อมปุ่มโหลดใหม่ และรายละเอียดไว้แจ้งผู้พัฒนา
+class ErrorBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { error: null }; }
+  static getDerivedStateFromError(error) { return { error }; }
+  componentDidCatch(error, info) { console.error('หน้าจอเกิดข้อผิดพลาด:', error, info?.componentStack); }
+  render() {
+    const { error } = this.state;
+    if (!error) return this.props.children;
+    if (this.props.silent) return null; // ส่วนที่ไม่ใช่หน้าหลัก (เช่น ตัวเตือน) พังแล้วซ่อนไป ไม่บังจอ
+    return (
+      <div className="flex-1 flex flex-col items-center justify-center text-center p-6 gap-3 min-h-[60vh]">
+        <div className="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">!</div>
+        <p className="font-bold text-gray-900">หน้านี้แสดงผลไม่ได้</p>
+        <p className="text-sm text-gray-500">ลองโหลดใหม่ ถ้ายังเป็นอยู่ ให้แคปหน้าจอนี้ส่งให้ผู้พัฒนา</p>
+        <code className="text-[11px] text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2 max-w-full break-words">{String(error.message || error)}</code>
+        <div className="flex gap-2">
+          {this.props.onHome && (
+            <button onClick={() => { this.setState({ error: null }); this.props.onHome(); }}
+              className="px-4 py-2 rounded-xl border border-gray-200 text-sm font-bold text-gray-700">กลับหน้าแรก</button>
+          )}
+          <button onClick={() => location.reload()} className="px-4 py-2 rounded-xl text-sm font-bold text-white" style={{ background: '#388E3C' }}>โหลดใหม่</button>
+        </div>
+      </div>
+    );
+  }
+}
+
 function App() {
   const urlParams = new URLSearchParams(location.search);
   const urlReset = urlParams.get('reset');
@@ -174,6 +201,7 @@ function App() {
         <ToastHost />
         <div ref={scrollRef} className="flex-1 overflow-y-auto no-scrollbar relative flex flex-col bg-white md:bg-gray-50">
           <div className={screen === 'scan' ? 'flex-1 flex flex-col' : 'flex-1 flex flex-col w-full max-w-3xl mx-auto bg-white md:shadow-sm'}>
+            <ErrorBoundary key={`${screen}|${medicineId || ''}|${screenParams.tab || ''}`} onHome={() => go('home')}>
             {screen === 'home' && (
               <HomeScreen user={user} go={go} openMedicine={openMedicine} searchState={searchState} setSearchState={setSearchState} />
             )}
@@ -184,6 +212,7 @@ function App() {
             {screen === 'scan' && <ScanScreen openMedicine={openMedicine} isActive={screen === 'scan'} askAI={askAI} />}
             {screen === 'pharmacy' && <PharmacyScreen go={go} />}
             {screen === 'settings' && <SettingsScreen user={user} setUser={setUser} go={go} onLogout={logout} />}
+            </ErrorBoundary>
           </div>
         </div>
 
@@ -197,7 +226,7 @@ function App() {
         <BottomNav screen={screen} go={go} alerts={{ settings: user.needsDiseaseInfo }} />
       </div>
 
-      <ReminderCenter user={user} />
+      <ErrorBoundary key="reminders" silent><ReminderCenter user={user} /></ErrorBoundary>
 
       {chat.open && (
         <ChatPanel key={chat.key} initialText={chat.initialText} messages={chatMessages} setMessages={setChatMessages}
@@ -208,4 +237,4 @@ function App() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+ReactDOM.createRoot(document.getElementById('root')).render(<ErrorBoundary><App /></ErrorBoundary>);

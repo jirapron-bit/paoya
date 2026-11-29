@@ -259,7 +259,11 @@ function MedsTab({ records, openMedicine }) {
   const names = useMedCommonNames(records.items);
 
   const save = async (id, data) => {
-    const { photo, photoPreview, ...body } = data;
+    // หมายเหตุ: ไม่ใช้ { ...rest } ตรงนี้ เพราะ Babel ในเบราว์เซอร์จะสร้างตัวแปรชื่อ _excluded ชนกับไฟล์ ui.jsx แล้วทั้งไฟล์นี้พัง
+    const photo = data.photo;
+    const body = Object.assign({}, data);
+    delete body.photo;
+    delete body.photoPreview;
     const res = await records.save(id, body);
     if (photo !== undefined) {
       try {
