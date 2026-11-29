@@ -83,11 +83,13 @@ function buildNameIndex(names) {
   return names.map((n) => ({
     item: n,
     words: [...new Set((n.matchName || n.name).toLowerCase().split(/[^a-z0-9-]+/).filter((w) => w.length >= 4).map((w) => NAME_SYNONYMS[w] || w))],
+    // จำนวนคำนอกวงเล็บ (ชื่อในวงเล็บเป็นชื่อพ้อง ไม่นับว่าต้องเจอ)
+    coreWords: [...new Set((n.matchName || n.name).replace(/\([^)]*\)/g, ' ').toLowerCase().split(/[^a-z0-9-]+/).filter((w) => w.length >= 4).map((w) => NAME_SYNONYMS[w] || w))],
   })).filter((n) => n.words.length);
 }
 // คำที่พบบนฉลากยาแทบทุกกล่อง ถ้าชื่อยาขึ้นต้นด้วยคำเหล่านี้ ต้องเจอคำอื่นในชื่อด้วย ไม่งั้นจะจับคู่มั่ว
 // (เช่น เห็นคำว่า "oral" หรือ "sodium" บนกล่อง ไม่ได้แปลว่าเป็นยา ORS หรือ Sodium phosphates)
-const COMMON_FIRST_WORDS = new Set(['oral', 'sodium', 'potassium', 'calcium', 'magnesium', 'water', 'aluminium', 'zinc', 'ferrous',
+const COMMON_FIRST_WORDS = new Set(['fresh', 'dried', 'liquid', 'cream', 'oral', 'sodium', 'potassium', 'calcium', 'magnesium', 'water', 'aluminium', 'zinc', 'ferrous',
   'human', 'normal', 'dextrose', 'glucose', 'vitamin', 'compound', 'concentrated', 'sterile', 'purified', 'activated']);
 function matchNames(text, index) {
   const tokens = ocrTokens(text);
@@ -104,7 +106,11 @@ function matchNames(text, index) {
       if (ws) hits += 1;
       score += ws || -1; // คำที่ไม่เจอ หักคะแนน
     }
-    if (COMMON_FIRST_WORDS.has(n.words[0]) && (n.words.length < 2 || hits < n.words.length)) continue; // ต้องเจอครบทุกคำ
+    const core = n.coreWords.length;
+    const coreHits = n.coreWords.filter((w) => wordScore(w, tokens)).length;
+    if (COMMON_FIRST_WORDS.has(n.words[0]) && (core < 2 || coreHits < core)) continue; // ต้องเจอครบทุกคำ (นอกวงเล็บ)
+    // ชื่อยาว 3 คำขึ้นไป ต้องเจออย่างน้อยครึ่งหนึ่ง (กัน "Fresh mint toothpaste" ไปตรงกับ "Fresh dried plasma")
+    if (core >= 3 && coreHits < Math.ceil(core / 2)) continue;
     if (score > bestScore) { best = n.item; bestScore = score; }
   }
   return best;

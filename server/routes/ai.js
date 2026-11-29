@@ -14,7 +14,7 @@ const router = express.Router();
 // จำกัดการใช้ AI ต่อผู้ใช้ (กันค่าใช้จ่าย API บานปลาย)
 const chatLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: Number(process.env.AI_CHAT_LIMIT) || 30, key: (req) => `u${req.userId}`, message: 'ถามบ่อยเกินไป' });
 const scanLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: Number(process.env.AI_SCAN_LIMIT) || 20, key: (req) => `u${req.userId}`, message: 'สแกนบ่อยเกินไป' });
-const { callAI, hasAI, aiInfo, hasSecondModel } = require('../llm');
+const { callAI, hasAI, aiInfo, hasSecondModel, keyFormatProblem } = require('../llm');
 
 // โหมดทดสอบความแม่นยำ (หน้า /eval.html): ตั้ง EVAL_MODE=1 ตอนรันบนเครื่องตัวเอง เพื่อไม่ให้ติดจำกัดจำนวนครั้ง
 // ห้ามตั้งบน Railway — การจำกัดจำนวนครั้งช่วยกันโควตา AI หมด
@@ -103,7 +103,7 @@ const NAME_SYNONYMS = {
   adrenaline: 'epinephrine', noradrenaline: 'norepinephrine', chlorphenamine: 'chlorpheniramine', lignocaine: 'lidocaine',
   cephalexin: 'cefalexin', acetylsalicylic: 'aspirin', glyburide: 'glibenclamide', cyclosporin: 'ciclosporin', rifampin: 'rifampicin',
 };
-const COMMON_FIRST_WORDS = new Set(['oral', 'sodium', 'potassium', 'calcium', 'magnesium', 'water', 'aluminium', 'zinc', 'ferrous',
+const COMMON_FIRST_WORDS = new Set(['fresh', 'dried', 'liquid', 'cream', 'oral', 'sodium', 'potassium', 'calcium', 'magnesium', 'water', 'aluminium', 'zinc', 'ferrous',
   'human', 'normal', 'dextrose', 'glucose', 'vitamin', 'compound', 'concentrated', 'sterile', 'purified', 'activated']);
 // แก้ตัวเลขที่ OCR อ่านสลับกับตัวอักษร (เหมือนฝั่งเครื่อง): "AMLODIP1NE" → amlodipine, "PARACETAM0L" → paracetamol
 const OCR_FIX = { 0: 'o', 1: 'l', 5: 's', 8: 'b', 6: 'g' };
@@ -142,7 +142,8 @@ function medicineWordIndex() {
   const count = db.prepare('SELECT COUNT(*) AS n FROM medicines').get().n;
   if (!wordIndex || wordIndex.count !== count) {
     const rows = db.prepare('SELECT MIN(id) AS id, generic_name FROM medicines GROUP BY generic_name').all();
-    wordIndex = { count, items: rows.map((r) => ({ id: r.id, words: nameWords(r.generic_name) })) };
+    // coreWords = คำนอกวงเล็บ (ชื่อในวงเล็บเป็นชื่อพ้อง ไม่บังคับว่าต้องเจอ)
+    wordIndex = { count, items: rows.map((r) => ({ id: r.id, words: nameWords(r.generic_name), coreWords: nameWords(r.generic_name.replace(/\([^)]*\)/g, ' ')) })) };
   }
   return wordIndex.items;
 }
@@ -156,15 +157,19 @@ function findMedicinesInText(text, limit = 5) {
   if (!tokens.size && !viaAlias.length) return [];
   const scored = [];
   for (const n of medicineWordIndex()) {
-    const { words } = n;
+    const { words, coreWords } = n;
+    const core = coreWords.length;
     if (!words.length) continue;
     const first = wordHit(words[0], tokens);
     if (!first) continue;
     const hits = words.map((w) => wordHit(w, tokens));
     const hit = hits.reduce((a, b) => a + b, 0);
     const full = hits.filter(Boolean).length;
-    if (COMMON_FIRST_WORDS.has(words[0]) && (words.length < 2 || full < words.length)) continue; // เช่น เจอแค่ "sodium" ไม่นับ ต้องเจอครบทุกคำ
-    scored.push({ id: n.id, score: hit * 10 - (words.length - full) });
+    const coreFull = coreWords.filter((w) => wordHit(w, tokens)).length;
+    if (COMMON_FIRST_WORDS.has(words[0]) && (core < 2 || coreFull < core)) continue; // เช่น เจอแค่ "sodium" ไม่นับ ต้องเจอครบทุกคำ (นอกวงเล็บ)
+    if (core >= 3 && coreFull < Math.ceil(core / 2)) continue; // ชื่อยาว (นอกวงเล็บ) ต้องเจออย่างน้อยครึ่งหนึ่ง
+    // คำที่ไม่เจอหักแรงขึ้น: ชื่อยาวที่บังเอิญมีคำซ้ำกับฉลากไม่ชนะชื่อที่ตรงครบ
+    scored.push({ id: n.id, score: hit * 10 - (words.length - full) * 4 });
   }
   scored.sort((x, y) => y.score - x.score);
   const ids = [...new Set([...viaAlias.map((a) => a.id), ...scored.map((h) => h.id)])].slice(0, limit);
@@ -550,7 +555,11 @@ router.get('/medicine-info/:id', unlessEval(infoLimit), async (req, res) => {
 
 router.get('/status', (_req, res) => {
   const info = aiInfo();
-  res.json({ gemini: info.enabled, enabled: info.enabled, provider: info.provider, model: info.model });
+  res.json({
+    gemini: info.enabled, enabled: info.enabled, provider: info.provider, model: info.model,
+    evalMode: evalMode(), // หน้าทดสอบ /eval.html ใช้ตรวจความพร้อม
+    keyProblem: info.enabled ? null : keyFormatProblem(),
+  });
 });
 
 module.exports = router;

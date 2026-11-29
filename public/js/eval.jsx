@@ -20,6 +20,13 @@ const MODES = [
   { id: 'ai', label: 'OCR + AI อ่านภาพ', short: 'มี AI' },
 ];
 
+// ขนาดรูปที่ส่งให้ AI (เท่ากับในแอป) — ถ้าวางไฟล์ scan.jsx รุ่นเก่า จะใช้ 1600 แทน
+const HAS_NEW_SCAN = typeof SCAN_UPLOAD_SIZE !== 'undefined';
+const UPLOAD_SIZE = HAS_NEW_SCAN ? SCAN_UPLOAD_SIZE : 1600;
+function Check({ ok, warn, text }) {
+  return <li className={ok ? 'text-green-700' : warn ? 'text-orange-600' : 'text-red-600'}>{ok ? '✓' : warn ? '!' : '✗'} {text}</li>;
+}
+
 // ---------- ตัวช่วย ----------
 const SALTS = new Set(['hydrochloride', 'hcl', 'sodium', 'potassium', 'maleate', 'besilate', 'besylate', 'sulfate', 'sulphate', 'tartrate',
   'acetate', 'hydrobromide', 'trihydrate', 'monohydrate', 'dihydrate', 'calcium', 'magnesium', 'fumarate', 'citrate', 'mesylate',
@@ -112,7 +119,7 @@ const mean = (arr) => { const a = arr.filter((x) => x != null && !Number.isNaN(x
 
 // ---------- คำนวณตัวชี้วัด ----------
 function metricsFor(cases, mode) {
-  const done = cases.filter((c) => c.res && c.res[mode]);
+  const done = cases.filter((c) => c.res && c.res[mode] && !c.res[mode].error); // ไม่นับรูปที่วิธีนั้นพัง
   const pos = done.filter((c) => c.drug);
   const neg = done.filter((c) => !c.drug);
   const predicted = done.filter((c) => c.res[mode].pred);
@@ -189,12 +196,14 @@ function ScanEval() {
   const [progress, setProgress] = useState('');
   const [names, setNames] = useState(null);
   const [aiEnabled, setAiEnabled] = useState(null);
+  const [status, setStatus] = useState(null);
+  const [aiDelay, setAiDelay] = useState(2);
   const [detail, setDetail] = useState(null);
   const stopRef = useRef(false);
 
   useEffect(() => {
     api.get('/medicines/names').then(setNames).catch(() => setNames({ items: [], aliases: [] }));
-    api.get('/ai/status').then((d) => setAiEnabled(!!d.enabled)).catch(() => setAiEnabled(false));
+    api.get('/ai/status').then((d) => { setAiEnabled(!!d.enabled); setStatus(d); }).catch(() => setAiEnabled(false));
   }, []);
   // ดัชนีชื่อยาแบบเดียวกับหน้าสแกน (ชื่อสามัญ + ชื่อการค้า/ชื่อพ้องจากแหล่งทางการ)
   const nameIndex = useMemo(() => buildNameIndex([
@@ -232,6 +241,32 @@ function ScanEval() {
   };
   const update = (i, patch) => setCases((old) => old.map((c, j) => (j === i ? Object.assign({}, c, patch) : c)));
 
+  // ส่งรูปให้ AI: ถ้าติดโควตา (429) รอแล้วลองใหม่ สูงสุด 3 ครั้ง
+  const scanWithAI = async (img, ocrText, onWait) => {
+    const image = canvasFrom(img, UPLOAD_SIZE).toDataURL('image/jpeg', 0.9).split(',')[1]; // เหมือนในแอป
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await api.post('/ai/scan', { image, ocrText });
+      } catch (err) {
+        if (err.status !== 429 || attempt >= 3 || stopRef.current) throw err;
+        const wait = 20 * (attempt + 1);
+        onWait(`ติดจำกัดจำนวนครั้ง รอ ${wait} วินาทีแล้วลองใหม่ (${err.message})`);
+        await new Promise((r) => setTimeout(r, wait * 1000));
+      }
+    }
+  };
+  const toAiResult = (r, ms) => {
+    if (r.mode !== 'ai') return { error: 'AI ไม่ได้ทำงาน (server ตอบแบบโหมดพื้นฐาน) — ตรวจ GROQ_API_KEY ใน .env', ms };
+    return {
+      pred: (r.matches && r.matches[0] && r.matches[0].genericName) || '',
+      aiName: (r.result && r.result.drugName) || '',
+      confidence: (r.result && r.result.confidence) || '',
+      verify: r.verification ? [r.verification.ocrAgree ? 'ocr' : '', r.verification.evidence ? 'evidence' : '', r.verification.secondOpinion || ''].filter(Boolean).join('+') : '',
+      mode: r.mode,
+      ms,
+    };
+  };
+
   const run = async (onlyMissing) => {
     stopRef.current = false;
     setRunning(true);
@@ -240,45 +275,48 @@ function ScanEval() {
       setProgress('กำลังโหลดระบบอ่านตัวหนังสือ...');
       const T = await loadTesseract();
       worker = await T.createWorker('eng');
-      const list = cases.map((c, i) => [c, i]).filter(([c]) => !onlyMissing || !c.res);
+      const list = cases.map((c, i) => [c, i]).filter(([c]) => !onlyMissing || !c.res || (modes.ai && c.res.ai && c.res.ai.error));
       for (let k = 0; k < list.length; k++) {
         if (stopRef.current) break;
         const [c, i] = list[k];
-        setProgress(`${k + 1}/${list.length}: ${c.file}`);
-        const res = {};
+        const label = `${k + 1}/${list.length}: ${c.file}`;
+        setProgress(label);
+        const res = Object.assign({}, c.res || {});
+        let opened = null;
         try {
-          const { url, img } = await window.PaoyaImage.open(c.blob);
+          opened = await window.PaoyaImage.open(c.blob);
           // OCR แบบเดียวกับตอนเลือกรูปจากคลังในแอป
           let t0 = performance.now();
-          const { data } = await worker.recognize(canvasFrom(img));
+          const { data } = await worker.recognize(canvasFrom(opened.img));
           res.ocr = { text: data.text || '', ms: performance.now() - t0, conf: data.confidence };
-          if (modes.local) {
-            t0 = performance.now();
-            const found = matchNames(res.ocr.text, nameIndex);
-            res.local = { pred: found ? (idToName.get(found.id) || found.name) : '', via: found && found.matchName ? found.matchName : '', ms: performance.now() - t0 };
-          }
-          if (modes.server) {
-            t0 = performance.now();
+          delete res.error;
+        } catch (err) {
+          res.error = `เปิดรูป/OCR ไม่ได้: ${err.message}`;
+          update(i, { res });
+          continue;
+        }
+        // แต่ละวิธีแยกกัน: วิธีหนึ่งพัง ผลของวิธีอื่นยังอยู่
+        if (modes.local) {
+          const t0 = performance.now();
+          const found = matchNames(res.ocr.text, nameIndex);
+          res.local = { pred: found ? (idToName.get(found.id) || found.name) : '', via: found && found.matchName ? found.matchName : '', ms: performance.now() - t0 };
+        }
+        if (modes.server) {
+          const t0 = performance.now();
+          try {
             const r = await api.post('/ai/scan', { ocrText: res.ocr.text, noAI: true });
             res.server = { pred: (r.matches && r.matches[0] && r.matches[0].genericName) || '', via: (r.matches && r.matches[0] && r.matches[0].matchedAlias) || '', ms: performance.now() - t0 };
-          }
-          if (modes.ai) {
-            t0 = performance.now();
-            const image = canvasFrom(img, SCAN_UPLOAD_SIZE).toDataURL('image/jpeg', 0.9).split(',')[1]; // เหมือนในแอป
-            const r = await api.post('/ai/scan', { image, ocrText: res.ocr.text });
-            res.ai = {
-              pred: (r.matches && r.matches[0] && r.matches[0].genericName) || '',
-              aiName: (r.result && r.result.drugName) || '',
-              confidence: (r.result && r.result.confidence) || '',
-              verify: r.verification ? [r.verification.ocrAgree ? 'ocr' : '', r.verification.evidence ? 'evidence' : '', r.verification.secondOpinion || ''].filter(Boolean).join('+') : '',
-              mode: r.mode,
-              ms: performance.now() - t0,
-            };
-          }
-          URL.revokeObjectURL(url);
-        } catch (err) {
-          res.error = err.message;
+          } catch (err) { res.server = { error: err.message, ms: 0 }; }
         }
+        if (modes.ai) {
+          const t0 = performance.now();
+          try {
+            const r = await scanWithAI(opened.img, res.ocr.text, (msg) => setProgress(`${label} · ${msg}`));
+            res.ai = toAiResult(r, performance.now() - t0);
+          } catch (err) { res.ai = { error: err.message, ms: performance.now() - t0 }; }
+          if (aiDelay > 0 && k < list.length - 1) await new Promise((r) => setTimeout(r, aiDelay * 1000));
+        }
+        URL.revokeObjectURL(opened.url);
         update(i, { res });
       }
     } catch (err) {
@@ -290,7 +328,25 @@ function ScanEval() {
     }
   };
 
+  // ลองส่ง 1 รูปให้ AI ก่อน เพื่อดูว่าตั้งค่าครบ
+  const [probe, setProbe] = useState(null);
+  const testOne = async () => {
+    const c = cases[0];
+    if (!c) { setProbe({ ok: false, text: 'เลือกรูปก่อน' }); return; }
+    setProbe({ busy: true, text: `กำลังส่ง ${c.file} ให้ AI...` });
+    try {
+      const { url, img } = await window.PaoyaImage.open(c.blob);
+      const r = await api.post('/ai/scan', { image: canvasFrom(img, UPLOAD_SIZE).toDataURL('image/jpeg', 0.9).split(',')[1], ocrText: '' });
+      URL.revokeObjectURL(url);
+      const a = toAiResult(r, 0);
+      setProbe(a.error ? { ok: false, text: a.error } : { ok: true, text: `AI ตอบแล้ว: ${a.aiName || '(อ่านชื่อยาไม่ได้)'} · ความมั่นใจ ${a.confidence || '-'}${a.pred ? ` · จับคู่ได้ ${a.pred}` : ''}` });
+    } catch (err) {
+      setProbe({ ok: false, text: `${err.status ? `(${err.status}) ` : ''}${err.message}` });
+    }
+  };
+
   const activeModes = MODES.filter((m) => modes[m.id]);
+  const aiErrors = cases.filter((c) => c.res && c.res.ai && c.res.ai.error).length;
   const groupsPresent = Object.keys(GROUPS).filter((g) => cases.some((c) => c.group === g));
   const done = cases.filter((c) => c.res);
   const ocrAll = ocrMetrics(cases);
@@ -349,6 +405,21 @@ function ScanEval() {
         </p>
       </Card>
 
+      <Card title="ตรวจความพร้อมก่อนทดสอบโหมด AI">
+        <ul className="text-sm space-y-1">
+          <Check ok={true} text="เข้าสู่ระบบแล้ว" />
+          <Check ok={!!(status && status.enabled)} text={status && status.enabled ? `AI เปิดอยู่: ${status.provider} (${status.model})`
+            : `AI ยังไม่ทำงาน${status && status.keyProblem ? `: ${status.keyProblem}` : ''} → ใส่ GROQ_API_KEY=... ในไฟล์ .env แล้วปิด/เปิด npm start ใหม่`} />
+          <Check ok={!!(status && status.evalMode)} warn text={status && status.evalMode ? 'EVAL_MODE เปิดอยู่ (ไม่จำกัดจำนวนครั้ง)'
+            : 'EVAL_MODE ยังไม่เปิด → ทดสอบ AI ได้แค่ 20 รูปต่อ 10 นาที (ใส่ EVAL_MODE=1 ใน .env แล้วเปิด npm start ใหม่)'} />
+          <Check ok={HAS_NEW_SCAN} text={HAS_NEW_SCAN ? 'ไฟล์ scan.jsx เป็นรุ่นล่าสุด' : 'ไฟล์ scan.jsx เป็นรุ่นเก่า → วางไฟล์ scan.jsx ล่าสุด แล้วรีเฟรช'} />
+        </ul>
+        <div className="flex flex-wrap items-center gap-3 mt-3 text-sm">
+          <button onClick={testOne} disabled={!cases.length || (probe && probe.busy)} className="bg-white border px-3 py-1.5 rounded-lg disabled:opacity-40">ลองส่งรูปแรกให้ AI 1 รูป</button>
+          {probe && <span className={probe.busy ? 'text-gray-500' : probe.ok ? 'text-green-700' : 'text-red-600'}>{probe.text}</span>}
+        </div>
+      </Card>
+
       <Card title="2. เลือกวิธีที่จะทดสอบ แล้วกดเริ่ม">
         <div className="flex flex-wrap gap-4 text-sm items-center">
           {MODES.map((m) => (
@@ -357,9 +428,16 @@ function ScanEval() {
               {m.label}{m.id === 'ai' && aiEnabled === false ? <span className="text-red-600"> (server ยังไม่ได้เปิด AI)</span> : null}
             </label>
           ))}
+          {modes.ai && (
+            <label className="flex items-center gap-1.5" title="กันติดโควตาต่อนาทีของ AI ฟรี">
+              เว้นระหว่างรูป
+              <input type="number" min={0} max={30} value={aiDelay} disabled={running} onChange={(e) => setAiDelay(Math.max(0, Number(e.target.value) || 0))} className="border rounded px-1 py-0.5 w-14" />
+              วินาที
+            </label>
+          )}
           <div className="ml-auto flex gap-2">
             {!running && <button disabled={!cases.length} onClick={() => run(false)} className="bg-green-700 disabled:opacity-40 text-white px-4 py-2 rounded-lg font-semibold">เริ่มทดสอบทั้งหมด</button>}
-            {!running && done.length > 0 && done.length < cases.length && <button onClick={() => run(true)} className="bg-white border px-3 py-2 rounded-lg">ทดสอบเฉพาะที่ยังไม่ได้ทำ</button>}
+            {!running && done.length > 0 && (done.length < cases.length || aiErrors > 0) && <button onClick={() => run(true)} className="bg-white border px-3 py-2 rounded-lg">ทดสอบต่อ/ลองรูปที่ AI พังใหม่{aiErrors ? ` (${aiErrors})` : ''}</button>}
             {running && <button onClick={() => { stopRef.current = true; }} className="bg-red-600 text-white px-4 py-2 rounded-lg">หยุด</button>}
           </div>
         </div>
@@ -448,6 +526,7 @@ function ScanEval() {
                       {activeModes.map((m) => {
                         const x = r[m.id];
                         if (!x) return <td key={m.id} className="text-gray-300">{r.error ? <span className="text-red-600 text-xs">{r.error}</span> : '–'}</td>;
+                        if (x.error) return <td key={m.id} className="text-orange-600 text-xs">⚠ {x.error}</td>;
                         const ok = c.drug ? sameDrug(c.drug, x.pred) : !x.pred;
                         return (
                           <td key={m.id} className={ok ? 'text-green-700' : 'text-red-600'}>
