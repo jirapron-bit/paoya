@@ -410,6 +410,10 @@ function useSpeaking() {
 function SpeakButton({ text, id, label = 'อ่านออกเสียง', className = '', compact = false }) {
   const speakingId = useSpeaking();
   const myId = id || label + String(text).slice(0, 30);
+  // ออกจากหน้านั้น (ปุ่มหายไป) → หยุดอ่านเสียงที่ปุ่มนี้สั่งไว้
+  const idRef = useRef(myId);
+  idRef.current = myId;
+  useEffect(() => () => { if (tts.speakingId === idRef.current) tts.stop(); }, []);
   if (!tts.supported) return null;
   const active = speakingId === myId;
   return (

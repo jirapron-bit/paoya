@@ -105,6 +105,9 @@ function App() {
   const [medicineId, setMedicineId] = useState(null);
   const [prevScreen, setPrevScreen] = useState('home');
   const [prevParams, setPrevParams] = useState({}); // กดย้อนกลับจากหน้ายา → กลับไปหน้าเดิม (เช่น แท็บยาประจำ)
+  // เปลี่ยนหน้า → หยุดเสียงอ่านที่ค้างอยู่
+  useEffect(() => { if (typeof tts !== 'undefined') tts.stop(); }, [screen, screenParams]);
+
   const [searchState, setSearchState] = useState({ query: '', category: '' });
   const [chat, setChat] = useState({ open: false, initialText: '', key: 0 });
   const [chatMessages, setChatMessages] = useState([CHAT_WELCOME]);

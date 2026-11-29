@@ -678,6 +678,17 @@ function ScanResult({ result, onClose, openMedicine, askAI }) {
   const r = result.result || {};
   const [showAdd, setShowAdd] = useState(false);
   const found = Boolean(r.drugName) && r.confidence !== 'low';
+  // ติดดาวยาที่สแกนเจอ (ยาตัวแรกที่ตรงในบัญชียาหลัก)
+  const favTarget = found ? result.matches?.[0] : null;
+  const [fav, setFav] = useState(false);
+  useEffect(() => {
+    if (!favTarget) return;
+    api.get(`/medicines/${favTarget.id}`).then((d) => setFav(Boolean(d.medicine?.isFavorite))).catch(() => {});
+  }, [favTarget?.id]);
+  const onToggleFav = async () => {
+    const isFavorite = await toggleFavorite({ id: favTarget.id, isFavorite: fav });
+    if (typeof isFavorite === 'boolean') setFav(isFavorite);
+  };
   const title = r.brandName && r.drugName ? r.brandName : r.drugName;
 
   return (
@@ -699,7 +710,17 @@ function ScanResult({ result, onClose, openMedicine, askAI }) {
               <h3 className="font-bold text-gray-900 text-base mt-0.5">ยังระบุยาไม่ได้</h3>
             )}
           </div>
-          <button onClick={() => { tts.stop(); onClose(); }} aria-label="ปิด" className="text-gray-400 p-1"><Icon name="x" className="w-5 h-5" /></button>
+          <div className="flex items-center gap-1 flex-shrink-0">
+            {favTarget && (
+              <button onClick={onToggleFav} aria-label={fav ? 'เลิกติดดาว' : 'ติดดาว'} aria-pressed={fav}
+                className="p-1" style={{ color: fav ? '#EAB308' : '#9CA3AF' }}>
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </button>
+            )}
+            <button onClick={() => { tts.stop(); onClose(); }} aria-label="ปิด" className="text-gray-400 p-1"><Icon name="x" className="w-5 h-5" /></button>
+          </div>
         </div>
 
         <div className="p-4 space-y-3 overflow-y-auto">

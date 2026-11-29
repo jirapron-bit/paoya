@@ -61,6 +61,46 @@ function RecordForm({ title, editing, initial, onSubmit, onCancel, children, sub
 
 const smallInput = 'w-full px-3 py-2 text-xs border border-gray-200 rounded-xl focus:outline-none focus:border-[#2D7A4C] bg-white';
 
+// ฟอร์มใน popup (เพิ่ม/แก้ไข) ใช้กับนัดหมาย แพ้ยา ฯลฯ
+function RecordModal({ title, icon = 'plus-circle', onSubmit, onClose, submitText = 'บันทึก', children }) {
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try { await onSubmit(); onClose(); } catch (err) { toast(err.message, 'error'); } finally { setBusy(false); }
+  };
+  return (
+    <Modal title={title} icon={icon} wide onClose={onClose}>
+      <form onSubmit={submit} className="space-y-2.5">
+        {children}
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <Button type="button" variant="ghost" onClick={onClose}>ยกเลิก</Button>
+          <Button type="submit" disabled={busy}>{busy ? 'กำลังบันทึก...' : submitText}</Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+// ปุ่มเพิ่มรายการใหญ่ด้านบน (แบบเดียวกับ "เพิ่มยาประจำ")
+function AddButton({ label, onClick, danger }) {
+  return (
+    <Button onClick={onClick} variant={danger ? 'danger' : 'primary'} className="w-full py-3.5 text-base flex items-center justify-center gap-2 shadow-md">
+      <Icon name="plus-circle" className="w-5 h-5" /> {label}
+    </Button>
+  );
+}
+
+// ช่องกรอกที่มีหัวข้อเล็กด้านบน (ใช้กับวันที่/เวลา เพราะ iPhone ไม่แสดงข้อความตัวอย่างในช่องวันที่)
+function LabeledInput({ label, children }) {
+  return (
+    <label className="block min-w-0">
+      <span className="block text-[11px] font-bold text-gray-500 mb-1">{label}</span>
+      {children}
+    </label>
+  );
+}
+
 // ---------- ยาประจำ ----------
 // เลือกเวลาเตือนกินยา: ปุ่มลัด เช้า/กลางวัน/เย็น/ก่อนนอน + เพิ่มเวลาเอง
 function ReminderTimePicker({ value, onChange }) {
@@ -246,16 +286,33 @@ function MedFormModal({ item, initial, title, onSave, onClose }) {
     photo: initial?.photo || undefined, photoPreview: initial?.photo || null,
   });
   const [busy, setBusy] = useState(false);
-  const submit = async (e) => {
-    e.preventDefault();
+  const [duplicate, setDuplicate] = useState(null); // ข้อความเตือนเมื่อมียานี้อยู่แล้ว
+  const save = async (allowDuplicate) => {
     setBusy(true);
-    try { await onSave(form); onClose(); } catch (err) { toast(err.message, 'error'); } finally { setBusy(false); }
+    try {
+      await onSave(allowDuplicate ? Object.assign({}, form, { allowDuplicate: true }) : form);
+      onClose();
+    } catch (err) {
+      if (err.status === 409 && err.data?.duplicate) setDuplicate(err.message);
+      else toast(err.message, 'error');
+    } finally { setBusy(false); }
   };
+  const submit = (e) => { e.preventDefault(); setDuplicate(null); save(false); };
   return (
     <Modal title={title || (item ? 'แก้ไขยาประจำ' : 'เพิ่มยาประจำใหม่')} icon={item ? 'pencil' : 'plus-circle'} wide onClose={onClose}>
       <form onSubmit={submit} className="space-y-2.5">
-        <MedFormFields form={form} setForm={setForm} />
-        <div className="grid grid-cols-2 gap-2 pt-1">
+        <MedFormFields form={form} setForm={(f) => { setDuplicate(null); setForm(f); }} />
+        {duplicate && (
+          <div className="rounded-2xl p-3 space-y-2" style={{ background: '#FFFBEB', border: '1.5px solid #FCD34D' }} role="alert">
+            <p className="text-sm font-bold text-amber-900 flex items-center gap-1.5"><Icon name="alert-triangle" className="w-4 h-4" /> {duplicate}</p>
+            <p className="text-xs text-amber-800">ไม่ต้องเพิ่มซ้ำ ถ้าเป็นยาตัวเดิม (แก้ไขเวลาเตือนหรือจำนวนเม็ดได้ที่รายการเดิม) เพิ่มซ้ำเฉพาะกรณีเป็นคนละขนาด/คนละวิธีกิน</p>
+            <div className="grid grid-cols-2 gap-2">
+              <Button type="button" variant="ghost" onClick={onClose}>ไม่เพิ่ม</Button>
+              <Button type="button" variant="outline" disabled={busy} onClick={() => save(true)}>เพิ่มซ้ำอยู่ดี</Button>
+            </div>
+          </div>
+        )}
+        <div className="grid grid-cols-2 gap-2 pt-1" style={duplicate ? { display: 'none' } : undefined}>
           <Button type="button" variant="ghost" onClick={onClose}>ยกเลิก</Button>
           <Button type="submit" disabled={busy}>{busy ? 'กำลังบันทึก...' : item ? 'บันทึก' : 'เพิ่มรายการ'}</Button>
         </div>
@@ -426,19 +483,19 @@ function AppointmentsTab() {
   const records = useRecords('/appointments');
   const empty = { hospital: '', doctor: '', date: '', time: '', note: '' };
   const [form, setForm] = useState(empty);
-  const [editing, setEditing] = useState(null);
+  const [editing, setEditing] = useState(null); // null = ปิด, 'new' = เพิ่มใหม่, หรือรายการที่กำลังแก้
   const [confirmDel, setConfirmDel] = useState(null);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const today = todayISO();
   const upcoming = records.items.filter((a) => a.date >= today);
   const past = records.items.filter((a) => a.date < today).reverse();
 
+  const isNew = editing === 'new';
   const submit = async () => {
-    await records.save(editing?.id, form);
-    toast(editing ? 'บันทึกการแก้ไขแล้ว' : 'เพิ่มนัดหมายแล้ว');
-    setEditing(null);
-    setForm(empty);
+    await records.save(isNew ? null : editing.id, form);
+    toast(isNew ? 'เพิ่มนัดหมายแล้ว' : 'บันทึกการแก้ไขแล้ว');
   };
+  const close = () => { setEditing(null); setForm(empty); };
 
   const Card = ({ item, faded }) => (
     <div className={`bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm space-y-2 ${faded ? 'opacity-60' : ''}`}>
@@ -470,16 +527,20 @@ function AppointmentsTab() {
 
   return (
     <div className="p-4 space-y-4">
-      <RecordForm title={editing ? 'แก้ไขวันนัดหมาย' : 'เพิ่มนัดหมายใหม่'} editing={editing} onSubmit={submit}
-        onCancel={() => { setEditing(null); setForm(empty); }} submitText={editing ? 'บันทึกการแก้ไข' : 'เพิ่มนัดหมาย'}>
-        <input placeholder="ชื่อโรงพยาบาล / คลินิก" value={form.hospital} onChange={set('hospital')} required className={smallInput} aria-label="โรงพยาบาล" />
-        <input placeholder="ชื่อแพทย์ / แผนก" value={form.doctor} onChange={set('doctor')} className={smallInput} aria-label="แพทย์" />
-        <div className="grid grid-cols-2 gap-2">
-          <input type="date" value={form.date} onChange={set('date')} required className={smallInput} aria-label="วันที่" />
-          <input type="time" value={form.time} onChange={set('time')} className={smallInput} aria-label="เวลา" />
-        </div>
-        <input placeholder="หมายเหตุ (เช่น งดน้ำงดอาหาร)" value={form.note} onChange={set('note')} className={smallInput} aria-label="หมายเหตุ" />
-      </RecordForm>
+      <AddButton label="เพิ่มนัดหมาย" onClick={() => { setForm(empty); setEditing('new'); }} />
+
+      {editing && (
+        <RecordModal title={isNew ? 'เพิ่มนัดหมายใหม่' : 'แก้ไขวันนัดหมาย'} icon={isNew ? 'plus-circle' : 'pencil'}
+          onSubmit={submit} onClose={close} submitText={isNew ? 'เพิ่มนัดหมาย' : 'บันทึก'}>
+          <input placeholder="ชื่อโรงพยาบาล / คลินิก" value={form.hospital} onChange={set('hospital')} required className={smallInput} aria-label="โรงพยาบาล" />
+          <input placeholder="ชื่อแพทย์ / แผนก" value={form.doctor} onChange={set('doctor')} className={smallInput} aria-label="แพทย์" />
+          <div className="grid grid-cols-2 gap-2">
+            <LabeledInput label="วันที่นัด"><input type="date" value={form.date} onChange={set('date')} required className={`${smallInput} date-input`} /></LabeledInput>
+            <LabeledInput label="เวลา (ไม่บังคับ)"><input type="time" value={form.time} onChange={set('time')} className={`${smallInput} date-input`} /></LabeledInput>
+          </div>
+          <input placeholder="หมายเหตุ (เช่น งดน้ำงดอาหาร)" value={form.note} onChange={set('note')} className={smallInput} aria-label="หมายเหตุ" />
+        </RecordModal>
+      )}
 
       <div className="space-y-2">
         <h4 className="font-bold text-xs text-gray-500 px-1">นัดที่กำลังจะถึง</h4>
@@ -619,17 +680,19 @@ function AllergiesTab({ user }) {
   const records = useRecords('/allergies');
   const empty = { drugName: '', symptom: '', severity: 'รุนแรงปานกลาง' };
   const [form, setForm] = useState(empty);
+  const [adding, setAdding] = useState(false);
   const [confirmDel, setConfirmDel] = useState(null);
   const sevColor = { 'เล็กน้อย': 'bg-yellow-100 text-yellow-800', 'รุนแรงปานกลาง': 'bg-orange-100 text-orange-800', 'รุนแรงมาก': 'bg-red-600 text-white' };
 
   const submit = async () => {
     await records.save(null, form);
     toast('บันทึกประวัติแพ้ยาแล้ว');
-    setForm(empty);
   };
 
   return (
     <div className="p-4 space-y-3">
+      <AddButton label="เพิ่มยาที่แพ้" danger onClick={() => { setForm(empty); setAdding(true); }} />
+
       {/* บัตรแพ้ยา: ยื่นให้แพทย์/เภสัชกรดู */}
       <div className="bg-white border-2 border-red-300 rounded-3xl overflow-hidden shadow-sm">
         <div className="bg-red-600 text-white px-4 py-2.5 flex items-center gap-2">
@@ -661,7 +724,8 @@ function AllergiesTab({ user }) {
         </div>
       </div>
 
-      <RecordForm title="เพิ่มยาที่แพ้" onSubmit={submit} submitText="บันทึกประวัติแพ้ยา">
+      {adding && (
+      <RecordModal title="เพิ่มยาที่แพ้" icon="alert-triangle" onSubmit={submit} onClose={() => setAdding(false)} submitText="บันทึกประวัติแพ้ยา">
         <input placeholder="ชื่อยาที่แพ้ (เช่น Penicillin)" value={form.drugName} onChange={(e) => setForm({ ...form, drugName: e.target.value })} required className={smallInput} aria-label="ชื่อยาที่แพ้" />
         <input placeholder="อาการที่พบ (เช่น ผื่นคัน, ตาบวม)" value={form.symptom} onChange={(e) => setForm({ ...form, symptom: e.target.value })} className={smallInput} aria-label="อาการ" />
         <div className="flex gap-1.5">
@@ -672,7 +736,8 @@ function AllergiesTab({ user }) {
             </button>
           ))}
         </div>
-      </RecordForm>
+      </RecordModal>
+      )}
       <p className="text-[11px] text-gray-400 px-1">ระบบจะเตือนอัตโนมัติเมื่อคุณเปิดดูหรือเพิ่มยาที่มีชื่อตรงกับยาที่แพ้</p>
 
       {confirmDel && (

@@ -534,8 +534,11 @@ function SettingsScreen({ user, setUser, go, onLogout }) {
           <SettingsRow icon="log-out" box="bg-red-50 text-red-600" title="ออกจากระบบ" danger onClick={() => setModal('logout')} />
         </div>
 
-        <div className="bg-white rounded-2xl border border-red-100 shadow-sm overflow-hidden">
-          <SettingsRow icon="trash" box="bg-red-50 text-red-600" title="ลบบัญชี" sub="ลบบัญชีและข้อมูลทั้งหมดถาวร (ยืนยันรหัสผ่าน 2 ชั้น)" danger onClick={() => setModal('delete')} />
+        {/* ลบบัญชี: ทำให้เด่นน้อยกว่า "ออกจากระบบ" กันกดผิด (ตัวหนังสือเทาเล็ก ไม่มีกรอบ อยู่ล่างสุด) */}
+        <div className="pt-6 pb-2 text-center">
+          <button onClick={() => setModal('delete')} className="text-xs text-gray-400 hover:text-red-600 underline underline-offset-2 px-3 py-2">
+            ลบบัญชีและข้อมูลทั้งหมด
+          </button>
         </div>
       </div>
 
