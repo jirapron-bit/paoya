@@ -29,6 +29,8 @@ const resources = {
       { field: 'reminder_times', key: 'reminderTimes', parse: parseTimes, out: (v) => parseJSON(v, []) },
       { field: 'dose_amount', key: 'doseAmount', parse: (v) => num(v, { min: 0.25, max: 20, fallback: 1 }) },
     ],
+    // ไม่ส่งตัวรูปมาในรายการ (หนัก) ส่งแค่เลขเวอร์ชัน แล้วให้หน้าเว็บโหลดรูปจาก /api/meds/:id/photo?v=...
+    extraOut: (row) => ({ photoVersion: row.photo ? row.photo_at || 1 : null }),
     // ถ้าตั้งเวลาเตือนไว้ ให้คำนวณ "วันละกี่เม็ด" จาก ครั้งละ x จำนวนเวลา
     finalize: (v) => {
       const times = JSON.parse(v.reminder_times);
@@ -73,12 +75,12 @@ const resources = {
   },
 };
 
-function makeRouter({ table, order, fields, finalize = (v) => v }) {
+function makeRouter({ table, order, fields, finalize = (v) => v, extraOut = () => ({}) }) {
   const router = express.Router();
   const toJSON = (row) => {
     const out = { id: row.id };
     for (const f of fields) out[f.key] = f.out ? f.out(row[f.field]) : row[f.field];
-    return out;
+    return { ...out, ...extraOut(row) };
   };
   const parseBody = (body = {}) => {
     const values = {};
@@ -148,6 +150,58 @@ built.meds.router.post('/:id/refill', (req, res) => {
   res.json({ item: built.meds.toJSON(built.meds.getOwned(req)) });
 });
 
+// ---------- รูปยาของผู้ป่วย (ไม่บังคับ) ----------
+// PUT /api/meds/:id/photo { image: "data:image/jpeg;base64,..." }  (หน้าเว็บย่อรูปเหลือ ~600px ก่อนส่ง)
+// DELETE /api/meds/:id/photo   GET /api/meds/:id/photo?v=เวอร์ชัน
+const MAX_PHOTO_BYTES = 400 * 1024;
+built.meds.router.put('/:id/photo', (req, res) => {
+  const med = built.meds.getOwned(req);
+  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(req.body?.image || ''));
+  if (!m) throw new HttpError(400, 'รูปไม่ถูกต้อง (ต้องเป็นไฟล์รูปภาพ)');
+  const buf = Buffer.from(m[1], 'base64');
+  if (buf.length > MAX_PHOTO_BYTES) throw new HttpError(413, 'รูปใหญ่เกินไป');
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) throw new HttpError(400, 'รูปไม่ถูกต้อง');
+  const at = Date.now();
+  db.prepare('UPDATE my_meds SET photo = ?, photo_at = ? WHERE id = ?').run(m[1], at, med.id);
+  res.json({ photoVersion: at });
+});
+built.meds.router.delete('/:id/photo', (req, res) => {
+  const med = built.meds.getOwned(req);
+  db.prepare('UPDATE my_meds SET photo = NULL, photo_at = NULL WHERE id = ?').run(med.id);
+  res.json({ photoVersion: null });
+});
+built.meds.router.get('/:id/photo', (req, res) => {
+  const med = built.meds.getOwned(req);
+  if (!med.photo) throw new HttpError(404, 'ยานี้ยังไม่มีรูป');
+  res.set('Content-Type', 'image/jpeg');
+  res.set('Cache-Control', 'private, max-age=31536000, immutable'); // URL มี ?v= เปลี่ยนเมื่อเปลี่ยนรูป
+  res.send(Buffer.from(med.photo, 'base64'));
+});
+
+// ชื่อที่คนทั่วไปเรียก (จากข้อมูลยาที่ AI เคยสรุปเก็บไว้) ใช้แสดงในรายการเตือนกินยา
+function commonNameOf(name) {
+  try {
+    return lookupCommonName(name);
+  } catch {
+    return ''; // ตารางข้อมูล AI ยังไม่ถูกสร้าง
+  }
+}
+function lookupCommonName(name) {
+  const n = String(name || '').trim().toLowerCase();
+  if (!n) return '';
+  // ตรงทั้งชื่อก่อน แล้วค่อยหาชื่อที่ขึ้นต้นด้วยชื่อนี้ เช่น "Paracetamol" → "Paracetamol (Acetaminophen)"
+  const med = db.prepare('SELECT generic_name FROM medicines WHERE lower(generic_name) = ? LIMIT 1').get(n)
+    || db.prepare("SELECT generic_name FROM medicines WHERE lower(generic_name) LIKE ? || ' %' ORDER BY length(generic_name) LIMIT 1").get(n);
+  if (!med) return '';
+  const prefix = `${med.generic_name.toLowerCase()}|`;
+  const rows = db.prepare("SELECT data FROM medicine_ai_info WHERE substr(cache_key, 1, ?) = ? AND cache_key LIKE '%|v3'").all(prefix.length, prefix);
+  for (const r of rows) {
+    const d = parseJSON(r.data, null);
+    if (d?.commonName || d?.thaiName) return d.commonName || d.thaiName;
+  }
+  return '';
+}
+
 // ---------- เตือนกินยา ----------
 const medsDoseList = (userId, date) => {
   const meds = db.prepare('SELECT * FROM my_meds WHERE user_id = ? ORDER BY id').all(userId);
@@ -158,7 +212,8 @@ const medsDoseList = (userId, date) => {
     for (const time of parseJSON(m.reminder_times, [])) {
       const log = logOf.get(`${m.id}|${time}`);
       doses.push({
-        medId: m.id, name: m.name, dosage: m.dosage, note: m.time_note, time,
+        medId: m.id, name: m.name, commonName: commonNameOf(m.name), photoVersion: m.photo ? m.photo_at || 1 : null,
+        dosage: m.dosage, note: m.time_note, time,
         amount: m.dose_amount, stock: m.stock, status: log ? log.status : 'pending',
       });
     }
@@ -177,6 +232,54 @@ built.meds.router.get('/today', (req, res) => {
   const date = reqDate(req.query.date);
   const doses = medsDoseList(req.userId, date);
   res.json({ date, doses, taken: doses.filter((d) => d.status === 'taken').length, total: doses.length });
+});
+
+// ประวัติการกินยา: GET /api/meds/history?days=7&today=2026-11-29&now=12:05&tz=-420
+//  today/now = วันเวลาตามเครื่องผู้ใช้, tz = getTimezoneOffset() ของเครื่อง (ไว้แปลงวันที่เพิ่มยา)
+// สถานะแต่ละมื้อ: taken กินแล้ว / skipped ข้าม / missed เลยเวลาแล้วไม่ได้บันทึก / upcoming ยังไม่ถึงเวลา
+const MISSED_AFTER_MIN = 60; // เลยเวลาเกิน 1 ชม. แล้วยังไม่บันทึก = ไม่ได้กิน
+built.meds.router.get('/history', (req, res) => {
+  const days = [7, 14, 30].includes(int(req.query.days)) ? int(req.query.days) : 7;
+  const today = reqDate(req.query.today);
+  const now = VALID_TIME.test(str(req.query.now, 5)) ? str(req.query.now, 5) : '23:59';
+  const tz = int(req.query.tz, { min: -840, max: 840, fallback: -420 });
+  const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const addDays = (d, n) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  // created_at เก็บเป็นเวลา UTC → แปลงเป็นวันที่ตามเครื่องผู้ใช้
+  const localDateOf = (utc) => new Date(new Date(`${String(utc).replace(' ', 'T')}Z`).getTime() - tz * 60000).toISOString().slice(0, 10);
+
+  const from = addDays(today, -(days - 1));
+  const meds = db.prepare('SELECT * FROM my_meds WHERE user_id = ? ORDER BY id').all(req.userId);
+  const logs = db.prepare('SELECT * FROM dose_logs WHERE user_id = ? AND date BETWEEN ? AND ?').all(req.userId, from, today);
+  const logOf = new Map(logs.map((l) => [`${l.med_id}|${l.date}|${l.time}`, l]));
+
+  const medInfo = new Map(meds.map((m) => [m.id, {
+    medId: m.id, name: m.name, commonName: commonNameOf(m.name), photoVersion: m.photo ? m.photo_at || 1 : null,
+    taken: 0, skipped: 0, missed: 0,
+  }]));
+  const result = [];
+  for (let i = 0; i < days; i++) {
+    const date = addDays(today, -i);
+    const doses = [];
+    for (const m of meds) {
+      const start = localDateOf(m.created_at);
+      // เวลาที่ตั้งไว้ตอนนี้ + เวลาที่เคยบันทึกไว้ในวันนั้น (กรณีเปลี่ยนเวลาเตือนภายหลัง)
+      const logged = logs.filter((l) => l.med_id === m.id && l.date === date).map((l) => l.time);
+      const scheduled = date >= start ? parseJSON(m.reminder_times, []) : [];
+      for (const time of [...new Set([...scheduled, ...logged])].sort()) {
+        const log = logOf.get(`${m.id}|${date}|${time}`);
+        let status = log ? log.status : 'upcoming';
+        if (!log && (date < today || toMin(now) > toMin(time) + MISSED_AFTER_MIN)) status = 'missed';
+        if (status !== 'upcoming') medInfo.get(m.id)[status] += 1;
+        doses.push({ medId: m.id, time, status, amount: m.dose_amount });
+      }
+    }
+    doses.sort((a, b) => a.time.localeCompare(b.time));
+    result.push({ date, doses });
+  }
+  const list = [...medInfo.values()].filter((m) => m.taken + m.skipped + m.missed > 0 || result.some((d) => d.doses.some((x) => x.medId === m.medId)));
+  const totals = list.reduce((t, m) => ({ taken: t.taken + m.taken, skipped: t.skipped + m.skipped, missed: t.missed + m.missed }), { taken: 0, skipped: 0, missed: 0 });
+  res.json({ days: result, meds: list, totals });
 });
 
 // บันทึกว่ากินแล้ว/ข้าม: POST /api/meds/:id/doses { date, time, status: 'taken' | 'skipped' }

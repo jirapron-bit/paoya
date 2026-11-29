@@ -36,7 +36,7 @@ async function markDose(dose, status, date = todayISO()) {
   }
 }
 
-const doseText = (d) => `${d.name}${d.dosage ? ` ${d.dosage}` : ''} ${d.amount} เม็ด`;
+const doseText = (d) => `${d.commonName ? `${d.commonName} (${d.name})` : d.name}${d.dosage ? ` ${d.dosage}` : ''} ${d.amount} เม็ด`;
 
 // ---------- การ์ด "ยาวันนี้" ในหน้าแรก ----------
 function TodayDosesCard({ go }) {
@@ -92,9 +92,10 @@ function TodayDosesCard({ go }) {
               <div className="space-y-1.5">
                 {g.items.map((d) => (
                   <div key={`${d.medId}-${d.time}`} className={`flex items-center gap-2 p-2 rounded-xl ${d.status === 'taken' ? 'bg-green-50' : d.status === 'skipped' ? 'bg-gray-50' : overdue ? 'bg-red-50' : 'bg-white border border-gray-100'}`}>
+                    {d.photoVersion && <img src={medPhotoUrl(d.medId, d.photoVersion)} alt="" loading="lazy" className={`w-10 h-10 rounded-lg object-cover flex-shrink-0 ${d.status !== 'pending' ? 'opacity-50' : ''}`} />}
                     <div className="flex-1 min-w-0">
-                      <p className={`text-sm font-bold truncate ${d.status !== 'pending' ? 'text-gray-400 line-through' : 'text-gray-800'}`}>{d.name}</p>
-                      <p className="text-[11px] text-gray-500 truncate">{d.amount} เม็ด{d.dosage ? ` • ${d.dosage}` : ''}{d.note ? ` • ${d.note}` : ''}
+                      <p className={`text-sm font-bold truncate ${d.status !== 'pending' ? 'text-gray-400 line-through' : 'text-gray-800'}`}>{d.commonName || d.name}</p>
+                      <p className="text-[11px] text-gray-500 truncate">{d.commonName ? `${d.name} • ` : ''}{d.amount} เม็ด{d.dosage ? ` • ${d.dosage}` : ''}{d.note ? ` • ${d.note}` : ''}
                         {d.status === 'pending' && overdue && <span className="text-red-600 font-bold"> • เลยเวลาแล้ว</span>}
                       </p>
                     </div>
@@ -119,6 +120,199 @@ function TodayDosesCard({ go }) {
           );
         })}
       </div>
+      <button onClick={() => go('mymeds', { tab: 'history' })}
+        className="w-full px-4 py-2.5 border-t border-gray-100 text-xs font-bold text-[#2D7A4C] flex items-center justify-center gap-1 hover:bg-green-50">
+        <Icon name="calendar" className="w-3.5 h-3.5" /> ดูประวัติการกินยา
+      </button>
+    </div>
+  );
+}
+
+// ไอคอนข้าม (Lucide skip-forward)
+if (window.PAOYA_ICONS && !window.PAOYA_ICONS['skip-forward']) {
+  window.PAOYA_ICONS['skip-forward'] = [['polygon', { points: '5 4 15 12 5 20 5 4' }], ['line', { x1: '19', x2: '19', y1: '5', y2: '19' }]];
+}
+
+// ---------- ประวัติการกินยา (ยาย้อนหลัง: กินแล้ว / ข้าม / ไม่ได้กิน) ----------
+const DOSE_STATUS = {
+  taken: { label: 'กินแล้ว', icon: 'check', dot: '#388E3C', chip: 'bg-green-50 text-green-700 border-green-200' },
+  skipped: { label: 'ข้าม', icon: 'skip-forward', dot: '#9CA3AF', chip: 'bg-gray-100 text-gray-600 border-gray-200' },
+  missed: { label: 'ไม่ได้กิน', icon: 'x', dot: '#DC2626', chip: 'bg-red-50 text-red-700 border-red-200' },
+  upcoming: { label: 'ยังไม่ถึงเวลา', icon: 'clock', dot: '#E5E7EB', chip: 'bg-white text-gray-500 border-gray-200' },
+};
+const thaiDay = (iso, today) => {
+  if (iso === today) return 'วันนี้';
+  const y = new Date(`${today}T00:00:00`); y.setDate(y.getDate() - 1);
+  if (iso === y.toLocaleDateString('sv-SE')) return 'เมื่อวาน';
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
+};
+// สีจุดของวันหนึ่ง ๆ ของยาตัวหนึ่ง: มีมื้อที่ไม่ได้กิน = แดง, กินครบ = เขียว, ข้าม = เทา
+function dayStatus(doses) {
+  if (!doses.length) return null;
+  if (doses.some((d) => d.status === 'missed')) return 'missed';
+  if (doses.every((d) => d.status === 'taken')) return 'taken';
+  if (doses.some((d) => d.status === 'upcoming')) return 'upcoming';
+  return doses.some((d) => d.status === 'taken') ? 'taken' : 'skipped';
+}
+
+function DoseHistoryTab() {
+  const [days, setDays] = useState(7);
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+  const [action, setAction] = useState(null); // มื้อที่กำลังแก้สถานะ
+  const today = todayISO();
+
+  const load = useCallback(async () => {
+    try {
+      const q = `days=${days}&today=${todayISO()}&now=${nowHHMM()}&tz=${new Date().getTimezoneOffset()}`;
+      setData(await api.get(`/meds/history?${q}`));
+      setError('');
+    } catch (err) { setError(err.message); }
+  }, [days]);
+  useEffect(() => {
+    load();
+    window.addEventListener('paoya:doses-changed', load);
+    return () => window.removeEventListener('paoya:doses-changed', load);
+  }, [load]);
+
+  if (error) return <div className="p-4"><ErrorText>{error}</ErrorText></div>;
+  if (!data) return <Spinner />;
+  const medOf = new Map(data.meds.map((m) => [m.medId, m]));
+  const t = data.totals;
+  const counted = t.taken + t.skipped + t.missed;
+  const pct = counted ? Math.round((t.taken / counted) * 100) : null;
+  const chronological = [...data.days].reverse(); // เก่า → ใหม่ (ซ้าย → ขวา)
+  const nameOf = (m) => m?.commonName || m?.name || '';
+
+  if (!data.meds.length) {
+    return (
+      <div className="p-4">
+        <EmptyState icon="alarm" title="ยังไม่มีประวัติการกินยา" subtitle="ตั้งเวลาเตือนกินยาที่ ยาของฉัน → ยาประจำ แล้วกด “กินแล้ว” ทุกครั้ง ระบบจะบันทึกให้ที่นี่" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-4 space-y-4">
+      <div className="flex gap-2">
+        {[7, 30].map((n) => (
+          <button key={n} onClick={() => { setData(null); setDays(n); }}
+            className="px-4 py-1.5 rounded-full text-sm font-bold border"
+            style={days === n ? { background: '#2D7A4C', color: '#fff', borderColor: '#2D7A4C' } : { background: '#fff', color: '#4B5563', borderColor: '#E5E7EB' }}>
+            {n} วันล่าสุด
+          </button>
+        ))}
+      </div>
+
+      {/* สรุปรวม */}
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
+        <div className="flex items-center gap-4">
+          <div className="rounded-full flex items-center justify-center flex-shrink-0"
+            style={{ width: '5rem', height: '5rem', background: pct === null ? '#F3F4F6' : `conic-gradient(#388E3C ${pct * 3.6}deg, #FEE2E2 0deg)` }}>
+            <div className="rounded-full bg-white flex flex-col items-center justify-center" style={{ width: '4rem', height: '4rem' }}>
+              <span className="text-lg font-bold text-gray-900 leading-none">{pct === null ? '-' : `${pct}%`}</span>
+              <span className="text-[9px] text-gray-500 mt-0.5">กินครบ</span>
+            </div>
+          </div>
+          <div className="flex-1 grid grid-cols-3 gap-2 text-center">
+            {['taken', 'skipped', 'missed'].map((k) => (
+              <div key={k} className={`rounded-xl border py-2 ${DOSE_STATUS[k].chip}`}>
+                <p className="text-xl font-bold leading-none">{t[k]}</p>
+                <p className="text-[10px] mt-1 font-medium">{DOSE_STATUS[k].label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="text-[11px] text-gray-500 mt-3">
+          {pct === null ? 'ยังไม่ถึงเวลากินยามื้อแรก' : t.missed ? `มี ${t.missed} มื้อที่เลยเวลาแล้วยังไม่ได้บันทึกว่ากิน แตะที่มื้อนั้นด้านล่างเพื่อแก้ได้` : 'เยี่ยมมาก ไม่มีมื้อที่ลืมกินเลย'}
+        </p>
+      </div>
+
+      {/* รายยา: จุดสีรายวัน */}
+      <div className="space-y-2">
+        <h4 className="font-bold text-xs text-gray-500 px-1">แยกตามยา</h4>
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm divide-y divide-gray-100">
+          {data.meds.map((m) => {
+            const c = m.taken + m.skipped + m.missed;
+            const p = c ? Math.round((m.taken / c) * 100) : null;
+            return (
+              <div key={m.medId} className="p-3.5">
+                <div className="flex items-center gap-2.5">
+                  {m.photoVersion && <img src={medPhotoUrl(m.medId, m.photoVersion)} alt="" loading="lazy" className="rounded-lg object-cover flex-shrink-0" style={{ width: '2.5rem', height: '2.5rem' }} />}
+                  <div className="flex-1 min-w-0">
+                    <p className="font-bold text-sm text-gray-900 truncate">{nameOf(m)}</p>
+                    <p className="text-[11px] text-gray-500 truncate">{m.commonName ? `${m.name} • ` : ''}กิน {m.taken} • ข้าม {m.skipped} • ไม่ได้กิน {m.missed}</p>
+                  </div>
+                  <span className={`text-sm font-bold ${p === null ? 'text-gray-400' : p >= 80 ? 'text-green-700' : p >= 50 ? 'text-amber-600' : 'text-red-600'}`}>{p === null ? '-' : `${p}%`}</span>
+                </div>
+                <div className="flex flex-wrap gap-1 mt-2.5" aria-label={`สถานะรายวันของ ${nameOf(m)}`}>
+                  {chronological.map((d) => {
+                    const st = dayStatus(d.doses.filter((x) => x.medId === m.medId));
+                    return (
+                      <span key={d.date} title={`${thaiDay(d.date, today)}: ${st ? DOSE_STATUS[st].label : 'ไม่มียา'}`}
+                        className="rounded-full" style={{ width: days > 7 ? '0.6rem' : '1.4rem', height: days > 7 ? '0.6rem' : '1.4rem',
+                          background: st ? DOSE_STATUS[st].dot : 'transparent', border: st ? 'none' : '1.5px dashed #E5E7EB' }} />
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap gap-3 px-1 text-[10px] text-gray-500">
+          {['taken', 'skipped', 'missed', 'upcoming'].map((k) => (
+            <span key={k} className="flex items-center gap-1"><span className="rounded-full inline-block" style={{ width: '0.6rem', height: '0.6rem', background: DOSE_STATUS[k].dot }} />{DOSE_STATUS[k].label}</span>
+          ))}
+          <span className="text-gray-400">(เรียงจากเก่า → ล่าสุด)</span>
+        </div>
+      </div>
+
+      {/* รายวัน */}
+      <div className="space-y-2">
+        <h4 className="font-bold text-xs text-gray-500 px-1">แยกตามวัน</h4>
+        {data.days.filter((d) => d.doses.length).map((d) => {
+          const tk = d.doses.filter((x) => x.status === 'taken').length;
+          return (
+            <div key={d.date} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-3.5">
+              <div className="flex justify-between items-center mb-2">
+                <p className="font-bold text-sm text-gray-800">{thaiDay(d.date, today)}</p>
+                <p className="text-[11px] text-gray-500">กิน {tk}/{d.doses.length} มื้อ</p>
+              </div>
+              <div className="space-y-1.5">
+                {d.doses.map((x) => {
+                  const st = DOSE_STATUS[x.status];
+                  const m = medOf.get(x.medId);
+                  return (
+                    <button key={`${x.medId}-${x.time}`} type="button" onClick={() => x.status !== 'upcoming' && setAction({ ...x, date: d.date })}
+                      className="w-full flex items-center gap-2 text-left">
+                      <span className="text-xs text-gray-500 w-11 flex-shrink-0">{x.time}</span>
+                      <span className="flex-1 min-w-0 text-sm text-gray-800 truncate">{nameOf(m)}</span>
+                      <span className={`text-[11px] font-bold border rounded-full px-2 py-0.5 flex items-center gap-1 whitespace-nowrap ${st.chip}`}>
+                        <Icon name={st.icon} className="w-3 h-3" /> {st.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {action && (
+        <Modal title={`${nameOf(medOf.get(action.medId))} • ${thaiDay(action.date, today)} ${action.time} น.`} icon="pencil" onClose={() => setAction(null)}>
+          <p className="text-sm text-gray-600">ตอนนี้บันทึกว่า: <b>{DOSE_STATUS[action.status].label}</b> แก้ไขเป็น</p>
+          <div className="grid grid-cols-2 gap-2">
+            <Button onClick={async () => { if (await markDose(action, 'taken', action.date)) { toast('บันทึกว่ากินแล้ว'); setAction(null); } }}>
+              <Icon name="check" className="w-4 h-4" /> กินแล้ว
+            </Button>
+            <Button variant="ghost" onClick={async () => { if (await markDose(action, 'skipped', action.date)) { toast('บันทึกว่าข้าม', 'info'); setAction(null); } }}>ข้ามมื้อนี้</Button>
+          </div>
+          {action.status !== 'missed' && (
+            <button className="w-full text-xs text-gray-500 py-1" onClick={async () => { if (await markDose(action, 'pending', action.date)) setAction(null); }}>ล้างการบันทึก (ถือว่าไม่ได้กิน)</button>
+          )}
+        </Modal>
+      )}
     </div>
   );
 }
@@ -185,10 +379,14 @@ function ReminderCenter({ user }) {
     <Modal title={`ถึงเวลากินยา ${active.time} น.`} icon="bell-ring" onClose={() => close(String(Date.now() + SNOOZE_MIN * 60000))} wide>
       <div className="space-y-2">
         {active.items.map((d) => (
-          <div key={d.medId} className="p-3 rounded-2xl bg-green-50 border border-green-100">
-            <p className="text-lg font-bold text-gray-900">{d.name}</p>
+          <div key={d.medId} className="p-3 rounded-2xl bg-green-50 border border-green-100 flex gap-3 items-center">
+            {d.photoVersion && <img src={medPhotoUrl(d.medId, d.photoVersion)} alt={`รูปยา ${d.commonName || d.name}`} className="w-20 h-20 rounded-xl object-cover flex-shrink-0 bg-white" />}
+            <div className="min-w-0">
+            <p className="text-lg font-bold text-gray-900 leading-tight">{d.commonName || d.name}</p>
+            {d.commonName && <p className="text-xs text-gray-500">{d.name}</p>}
             <p className="text-sm text-gray-700">{d.amount} เม็ด{d.dosage ? ` • ${d.dosage}` : ''}{d.note ? ` • ${d.note}` : ''}</p>
             {d.stock <= d.amount * 3 && <p className="text-xs text-amber-700 mt-1">ยาใกล้หมด เหลือ {d.stock} เม็ด</p>}
+            </div>
           </div>
         ))}
       </div>
