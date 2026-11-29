@@ -497,12 +497,6 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
               <Icon name="flashlight" className="w-4 h-4" />
             </button>
           )}
-          {step === 'camera' && (
-            <button onClick={() => galleryRef.current?.click()} aria-label="เพิ่มรูปถ่ายเพื่อสแกน"
-              className="px-3 py-1.5 bg-[#388E3C] hover:bg-[#2e7d32] rounded-full border border-white/30 text-xs font-bold flex items-center gap-1 shadow">
-              <Icon name="image" className="w-3.5 h-3.5" /> เพิ่มรูป
-            </button>
-          )}
         </div>
       </div>
 
@@ -597,8 +591,9 @@ function ScanScreen({ openMedicine, isActive, askAI }) {
             </button>
           )}
           <div className="grid grid-cols-2 gap-2">
-            <button onClick={() => galleryRef.current?.click()}
-              className="bg-white/15 hover:bg-white/25 text-white font-bold py-3 rounded-full text-xs flex items-center justify-center gap-1.5 border border-white/20 active:scale-95">
+            <button onClick={() => galleryRef.current?.click()} aria-label="เลือกรูปจากคลังรูปเพื่อสแกน"
+              className="text-white font-bold py-3 rounded-full text-xs flex items-center justify-center gap-1.5 shadow-lg active:scale-95"
+              style={{ background: '#388E3C', border: '1px solid rgba(255,255,255,0.3)' }}>
               <Icon name="image" className="w-4 h-4" /> เลือกจากคลังรูป
             </button>
             <button onClick={() => cameraRef.current?.click()}

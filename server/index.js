@@ -81,6 +81,8 @@ if (require.main === module) {
   const server = app.listen(PORT, () => {
     console.log(`\nเป๋ายาพร้อมใช้งานที่ http://localhost:${PORT}  (${IS_PROD ? 'production' : 'development'})`);
     const ai = require('./llm').aiInfo();
+    const mail = require('./email').emailInfo();
+    console.log(mail.enabled ? `ส่งอีเมลรีเซ็ตรหัสผ่านผ่าน ${mail.provider} (ผู้ส่ง ${mail.from})` : 'ยังไม่ได้ตั้งค่าการส่งอีเมล (BREVO_API_KEY/RESEND_API_KEY + EMAIL_FROM): ลืมรหัสผ่านจะใช้ไม่ได้');
     console.log(ai.enabled ? `เปิดใช้ AI (${ai.provider}: ${ai.model}) แล้ว` : 'ยังไม่ได้ตั้งค่า AI (GROQ_API_KEY หรือ GEMINI_API_KEY): แชท/สแกนจะใช้โหมดพื้นฐาน');
     if (IS_PROD && !process.env.TRUST_PROXY) console.warn('คำเตือน: ถ้ารันหลัง proxy/โฮสต์ ควรตั้ง TRUST_PROXY=1');
     if (IS_PROD && !(process.env.RESEND_API_KEY && process.env.EMAIL_FROM)) console.warn('คำเตือน: ยังไม่ได้ตั้งระบบส่งอีเมล ผู้ใช้จะรีเซ็ตรหัสผ่านเองไม่ได้');

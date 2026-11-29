@@ -103,7 +103,11 @@ function appUrl(req) {
 
 router.post('/forgot-password', forgotIpLimit, async (req, res) => {
   const email = str(req.body?.email, 200).toLowerCase();
-  const response = { message: 'ถ้าอีเมลนี้มีอยู่ในระบบ เราได้ส่งลิงก์ตั้งรหัสผ่านใหม่ไปให้แล้ว' };
+  // บนเว็บจริง ถ้ายังไม่ได้ตั้งค่าบริการส่งอีเมล บอกผู้ใช้ตรง ๆ (ไม่ให้รออีเมลที่ไม่มีวันมา)
+  if (process.env.NODE_ENV === 'production' && !isEmailConfigured()) {
+    throw new HttpError(503, 'ระบบส่งอีเมลยังไม่พร้อมใช้งาน กรุณาติดต่อผู้ดูแลระบบ');
+  }
+  const response = { message: 'ถ้าอีเมลนี้มีอยู่ในระบบ เราได้ส่งลิงก์ตั้งรหัสผ่านใหม่ไปให้แล้ว (ถ้าไม่เจอ ให้ดูในโฟลเดอร์สแปม/จดหมายขยะ)' };
   if (!email || forgotEmailLimit.blockedFor(email)) return res.json(response);
   forgotEmailLimit.hit(email);
 

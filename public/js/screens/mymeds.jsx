@@ -97,16 +97,85 @@ function ReminderTimePicker({ value, onChange }) {
   );
 }
 
+// ---------- รูปยาของผู้ป่วย (ไม่บังคับ) ----------
+const medPhotoUrl = (medId, version) => `/api/meds/${medId}/photo?v=${version}`;
+
+// ย่อรูปเหลือด้านยาวสุด 640px แล้วแปลงเป็น JPEG (ไฟล์เล็ก โหลดเร็ว)
+function medPhotoFromFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\//.test(file.type)) return reject(new Error('กรุณาเลือกไฟล์รูปภาพ'));
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 640 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปนี้ไม่ได้ ลองรูปอื่น')); };
+    img.src = url;
+  });
+}
+
+// ช่องรูปยาเล็ก ๆ ข้างชื่อยา: แตะเพื่อถ่าย/เลือกรูป, มีปุ่ม × ลบรูป
+function MedPhotoPicker({ value, onChange }) {
+  const ref = useRef(null);
+  const pick = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try { onChange(await medPhotoFromFile(file)); } catch (err) { toast(err.message, 'error'); }
+  };
+  return (
+    <div className="relative flex-shrink-0">
+      <button type="button" onClick={() => ref.current?.click()} aria-label={value ? 'เปลี่ยนรูปยา' : 'เพิ่มรูปยา (ไม่บังคับ)'}
+        className="rounded-2xl overflow-hidden flex flex-col items-center justify-center text-[10px] leading-tight"
+        style={{ width: '4.5rem', height: '4.5rem', ...(value ? {} : { border: '1.5px dashed #9CA3AF', color: '#6B7280', background: '#F9FAFB' }) }}>
+        {value ? <img src={value} alt="รูปยา" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : (<><Icon name="camera" className="w-5 h-5 mb-0.5" />เพิ่มรูป<br />(ไม่บังคับ)</>)}
+      </button>
+      {value && (
+        <button type="button" onClick={() => onChange(null)} aria-label="ลบรูปยา"
+          className="absolute rounded-full bg-white shadow border border-gray-200 text-gray-500 flex items-center justify-center"
+          style={{ top: '-0.4rem', right: '-0.4rem', width: '1.5rem', height: '1.5rem' }}>
+          <Icon name="x" className="w-3.5 h-3.5" />
+        </button>
+      )}
+      <input ref={ref} type="file" accept="image/*" className="hidden" onChange={pick} />
+    </div>
+  );
+}
+
+// ดูรูปยาขนาดใหญ่
+function MedPhotoViewer({ src, title, subtitle, onClose }) {
+  return (
+    <Modal title={title} icon="pill" onClose={onClose} wide>
+      <img src={src} alt={title} className="w-full max-h-[60vh] object-contain rounded-2xl bg-gray-50" />
+      {subtitle && <p className="text-sm text-gray-500 text-center">{subtitle}</p>}
+    </Modal>
+  );
+}
+
 // ช่องกรอกข้อมูลยาประจำ (ใช้ทั้งฟอร์มเพิ่ม และ popup แก้ไข)
 function MedFormFields({ form, setForm }) {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const hasTimes = form.reminderTimes.length > 0;
   return (
     <>
-      <input placeholder="ชื่อยา (เช่น Paracetamol)" value={form.name} onChange={set('name')} required className={smallInput} aria-label="ชื่อยา" />
-      <div className="grid grid-cols-2 gap-2">
-        <input placeholder="ขนาด (เช่น 500 mg)" value={form.dosage} onChange={set('dosage')} className={smallInput} aria-label="ขนาด" />
-        <input placeholder="วิธีทาน (เช่น หลังอาหาร)" value={form.time} onChange={set('time')} className={smallInput} aria-label="วิธีทาน" />
+      <div className="flex gap-2.5 items-start">
+        <MedPhotoPicker value={form.photoPreview} onChange={(v) => setForm({ ...form, photo: v, photoPreview: v })} />
+        <div className="flex-1 min-w-0 space-y-2">
+          <input placeholder="ชื่อยา (เช่น Paracetamol)" value={form.name} onChange={set('name')} required className={smallInput} aria-label="ชื่อยา" />
+          <div className="grid grid-cols-2 gap-2">
+            <input placeholder="ขนาด (500 mg)" value={form.dosage} onChange={set('dosage')} className={smallInput} aria-label="ขนาด" />
+            <input placeholder="วิธีทาน" value={form.time} onChange={set('time')} className={smallInput} aria-label="วิธีทาน" />
+          </div>
+        </div>
       </div>
       <ReminderTimePicker value={form.reminderTimes} onChange={(reminderTimes) => setForm({ ...form, reminderTimes })} />
       <div className="grid grid-cols-3 gap-2">
@@ -131,7 +200,9 @@ function MedFormModal({ item, onSave, onClose }) {
     name: item.name, dosage: item.dosage || '', time: item.time || '', dailyDose: String(item.dailyDose),
     doseAmount: String(item.doseAmount ?? 1), reminderTimes: item.reminderTimes || [],
     totalCapacity: String(item.totalCapacity), stock: String(item.stock),
-  } : EMPTY_MED_FORM);
+    // photo: undefined = ไม่เปลี่ยน, "data:..." = รูปใหม่, null = ลบรูป
+    photo: undefined, photoPreview: item.photoVersion ? medPhotoUrl(item.id, item.photoVersion) : null,
+  } : { ...EMPTY_MED_FORM, photo: undefined, photoPreview: null });
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
@@ -184,10 +255,18 @@ function useMedCommonNames(items) {
 function MedsTab({ records, openMedicine }) {
   const [editing, setEditing] = useState(null); // null = ปิด, 'new' = เพิ่มใหม่, หรือรายการที่กำลังแก้
   const [confirmDel, setConfirmDel] = useState(null);
+  const [viewPhoto, setViewPhoto] = useState(null);
   const names = useMedCommonNames(records.items);
 
   const save = async (id, data) => {
-    const res = await records.save(id, data);
+    const { photo, photoPreview, ...body } = data;
+    const res = await records.save(id, body);
+    if (photo !== undefined) {
+      try {
+        const r = photo ? await api.put(`/meds/${res.item.id}/photo`, { image: photo }) : await api.del(`/meds/${res.item.id}/photo`);
+        records.replace({ ...res.item, photoVersion: r.photoVersion });
+      } catch (err) { toast(`บันทึกยาแล้ว แต่${photo ? 'อัปโหลดรูป' : 'ลบรูป'}ไม่สำเร็จ: ${err.message}`, 'error'); }
+    }
     const hasTimes = data.reminderTimes.length > 0;
     if (res.allergyWarnings) toast(`ระวัง! คุณเคยบันทึกว่าแพ้ ${res.allergyWarnings[0].drugName}`, 'error');
     else toast(id ? 'บันทึกการแก้ไขแล้ว' : hasTimes ? 'เพิ่มยาประจำและตั้งเวลาเตือนแล้ว' : 'เพิ่มยาประจำแล้ว');
@@ -219,6 +298,12 @@ function MedsTab({ records, openMedicine }) {
           const common = n.commonName && n.commonName.toLowerCase() !== item.name.toLowerCase() ? n.commonName : '';
           return (
             <div key={item.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm flex justify-between items-center hover:border-green-200 transition-colors">
+              {item.photoVersion && (
+                <button type="button" onClick={() => setViewPhoto({ src: medPhotoUrl(item.id, item.photoVersion), title: common || item.name, subtitle: common ? item.name : '' })}
+                  aria-label={`ดูรูปยา ${common || item.name}`} className="flex-shrink-0" style={{ marginLeft: '0.75rem' }}>
+                  <img src={medPhotoUrl(item.id, item.photoVersion)} alt="" loading="lazy" className="rounded-xl object-cover border border-gray-100 bg-gray-50" style={{ width: '3.5rem', height: '3.5rem' }} />
+                </button>
+              )}
               <button type="button" onClick={() => openInfo(item)} className="min-w-0 flex-1 text-left p-3.5 pr-1 active:bg-gray-50 rounded-l-2xl"
                 aria-label={`ดูข้อมูลยา ${common || item.name}`}>
                 <h5 className="font-bold text-base text-gray-900 leading-tight flex items-center gap-1">
@@ -242,6 +327,8 @@ function MedsTab({ records, openMedicine }) {
           );
         })}
       </div>
+
+      {viewPhoto && <MedPhotoViewer {...viewPhoto} onClose={() => setViewPhoto(null)} />}
 
       {editing && (
         <MedFormModal item={editing === 'new' ? null : editing}
@@ -622,9 +709,10 @@ function MyMedsScreen({ user, go, initialTab, openMedicine }) {
   const counts = summary.data?.counts || {};
   const hasLow = meds.items.some((m) => { const d = daysLeftOf(m); return d !== null && d <= 3; });
 
-  const titles = { meds: 'ยาประจำ', appointments: 'วันนัดหมาย', stock: 'สต็อกยา & เตือนเติมยา', allergies: 'ประวัติแพ้ยา', vitals: 'บันทึกสุขภาพ' };
+  const titles = { meds: 'ยาประจำ', history: 'ประวัติการกินยา', appointments: 'วันนัดหมาย', stock: 'สต็อกยา & เตือนเติมยา', allergies: 'ประวัติแพ้ยา', vitals: 'บันทึกสุขภาพ' };
   const menu = [
     { key: 'meds', icon: 'heart', box: 'bg-red-50 text-red-500', title: 'ยาประจำ', sub: `จัดการรายการยาที่ทานประจำ (${meds.items.length} รายการ)` },
+    { key: 'history', icon: 'check-circle', box: 'bg-green-50 text-[#2D7A4C]', title: 'ประวัติการกินยา', sub: 'ดูว่ากินยาตัวไหนแล้ว ข้ามหรือลืมกินมื้อไหนบ้าง' },
     { key: 'appointments', icon: 'calendar', box: 'bg-blue-50 text-blue-500', title: 'วันนัดหมาย & ปฏิทิน', sub: `บันทึกวันนัดแพทย์ และส่งไปยังปฏิทิน (${counts.appointments ?? 0} รายการ)` },
     { key: 'stock', icon: 'package', box: 'bg-amber-100 text-amber-600', title: 'จำนวนยาคงเหลือ & เตือนเติมยา', sub: 'ติดตามว่ายาจะหมดเมื่อไร', card: 'border-amber-200 bg-amber-50/40', badge: hasLow },
     { key: 'allergies', icon: 'alert-triangle', box: 'bg-red-100 text-red-600', title: 'ประวัติการแพ้ยา', sub: `บัตรแพ้ยาสำหรับยื่นให้เภสัชกร (${counts.allergies ?? 0} รายการ)`, card: 'border-red-200 bg-red-50/40', red: true },
@@ -655,6 +743,7 @@ function MyMedsScreen({ user, go, initialTab, openMedicine }) {
       )}
 
       {tab === 'meds' && <MedsTab records={meds} openMedicine={openMedicine} />}
+      {tab === 'history' && <DoseHistoryTab />}
       {tab === 'appointments' && <AppointmentsTab />}
       {tab === 'stock' && <StockTab records={meds} go={go} />}
       {tab === 'allergies' && <AllergiesTab user={user} />}

@@ -12,7 +12,8 @@
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
     "reset-medicines": "node --disable-warning=ExperimentalWarning server/db.js --reset-medicines",
-    "check-ai": "node scripts/check-ai.js"
+    "check-ai": "node scripts/check-ai.js",
+    "check-email": "node scripts/check-email.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

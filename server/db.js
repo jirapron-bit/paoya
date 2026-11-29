@@ -133,6 +133,8 @@ function addColumn(table, column, definition) {
 }
 addColumn('my_meds', 'reminder_times', "TEXT NOT NULL DEFAULT '[]'"); // เวลาเตือน เช่น ["08:00","20:00"]
 addColumn('my_meds', 'dose_amount', 'REAL NOT NULL DEFAULT 1');         // ครั้งละกี่เม็ด
+addColumn('my_meds', 'photo', 'TEXT');        // รูปยาของผู้ป่วย (JPEG แบบ base64 ย่อขนาดแล้ว) ไม่บังคับ
+addColumn('my_meds', 'photo_at', 'INTEGER');  // เวลาที่เปลี่ยนรูปล่าสุด (ใช้กันรูปเก่าค้างในแคช)
 // ผู้ใช้ยืนยันข้อมูลโรคประจำตัวแล้วหรือยัง (1 = กรอกโรคแล้ว หรือยืนยันว่า "ไม่มี")
 // ผู้ใช้เก่าที่มีโรคอยู่แล้วถือว่ายืนยันแล้ว ส่วนคนที่ว่างไว้จะมีแจ้งเตือนให้กรอกที่หน้าตั้งค่า
 {
