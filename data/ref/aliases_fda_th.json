@@ -1,0 +1,4078 @@
+{
+ "source": "fda_th",
+ "label": "อย. ทะเบียนตำรับยา (จากรายการเอกสารกำกับยา)",
+ "url": "https://innovative.fda.moph.go.th/general-public/category/pil",
+ "kind": "aliases",
+ "fetchedAt": "2026-11-29T16:05:18Z",
+ "count": 452,
+ "items": [
+  {
+   "alias": "อเลเซ็นซา",
+   "generic": "Alectinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ดีเคเอสเอช(ประเทศไทย) จำกัด",
+   "ref": "1C 54/60 (NC)"
+  },
+  {
+   "alias": "Alecensa",
+   "generic": "Alectinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดีเคเอสเอช(ประเทศไทย) จำกัด",
+   "ref": "1C 54/60 (NC)"
+  },
+  {
+   "alias": "ดาร์ซะเล็กซ์",
+   "generic": "Daratumumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 30/60 (NBC)"
+  },
+  {
+   "alias": "Darzalex",
+   "generic": "Daratumumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 30/60 (NBC)"
+  },
+  {
+   "alias": "เอนทิวิโอ",
+   "generic": "Vedolizumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ทาเคดา(ประเทศไทย)จํากัด",
+   "ref": "1C 41/60 (NBC)"
+  },
+  {
+   "alias": "Entyvio",
+   "generic": "Vedolizumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ทาเคดา(ประเทศไทย)จํากัด",
+   "ref": "1C 41/60 (NBC)"
+  },
+  {
+   "alias": "ไอแบรนซ์ (แคปซูล 75 มก.)",
+   "generic": "Palbociclib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 68/60 (NC)"
+  },
+  {
+   "alias": "Ibrance (Capsules 75 mg)",
+   "generic": "Palbociclib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 68/60 (NC)"
+  },
+  {
+   "alias": "ไอแบรนซ์ (แคปซูล 100 มก.)",
+   "generic": "Palbociclib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 69/60 (NC)"
+  },
+  {
+   "alias": "Ibrance (Capsules 100 mg)",
+   "generic": "Palbociclib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 69/60 (NC)"
+  },
+  {
+   "alias": "ไอแบรนซ์ (แคปซูล 125 มก.)",
+   "generic": "Palbociclib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 70/60 (NC)"
+  },
+  {
+   "alias": "Ibrance (Capsules 125 mg)",
+   "generic": "Palbociclib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 70/60 (NC)"
+  },
+  {
+   "alias": "อิมบรูวิก้า",
+   "generic": "Ibrutinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 73/60 (NC)"
+  },
+  {
+   "alias": "Imbruvica",
+   "generic": "Ibrutinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 73/60 (NC)"
+  },
+  {
+   "alias": "อินวีก้า ทรินซา",
+   "generic": "Paliperidone palmitate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 53/60 (NC)"
+  },
+  {
+   "alias": "Invega Trinza",
+   "generic": "Paliperidone palmitate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 53/60 (NC)"
+  },
+  {
+   "alias": "อินวีก้า",
+   "generic": "Paliperidone palmitate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 21/54 (N)"
+  },
+  {
+   "alias": "Invega Sustena",
+   "generic": "Paliperidone palmitate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 21/54 (N)"
+  },
+  {
+   "alias": "อินวีก้า",
+   "generic": "Paliperidone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 61/53 (N)"
+  },
+  {
+   "alias": "Invega(extended-release tablets, 3 mg)",
+   "generic": "Paliperidone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 61/53 (N)"
+  },
+  {
+   "alias": "Invega(extended-release tablets, 6 mg)",
+   "generic": "Paliperidone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 62/53 (N)"
+  },
+  {
+   "alias": "Invega(extended-release tablets, 9 mg)",
+   "generic": "Paliperidone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 63/53 (N)"
+  },
+  {
+   "alias": "ลินพาร์ซา",
+   "generic": "Olaparib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอสตร้าเซนเนก้า (ประเทศไทย) จำกัด",
+   "ref": "1C 77/60 (NC)"
+  },
+  {
+   "alias": "Lynparza",
+   "generic": "Olaparib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอสตร้าเซนเนก้า (ประเทศไทย) จำกัด",
+   "ref": "1C 77/60 (NC)"
+  },
+  {
+   "alias": "โนโวเอท 250 หน่วยสากล",
+   "generic": "Turoctocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "1C 43/60 (NBC)"
+  },
+  {
+   "alias": "NovoEight 250 IU",
+   "generic": "Turoctocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "1C 43/60 (NBC)"
+  },
+  {
+   "alias": "โนโวเอท 500 หน่วยสากล",
+   "generic": "Turoctocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "1C 42/60 (NBC)"
+  },
+  {
+   "alias": "NovoEight 500 IU",
+   "generic": "Turoctocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "1C 42/60 (NBC)"
+  },
+  {
+   "alias": "โอเทคล่า",
+   "generic": "Apremilast",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เซลจีน จำกัด",
+   "ref": "1C 76/60 (NC)"
+  },
+  {
+   "alias": "Otezla",
+   "generic": "Apremilast",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เซลจีน จำกัด",
+   "ref": "1C 76/60 (NC)"
+  },
+  {
+   "alias": "พราลูเอนท์",
+   "generic": "Alirocumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส(ประเทศไทย) จำกัด",
+   "ref": "1C 45/60 (NBC)"
+  },
+  {
+   "alias": "Praluent 150 mg/ml (Solution for injection in pre-filled pen)",
+   "generic": "Alirocumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส(ประเทศไทย) จำกัด",
+   "ref": "1C 45/60 (NBC)"
+  },
+  {
+   "alias": "Praluent 150 mg/ml (Solution for injection in pre-filled syringe)",
+   "generic": "Alirocumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส(ประเทศไทย) จำกัด",
+   "ref": "1C 47/60 (NBC)"
+  },
+  {
+   "alias": "Praluent 75 mg/ml (Solution for injection in pre-filled pen)",
+   "generic": "Alirocumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส(ประเทศไทย) จำกัด",
+   "ref": "1C 44/60 (NBC)"
+  },
+  {
+   "alias": "Praluent 75 mg/ml (Solution for injection in pre-filled syringe)",
+   "generic": "Alirocumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส(ประเทศไทย) จำกัด",
+   "ref": "1C 46/60 (NBC)"
+  },
+  {
+   "alias": "แพรกซบายด์",
+   "generic": "Idarucizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เบอริงเกอร์ อินเกลไฮม์ (ไทย) จํากัด",
+   "ref": "1C 33/60 (NBC)"
+  },
+  {
+   "alias": "Praxbind",
+   "generic": "Idarucizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เบอริงเกอร์ อินเกลไฮม์ (ไทย) จํากัด",
+   "ref": "1C 33/60 (NBC)"
+  },
+  {
+   "alias": "ทากริซโซ 40 มิลลิกรัม ชนิดเม็ดเคลือบฟิล์ม",
+   "generic": "Osimertinib mesylate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอสตร้าเซนเนก้า(ประเทศไทย)จำกัด",
+   "ref": "1C 71/60 (NC)"
+  },
+  {
+   "alias": "Tagrisso(Film-coated tablet 40 mg)",
+   "generic": "Osimertinib mesylate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอสตร้าเซนเนก้า(ประเทศไทย)จำกัด",
+   "ref": "1C 71/60 (NC)"
+  },
+  {
+   "alias": "ทากริซโซ 80 มิลลิกรัม ชนิดเม็ดเคลือบฟิล์ม",
+   "generic": "Osimertinib mesylate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอสตร้าเซนเนก้า(ประเทศไทย)จำกัด",
+   "ref": "1C 72/60 (NC)"
+  },
+  {
+   "alias": "Tagrisso(Film-coated tablet 80 mg)",
+   "generic": "Osimertinib mesylate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอสตร้าเซนเนก้า(ประเทศไทย)จำกัด",
+   "ref": "1C 72/60 (NC)"
+  },
+  {
+   "alias": "ทีเซ็นทริค",
+   "generic": "Atezolizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "1C 32/60 (NBC)"
+  },
+  {
+   "alias": "Tecentriq",
+   "generic": "Atezolizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "1C 32/60 (NBC)"
+  },
+  {
+   "alias": "ทาโด้ แคปซูล 50 มิลลิกรัม",
+   "generic": "Thalidomide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อเมริกัน ไต้หวัน ไบโอฟาร์ม จำกัด",
+   "ref": "1C 15001/60 (NC)"
+  },
+  {
+   "alias": "Thado capsules 50 mg",
+   "generic": "Thalidomide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อเมริกัน ไต้หวัน ไบโอฟาร์ม จำกัด",
+   "ref": "1C 15001/60 (NC)"
+  },
+  {
+   "alias": "ทาลิโดไมด์ เซลจีน 50 มก. ฮาร์ดแคปซูล",
+   "generic": "Thalidomide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เซลจีน จำกัด",
+   "ref": "1C 7/60 (NC)"
+  },
+  {
+   "alias": "Thalidomide CELGENE 50 mg hard capsule",
+   "generic": "Thalidomide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เซลจีน จำกัด",
+   "ref": "1C 7/60 (NC)"
+  },
+  {
+   "alias": "โทนิเซ็พ 5",
+   "generic": "Donepezil hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 24/53 (NG)"
+  },
+  {
+   "alias": "Tonizep 5",
+   "generic": "Donepezil hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 24/53 (NG)"
+  },
+  {
+   "alias": "โทนิเซฟ เอฟดีที 5",
+   "generic": "Donepezil hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 36/59 (NG)"
+  },
+  {
+   "alias": "Tonizep FDT 5",
+   "generic": "Donepezil hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 36/59 (NG)"
+  },
+  {
+   "alias": "โทนิเซฟ เอฟดีที 10",
+   "generic": "Donepezil hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 51/60 (NG)"
+  },
+  {
+   "alias": "Tonizep FDT 10",
+   "generic": "Donepezil hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 51/60 (NG)"
+  },
+  {
+   "alias": "โทพรีลิน 25",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 49/60 (NG)"
+  },
+  {
+   "alias": "Toprelin 25",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 49/60 (NG)"
+  },
+  {
+   "alias": "โทพรีลิน 75",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 26/58 (NG)"
+  },
+  {
+   "alias": "Toprelin 75",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 26/58 (NG)"
+  },
+  {
+   "alias": "โทพรีลิน 150",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 25/58 (NG)"
+  },
+  {
+   "alias": "Toprelin 150",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ที.โอ.เคมีคอลส์ (1979) จำกัด",
+   "ref": "1A 25/58 (NG)"
+  },
+  {
+   "alias": "เว็นเคล็กซ์ต้า 10 มิลลิกรัม",
+   "generic": "Venetoclax",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอ็บวี่ จำกัด",
+   "ref": "1C 65/60 (NC)"
+  },
+  {
+   "alias": "Venclexta",
+   "generic": "Venetoclax",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอ็บวี่ จำกัด",
+   "ref": "1C 65/60 (NC)"
+  },
+  {
+   "alias": "เว็นเคล็กซ์ต้า 50 มิลลิกรัม",
+   "generic": "Venetoclax",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอ็บวี่ จำกัด",
+   "ref": "1C 66/60 (NC)"
+  },
+  {
+   "alias": "เว็นเคล็กซ์ต้า 100 มิลลิกรัม",
+   "generic": "Venetoclax",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอ็บวี่ จำกัด",
+   "ref": "1C 67/60 (NC)"
+  },
+  {
+   "alias": "ยาอมหญ้าดอกขาว",
+   "generic": "สารสกัดหญ้าดอกขาว",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 2/60 (H)"
+  },
+  {
+   "alias": "สารสกัดขมิ้นชัน",
+   "generic": "Tumeric extract (Curcuma longa L.)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "องค์การเภสัชกรรม",
+   "ref": "1A 1/60 (H)"
+  },
+  {
+   "alias": "Antiox",
+   "generic": "Tumeric extract (Curcuma longa L.)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "องค์การเภสัชกรรม",
+   "ref": "1A 1/60 (H)"
+  },
+  {
+   "alias": "อีซี่-เอ็น",
+   "generic": "Zinc sulfate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "เอ็ม แอนด์ เอ็ช แมนูแฟคเจอริ่ง จำกัด",
+   "ref": "1D 75/60"
+  },
+  {
+   "alias": "Ezy-N (Zinc Gluconate 13.1 mg/ml)",
+   "generic": "Zinc sulfate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "เอ็ม แอนด์ เอ็ช แมนูแฟคเจอริ่ง จำกัด",
+   "ref": "1D 75/60"
+  },
+  {
+   "alias": "สารสกัดใบกระดูกไก่ดำ",
+   "generic": "สารสกัดใบกระดูกไก่ดำ (Justicia genarussa Burm.f. extract)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "มูลนิธิโรงพยาบาลเจ้าพระยาอภัยภูเบศรฯ",
+   "ref": "G 1/60 (H)"
+  },
+  {
+   "alias": "MusCool Spray",
+   "generic": "สารสกัดใบกระดูกไก่ดำ (Justicia genarussa Burm.f. extract)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "มูลนิธิโรงพยาบาลเจ้าพระยาอภัยภูเบศรฯ",
+   "ref": "G 1/60 (H)"
+  },
+  {
+   "alias": "เอ็น-แคปซิน ครีม",
+   "generic": "Capsicum oleoresin nanoemulsion;Methyl salicylate; Menthol",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "มูลนิธิโรงพยาบาลเจ้าพระยาอภัยภูเบศรฯ",
+   "ref": "G 15001/61 (H)"
+  },
+  {
+   "alias": "N-Capsin cream",
+   "generic": "Capsicum oleoresin nanoemulsion;Methyl salicylate; Menthol",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "มูลนิธิโรงพยาบาลเจ้าพระยาอภัยภูเบศรฯ",
+   "ref": "G 15001/61 (H)"
+  },
+  {
+   "alias": "ดารุแท็บ",
+   "generic": "Darunavir (DRV)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "องค์การเภสัชกรรม",
+   "ref": "1A 15065/61 (NG)"
+  },
+  {
+   "alias": "Darutab",
+   "generic": "Darunavir (DRV)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "องค์การเภสัชกรรม",
+   "ref": "1A 15065/61 (NG)"
+  },
+  {
+   "alias": "พรีซิสต้า",
+   "generic": "Darunavir (DRV)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 111/53 (NC)"
+  },
+  {
+   "alias": "Prezista",
+   "generic": "Darunavir (DRV)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 111/53 (NC)"
+  },
+  {
+   "alias": "พรีซิสต้า 800 มก.",
+   "generic": "Darunavir (DRV)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 39/59 (NC)"
+  },
+  {
+   "alias": "Prezista 800 mg Tablet",
+   "generic": "Darunavir (DRV)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 39/59 (NC)"
+  },
+  {
+   "alias": "ดารุเวียร์-600",
+   "generic": "Darunavir (DRV)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท วิวา เฮลท์แคร์ จำกัด",
+   "ref": "1C 43/62(NG)"
+  },
+  {
+   "alias": "Daruvir-600",
+   "generic": "Darunavir (DRV)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท วิวา เฮลท์แคร์ จำกัด",
+   "ref": "1C 43/62(NG)"
+  },
+  {
+   "alias": "Symtuza",
+   "generic": "Darunavir;Cobicistat;emtricitabine;tenofovir alafenamide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "2C 15012/63 (NC)"
+  },
+  {
+   "alias": "อะคาริแซกซ์",
+   "generic": "Der pte extract (Dermatophagoides pteronyssinus);Der far extract (Dermatophagoides farinae)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอ๊บบอต ลาบอแรตอรีส จํากัด",
+   "ref": "2C 15020/61 (NBC)"
+  },
+  {
+   "alias": "Acarizax",
+   "generic": "Der pte extract (Dermatophagoides pteronyssinus);Der far extract (Dermatophagoides farinae)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอ๊บบอต ลาบอแรตอรีส จํากัด",
+   "ref": "2C 15020/61 (NBC)"
+  },
+  {
+   "alias": "แอดเวท 250 หน่วยสากล",
+   "generic": "Octocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไชร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15014/61 (NBC)"
+  },
+  {
+   "alias": "Advate 250 IU",
+   "generic": "Octocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไชร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15014/61 (NBC)"
+  },
+  {
+   "alias": "แอดเวท 500 หน่วยสากล",
+   "generic": "Octocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไชร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15015/61 (NBC)"
+  },
+  {
+   "alias": "Advate 500 IU",
+   "generic": "Octocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไชร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15015/61 (NBC)"
+  },
+  {
+   "alias": "แอดเวท 1000 หน่วยสากล",
+   "generic": "Octocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไชร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15016/61 (NBC)"
+  },
+  {
+   "alias": "Advate 1000 IU",
+   "generic": "Octocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไชร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15016/61 (NBC)"
+  },
+  {
+   "alias": "แอดเวท 1500 หน่วยสากล",
+   "generic": "Octocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไชร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15017/61 (NBC)"
+  },
+  {
+   "alias": "Advate 1500 IU",
+   "generic": "Octocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไชร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15017/61 (NBC)"
+  },
+  {
+   "alias": "แอสไตล่า",
+   "generic": "Lonoctocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด จำกัด",
+   "ref": "1C 15102/62 (NBC)"
+  },
+  {
+   "alias": "Afstyla",
+   "generic": "Lonoctocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด จำกัด",
+   "ref": "1C 15102/62 (NBC)"
+  },
+  {
+   "alias": "Greengenef inj. 500 I.U.",
+   "generic": "Beroctocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ส.เจริญเภสัชเทรดดิ้ง จำกัด",
+   "ref": "1C 26/61 (NBC)"
+  },
+  {
+   "alias": "Greengenef inj. 1000 I.U.",
+   "generic": "Beroctocog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ส.เจริญเภสัชเทรดดิ้ง จำกัด",
+   "ref": "1C 27/61 (NBC)"
+  },
+  {
+   "alias": "อะคินซิโอ",
+   "generic": "Netupitant and Palonosetron hydrochlotide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท มุนดิฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "2C 15030/61 (NC)"
+  },
+  {
+   "alias": "Akynzeo",
+   "generic": "Netupitant and Palonosetron hydrochlotide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท มุนดิฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "2C 15030/61 (NC)"
+  },
+  {
+   "alias": "อามีทีซา 8 ไมโครกรัม",
+   "generic": "Lubiprostone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15057/61 (NC)"
+  },
+  {
+   "alias": "Amitiza",
+   "generic": "Lubiprostone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15057/61 (NC)"
+  },
+  {
+   "alias": "อามีทีซา 24 ไมโครกรัม",
+   "generic": "Lubiprostone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15058/61 (NC)"
+  },
+  {
+   "alias": "Belkyra",
+   "generic": "Deoxycholic acid",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอลเลอร์แกน (ประเทศไทย) จำกัด",
+   "ref": "1C 15031/61 (NC)"
+  },
+  {
+   "alias": "Diphtheria, tetanus, pertussis (Whole Cell), Hepatitis B (rDNA) andHaemophilus Influenza Type B Conjugate Vaccine (Adsorbed)(DTwP-rHepB-Hib)",
+   "generic": "Diphtheria,Tetanus, Pertussis (Whole Cell), Hepatitis B (rDNA) and Haemophilus InfluenzaeTybe b Conjugate Vaccine (Adsorbed)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไบโอจีนีเทค จำกัด",
+   "ref": "2C 15082/61 (NBC)"
+  },
+  {
+   "alias": "เอปคลูซา",
+   "generic": "Sofosbuvir + Velpatasvir",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ดีซีเอช ออริกา (ประเทศไทย) จำกัด",
+   "ref": "2C 15002/61 (NC)"
+  },
+  {
+   "alias": "EPCLUSA",
+   "generic": "Sofosbuvir + Velpatasvir",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดีซีเอช ออริกา (ประเทศไทย) จำกัด",
+   "ref": "2C 15002/61 (NC)"
+  },
+  {
+   "alias": "เอสเบรียท",
+   "generic": "Pirfenidone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "1C 15071/61 (NC)"
+  },
+  {
+   "alias": "Esbriet (Film-coated tablet 267 mg)",
+   "generic": "Pirfenidone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "1C 15071/61 (NC)"
+  },
+  {
+   "alias": "Esbriet (Film-coated tablet 801 mg)",
+   "generic": "Pirfenidone",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "1C 15072/61 (NC)"
+  },
+  {
+   "alias": "เอสมายาชนิดเม็ด 5 มก.",
+   "generic": "Ulipristal Acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15047/61 (NC)"
+  },
+  {
+   "alias": "Esmya",
+   "generic": "Ulipristal Acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15047/61 (NC)"
+  },
+  {
+   "alias": "เจนโวยา",
+   "generic": "Cobicistat;Elvitegravir;Emtricitabine;Tenofovir alafenamide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ดีซีเอช ออริกา (ประเทศไทย) จำกัด",
+   "ref": "2C 15013/61 (NC)"
+  },
+  {
+   "alias": "Genvoya",
+   "generic": "Cobicistat;Elvitegravir;Emtricitabine;Tenofovir alafenamide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดีซีเอช ออริกา (ประเทศไทย) จำกัด",
+   "ref": "2C 15013/61 (NC)"
+  },
+  {
+   "alias": "เฮมลิบรา",
+   "generic": "Emicizumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "2C 15037/61 (NBC)"
+  },
+  {
+   "alias": "Hemlibra (solution for injection 30 mg/mL)",
+   "generic": "Emicizumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "2C 15037/61 (NBC)"
+  },
+  {
+   "alias": "Hemlibra (solution for injection)",
+   "generic": "Emicizumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "2C 15038/61 (NBC)"
+  },
+  {
+   "alias": "อิคลูสิก",
+   "generic": "Ponatinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไทยโอซูก้า จำกัด",
+   "ref": "1C 15078/61 (NC)"
+  },
+  {
+   "alias": "Iclusig",
+   "generic": "Ponatinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไทยโอซูก้า จำกัด",
+   "ref": "1C 15078/61 (NC)"
+  },
+  {
+   "alias": "ไอเดลวิออน",
+   "generic": "albutrepenonacog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15034/61 (NBC)"
+  },
+  {
+   "alias": "Idelvion",
+   "generic": "albutrepenonacog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15034/61 (NBC)"
+  },
+  {
+   "alias": "ไอเดลวิออน 250",
+   "generic": "albutrepenonacog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15035/61 (NBC)"
+  },
+  {
+   "alias": "Idelvion 250",
+   "generic": "albutrepenonacog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15035/61 (NBC)"
+  },
+  {
+   "alias": "ไอเดลวิออน 500",
+   "generic": "albutrepenonacog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15036/61 (NBC)"
+  },
+  {
+   "alias": "Idelvion 500",
+   "generic": "albutrepenonacog alfa",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15036/61 (NBC)"
+  },
+  {
+   "alias": "Imnib 100",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดิ อาร์ โซลูชั่นส์ จำกัด",
+   "ref": "1C 15080/61 (NG)"
+  },
+  {
+   "alias": "Imnib 400",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดิ อาร์ โซลูชั่นส์ จำกัด",
+   "ref": "1C 15081/61 (NG)"
+  },
+  {
+   "alias": "อินโวคานา 100 มิลลิกรัม",
+   "generic": "Canagliflozin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15024/61 (NC)"
+  },
+  {
+   "alias": "Invokana 100 mg",
+   "generic": "Canagliflozin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15024/61 (NC)"
+  },
+  {
+   "alias": "อินโวคานา 300 มิลลิกรัม",
+   "generic": "Canagliflozin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15025/61 (NC)"
+  },
+  {
+   "alias": "Invokana 300 mg",
+   "generic": "Canagliflozin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15025/61 (NC)"
+  },
+  {
+   "alias": "คิสคาลี",
+   "generic": "Ribociclib succinate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนวาร์ติส (ประเทศไทย) จำกัด",
+   "ref": "1C 15019/61 (NC)"
+  },
+  {
+   "alias": "Kisqali",
+   "generic": "Ribociclib succinate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนวาร์ติส (ประเทศไทย) จำกัด",
+   "ref": "1C 15019/61 (NC)"
+  },
+  {
+   "alias": "ลาร์ทรูโว",
+   "generic": "Olaratumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อีไล ลิลลี่ เอเชีย อิงค์ (สาขาประเทศไทย) จำกัด",
+   "ref": "1C 15032/61 (NBC)"
+  },
+  {
+   "alias": "Lartruvo",
+   "generic": "Olaratumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อีไล ลิลลี่ เอเชีย อิงค์ (สาขาประเทศไทย) จำกัด",
+   "ref": "1C 15032/61 (NBC)"
+  },
+  {
+   "alias": "เลดเวียร์",
+   "generic": "Ledipasvir;Sofosbuvir",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เมด้า ฟาม่าร์ (ประเทศไทย) จำกัด",
+   "ref": "2C 15012/61 (NG)"
+  },
+  {
+   "alias": "Ledvir",
+   "generic": "Ledipasvir;Sofosbuvir",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เมด้า ฟาม่าร์ (ประเทศไทย) จำกัด",
+   "ref": "2C 15012/61 (NG)"
+  },
+  {
+   "alias": "ลอนเซิร์ฟ",
+   "generic": "Trifluridine;Tipiracil",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ดีทแฮล์ม เคลเลอร์ โลจิสติกส์ จำกัด",
+   "ref": "2C 15052/61 (NC)"
+  },
+  {
+   "alias": "Lonsurf Film-coated tablet 15mg/6.14mg",
+   "generic": "Trifluridine;Tipiracil",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดีทแฮล์ม เคลเลอร์ โลจิสติกส์ จำกัด",
+   "ref": "2C 15052/61 (NC)"
+  },
+  {
+   "alias": "Lonsurf Film-coated tablet 20mg/8.19mg",
+   "generic": "Trifluridine;Tipiracil",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดีทแฮล์ม เคลเลอร์ โลจิสติกส์ จำกัด",
+   "ref": "2C 15053/61 (NC)"
+  },
+  {
+   "alias": "ลูมิเซฟ",
+   "generic": "Brodalumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เคียววะ ฮัคโค คิริน (ไทยแลนด์) จำกัด",
+   "ref": "1C 15051/61 (NBC)"
+  },
+  {
+   "alias": "Lumicef subcutaneous injection 210 mg syringe",
+   "generic": "Brodalumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เคียววะ ฮัคโค คิริน (ไทยแลนด์) จำกัด",
+   "ref": "1C 15051/61 (NBC)"
+  },
+  {
+   "alias": "มายโซมิบ",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เมด้า ฟาม่าร์ (ประเทศไทย) จำกัด",
+   "ref": "1C 15060/61 (NG)"
+  },
+  {
+   "alias": "Myzomib",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เมด้า ฟาม่าร์ (ประเทศไทย) จำกัด",
+   "ref": "1C 15060/61 (NG)"
+  },
+  {
+   "alias": "นินลาโร",
+   "generic": "Ixazomib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15054/61 (NC)"
+  },
+  {
+   "alias": "Ninlaro",
+   "generic": "Ixazomib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15054/61 (NC)"
+  },
+  {
+   "alias": "นิเวสทิม",
+   "generic": "Filgrastim",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15073/61 (NBS)"
+  },
+  {
+   "alias": "Nivestim solution for injection / infusion",
+   "generic": "Filgrastim",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15073/61 (NBS)"
+  },
+  {
+   "alias": "นูคาล่า",
+   "generic": "Mepolizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แกล็กโซสมิทไคล์น (ประเทศไทย) จํากัด",
+   "ref": "1C 15001/61 (NBC)"
+  },
+  {
+   "alias": "Nucala",
+   "generic": "Mepolizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แกล็กโซสมิทไคล์น (ประเทศไทย) จํากัด",
+   "ref": "1C 15001/61 (NBC)"
+  },
+  {
+   "alias": "โอกิลริ",
+   "generic": "Trastuzumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เมด้า ฟาม่าร์ (ประเทศไทย) จำกัด",
+   "ref": "1C 15027/61 (NBS)"
+  },
+  {
+   "alias": "Ogivri 150 mg",
+   "generic": "Trastuzumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เมด้า ฟาม่าร์ (ประเทศไทย) จำกัด",
+   "ref": "1C 15027/61 (NBS)"
+  },
+  {
+   "alias": "Ogivri 440 mg",
+   "generic": "Trastuzumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เมด้า ฟาม่าร์ (ประเทศไทย) จำกัด",
+   "ref": "1C 15028/61 (NBS)"
+  },
+  {
+   "alias": "พาร์ซาบิฟ",
+   "generic": "Etelcalcetide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด จำกัด",
+   "ref": "1C 15070/61 (NC)"
+  },
+  {
+   "alias": "Parsabiv",
+   "generic": "Etelcalcetide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด จำกัด",
+   "ref": "1C 15070/61 (NC)"
+  },
+  {
+   "alias": "ซิมโพนี",
+   "generic": "Golimumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15009/62 (NB)"
+  },
+  {
+   "alias": "Simponi",
+   "generic": "Golimumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15009/62 (NB)"
+  },
+  {
+   "alias": "เพอราแทม ชนิดฉีด",
+   "generic": "Piperacillin sodium + Tazobactam sodium",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สยามเภสัช จำกัด",
+   "ref": "2A 15028/61 (NG)"
+  },
+  {
+   "alias": "Peratam for injection",
+   "generic": "Piperacillin sodium + Tazobactam sodium",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สยามเภสัช จำกัด",
+   "ref": "2A 15028/61 (NG)"
+  },
+  {
+   "alias": "พริฟติน",
+   "generic": "Rifapentine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส(ประเทศไทย) จำกัด",
+   "ref": "1C 15075/61 (N)"
+  },
+  {
+   "alias": "Priftin",
+   "generic": "Rifapentine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส(ประเทศไทย) จำกัด",
+   "ref": "1C 15075/61 (N)"
+  },
+  {
+   "alias": "พริสมาซอล-บี-ศูนย์",
+   "generic": "Calcium chloride dihydrate;Magnesium chloride hexahydrate;Lactic acid anhydrous;Sodium chloride;Sodium hydrogen carbonate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แบ็กซ์เตอร์ เฮลธ์แคร์ (ประเทศไทย) จำกัด",
+   "ref": "2C 15083/61 (N)"
+  },
+  {
+   "alias": "PrismaSol B0",
+   "generic": "Calcium chloride dihydrate;Magnesium chloride hexahydrate;Lactic acid anhydrous;Sodium chloride;Sodium hydrogen carbonate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แบ็กซ์เตอร์ เฮลธ์แคร์ (ประเทศไทย) จำกัด",
+   "ref": "2C 15083/61 (N)"
+  },
+  {
+   "alias": "โพรโพลิช พลัส เอ็กเฮิร์บ",
+   "generic": "Propolis Extract;Terminalia chebule extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เฮเว่น เฮิร์บ จำกัด",
+   "ref": "G 15068/61 (H)"
+  },
+  {
+   "alias": "Propoliz plus Extherb",
+   "generic": "Propolis Extract;Terminalia chebule extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เฮเว่น เฮิร์บ จำกัด",
+   "ref": "G 15068/61 (H)"
+  },
+  {
+   "alias": "เรนวีล่า",
+   "generic": "Sevelamer Carbonate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15059/61 (N)"
+  },
+  {
+   "alias": "Renvela",
+   "generic": "Sevelamer Carbonate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15059/61 (N)"
+  },
+  {
+   "alias": "Retiblue",
+   "generic": "Trypan blue",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บรืษัท อะควาสตาร์ จำกัด",
+   "ref": "1C 15001/60"
+  },
+  {
+   "alias": "Auroblue",
+   "generic": "Trypan blue",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แม็กซิมอินเตอร์คอร์ปอร์เรชั่น จำกัด",
+   "ref": "1C 2/62 (P)"
+  },
+  {
+   "alias": "ไร-แดปท์",
+   "generic": "Midostaurin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนวาร์ติส (ประเทศไทย) จำกัด",
+   "ref": "1C 15048/61 (NC)"
+  },
+  {
+   "alias": "Rydapt",
+   "generic": "Midostaurin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนวาร์ติส (ประเทศไทย) จำกัด",
+   "ref": "1C 15048/61 (NC)"
+  },
+  {
+   "alias": "แซคเซ็นดา",
+   "generic": "Liraglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "1C 15003/60 (NBC)"
+  },
+  {
+   "alias": "Saxenda",
+   "generic": "Liraglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "1C 15003/60 (NBC)"
+  },
+  {
+   "alias": "วิกโทซา",
+   "generic": "Liraglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "1C 42/54 (NBC)"
+  },
+  {
+   "alias": "Victoza",
+   "generic": "Liraglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "1C 42/54 (NBC)"
+  },
+  {
+   "alias": "โซลิควา",
+   "generic": "Insulin glargine;Lixisenatide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "2C 15085/61(NBC)"
+  },
+  {
+   "alias": "Soliqua",
+   "generic": "Insulin glargine;Lixisenatide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "2C 15085/61(NBC)"
+  },
+  {
+   "alias": "สะ-เต-ลา-ร่า",
+   "generic": "Ustekinumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15029/61 (NBC)"
+  },
+  {
+   "alias": "Stelara",
+   "generic": "Ustekinumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15029/61 (NBC)"
+  },
+  {
+   "alias": "ทอลซ์",
+   "generic": "Ixekizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อีไล ลิลลี่ เอเชีย อิงค์ (สาขาประเทศไทย) จำกัด",
+   "ref": "1C 15001/60 (NBC)"
+  },
+  {
+   "alias": "Taltz",
+   "generic": "Ixekizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อีไล ลิลลี่ เอเชีย อิงค์ (สาขาประเทศไทย) จำกัด",
+   "ref": "1C 15001/60 (NBC)"
+  },
+  {
+   "alias": "โทพาแมกซ์ แคปซูลสปริงเคิล 25 มก.",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15003/60 (N)"
+  },
+  {
+   "alias": "Topamax Sprinkle Capsules",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15003/60 (N)"
+  },
+  {
+   "alias": "โทพาแมกซ์ แคปซูลสปริงเคิล 50 มก.",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15002/60 (N)"
+  },
+  {
+   "alias": "พราด็อกซ์ 25",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ยูนีซัน จำกัด",
+   "ref": "1A 22/59 (NG)"
+  },
+  {
+   "alias": "Pradox 25",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ยูนีซัน จำกัด",
+   "ref": "1A 22/59 (NG)"
+  },
+  {
+   "alias": "พราด็อกซ์ 50",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ยูนีซัน จำกัด",
+   "ref": "1A 23/59 (NG)"
+  },
+  {
+   "alias": "Pradox 50",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ยูนีซัน จำกัด",
+   "ref": "1A 23/59 (NG)"
+  },
+  {
+   "alias": "พราด็อกซ์ 100",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ยูนีซัน จำกัด",
+   "ref": "1A 24/59 (NG)"
+  },
+  {
+   "alias": "Pradox 100",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ยูนีซัน จำกัด",
+   "ref": "1A 24/59 (NG)"
+  },
+  {
+   "alias": "ไพโทเมท",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สยามเภสัช จำกัด",
+   "ref": "1A 36/61 (NG)"
+  },
+  {
+   "alias": "Pitomate",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สยามเภสัช จำกัด",
+   "ref": "1A 36/61 (NG)"
+  },
+  {
+   "alias": "แมคโครเมท 25",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แมคโครฟาร์ จำกัด",
+   "ref": "1A 56/62 (NG)"
+  },
+  {
+   "alias": "MACROMATE 25",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แมคโครฟาร์ จำกัด",
+   "ref": "1A 56/62 (NG)"
+  },
+  {
+   "alias": "แมคโครเมท 50",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แมคโครฟาร์ จำกัด",
+   "ref": "1A 57/62 (NG)"
+  },
+  {
+   "alias": "MACROMATE 50",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แมคโครฟาร์ จำกัด",
+   "ref": "1A 57/62 (NG)"
+  },
+  {
+   "alias": "แมคโครเมท 100",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แมคโครฟาร์ จำกัด",
+   "ref": "1A 58/62 (NG)"
+  },
+  {
+   "alias": "MACROMATE 100",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แมคโครฟาร์ จำกัด",
+   "ref": "1A 58/62 (NG)"
+  },
+  {
+   "alias": "Topamax",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 210/41 (N)"
+  },
+  {
+   "alias": "Moramax 25",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เมก้า ไลฟ์ไซแอ็นซ์ จำกัด (มหาชน)",
+   "ref": "1C 98/60 (NG)"
+  },
+  {
+   "alias": "Moramax 100",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เมก้า ไลฟ์ไซแอ็นซ์ จำกัด (มหาชน)",
+   "ref": "1C 99/60 (NG)"
+  },
+  {
+   "alias": "อัพทราวิ",
+   "generic": "Selexipag",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15039/61 (NC)"
+  },
+  {
+   "alias": "Uptravi 200 mcg (film-coated tablets)",
+   "generic": "Selexipag",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15039/61 (NC)"
+  },
+  {
+   "alias": "Uptravi 400 mcg (film-coated tablets)",
+   "generic": "Selexipag",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15040/61 (NC)"
+  },
+  {
+   "alias": "Uptravi 600 mcg (film-coated tablets)",
+   "generic": "Selexipag",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15041/61 (NC)"
+  },
+  {
+   "alias": "Uptravi 800 mcg (film-coated tablets)",
+   "generic": "Selexipag",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15042/61 (NC)"
+  },
+  {
+   "alias": "Uptravi 1000 mcg (film-coated tablets)",
+   "generic": "Selexipag",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15043/61 (NC)"
+  },
+  {
+   "alias": "Uptravi 1200 mcg (film-coated tablets)",
+   "generic": "Selexipag",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15044/61 (NC)"
+  },
+  {
+   "alias": "Uptravi 1400 mcg (film-coated tablets)",
+   "generic": "Selexipag",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15045/61 (NC)"
+  },
+  {
+   "alias": "Uptravi 1600 mcg (film-coated tablets)",
+   "generic": "Selexipag",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15046/61 (NC)"
+  },
+  {
+   "alias": "วาซิกริปเตตร้า",
+   "generic": "Influenza virus (inactivated, split) of the following strains;A/California/7/2009 (H1N1);A/Texas/50/2012 (H3N2);B/Massachusetts/ 2012/2;B/Brisbane/60/2008",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซาโนฟี่ ปาสเตอร์ จำกัด",
+   "ref": "2C 15003/61 (NBC)"
+  },
+  {
+   "alias": "VaxigripTetra",
+   "generic": "Influenza virus (inactivated, split) of the following strains;A/California/7/2009 (H1N1);A/Texas/50/2012 (H3N2);B/Massachusetts/ 2012/2;B/Brisbane/60/2008",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่ ปาสเตอร์ จำกัด",
+   "ref": "2C 15003/61 (NBC)"
+  },
+  {
+   "alias": "เวมลิดี",
+   "generic": "Tenofovir alafenamide (TAF)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ดีซีเอช ออริกา (ประเทศไทย) จำกัด",
+   "ref": "1C 15061/61 (NC)"
+  },
+  {
+   "alias": "Vemlidy",
+   "generic": "Tenofovir alafenamide (TAF)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดีซีเอช ออริกา (ประเทศไทย) จำกัด",
+   "ref": "1C 15061/61 (NC)"
+  },
+  {
+   "alias": "โวซินที 10 มิลลิกรัม",
+   "generic": "Vonoprazan fumarate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15049/61 (NC)"
+  },
+  {
+   "alias": "Vocinti 10 mg",
+   "generic": "Vonoprazan fumarate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15049/61 (NC)"
+  },
+  {
+   "alias": "โวซินที 20 มิลลิกรัม",
+   "generic": "Vonoprazan fumarate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15050/61 (NC)"
+  },
+  {
+   "alias": "Vocinti 20 mg",
+   "generic": "Vonoprazan fumarate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15050/61 (NC)"
+  },
+  {
+   "alias": "โวคานาเมท",
+   "generic": "Canagliflozin;Metformin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "2C 15022/61 (NC)"
+  },
+  {
+   "alias": "Vokanamet 50 mg/500 mg",
+   "generic": "Canagliflozin;Metformin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "2C 15022/61 (NC)"
+  },
+  {
+   "alias": "Vokanamet 150 mg/500 mg",
+   "generic": "Canagliflozin;Metformin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "2C 15023/61 (NC)"
+  },
+  {
+   "alias": "เซาโทฟาย",
+   "generic": "Insulin degludec;liraglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "2C 15004/60 (NBC)"
+  },
+  {
+   "alias": "Xultophy",
+   "generic": "Insulin degludec;liraglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา(ประเทศไทย) จำกัด",
+   "ref": "2C 15004/60 (NBC)"
+  },
+  {
+   "alias": "ซาฟาเทค",
+   "generic": "Trelagliptin succinate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15001/61 (NC)"
+  },
+  {
+   "alias": "Zafatek",
+   "generic": "Trelagliptin succinate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15001/61 (NC)"
+  },
+  {
+   "alias": "โซมด 3.5",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ดิ อาร์ โซลูชั่นส์ จำกัด",
+   "ref": "1C 15077/61 (NG)"
+  },
+  {
+   "alias": "Zomod 3.5",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดิ อาร์ โซลูชั่นส์ จำกัด",
+   "ref": "1C 15077/61 (NG)"
+  },
+  {
+   "alias": "แวลเขด",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 120/56 (N)"
+  },
+  {
+   "alias": "velcade",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 120/56 (N)"
+  },
+  {
+   "alias": "บอร์เทอโร",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แคมเบอร์ ฟาร์มาซูติคอล จำกัด จำกัด",
+   "ref": "1C 22/60 (NG)"
+  },
+  {
+   "alias": "Bortero",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แคมเบอร์ ฟาร์มาซูติคอล จำกัด จำกัด",
+   "ref": "1C 22/60 (NG)"
+  },
+  {
+   "alias": "Myborte",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด จำกัด",
+   "ref": "1C 33/61 (NG)"
+  },
+  {
+   "alias": "เทวาโซมิบ",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 4/61 (NG)"
+  },
+  {
+   "alias": "Tevazomib",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 4/61 (NG)"
+  },
+  {
+   "alias": "Bortev",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท คอสม่า เมดิคอล จำกัด",
+   "ref": "1C 46/60 (NG)"
+  },
+  {
+   "alias": "ไซทีก้า 250 มิลลิกรัม",
+   "generic": "Abiraterone acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15018/61 (N)"
+  },
+  {
+   "alias": "ZYTIGA (Abiraterone acetate) 250 mg Tablets",
+   "generic": "Abiraterone acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15018/61 (N)"
+  },
+  {
+   "alias": "ไซทีก้า 500 มิลลิกรัม",
+   "generic": "Abiraterone acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15062/61 (N)"
+  },
+  {
+   "alias": "Zytiga 500 (Film-coated tablets)",
+   "generic": "Abiraterone acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15062/61 (N)"
+  },
+  {
+   "alias": "อบิราทีโรน เทวา",
+   "generic": "Abiraterone acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15112/62 (NG)"
+  },
+  {
+   "alias": "Abiraterone TEVA",
+   "generic": "Abiraterone acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15112/62 (NG)"
+  },
+  {
+   "alias": "Adimflu",
+   "generic": "Purified virus HA antigen,A/California/7/2009 (H1N1) like virus A/California/7/2009(Reassortant NYMCX-179A) (H1N1);A/Hong Kong/4801/2014(H3N2)-like virus A/Hong Kong/4801/2014(Reassortant NYMCX-263B)(H3N2);B/Brisbane/60/2008-like virus B/Brisbane/60/2008(Reassortant NYMCX BX-35)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไบโอเนท-เอเชีย จํากัด",
+   "ref": "2C 15055/62(NBC)"
+  },
+  {
+   "alias": "เอมโมวิก",
+   "generic": "Erenumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนวาร์ตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15100/62(NBC)"
+  },
+  {
+   "alias": "Aimovig",
+   "generic": "Erenumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนวาร์ตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15100/62(NBC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์เทสต์ วัชพืช",
+   "generic": "Amatanthus hybridus extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15032/62 (NBC)"
+  },
+  {
+   "alias": "AllerVactest CARELESS WEED",
+   "generic": "Amatanthus hybridus extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15032/62 (NBC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์เทสต์ แมว",
+   "generic": "Cat hair (feilis catus) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15034/62 (NBC)"
+  },
+  {
+   "alias": "AllerVactest CAT",
+   "generic": "Cat hair (feilis catus) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15034/62 (NBC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์เทสต์ แมลงสาบ",
+   "generic": "Periplaneta americana extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15033/62 (NBC)"
+  },
+  {
+   "alias": "AllerVactest COCKROACH",
+   "generic": "Periplaneta americana extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15033/62 (NBC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์เทสต์ สุนัข",
+   "generic": "Dog hair (Canis familiaris) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15035/62 (NBC)"
+  },
+  {
+   "alias": "AllerVactest DOG",
+   "generic": "Dog hair (Canis familiaris) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15035/62 (NBC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์เทสต์ เอชดีเอ็ม-ดีเอฟ",
+   "generic": "Dermatophagoides farinae (Standardized) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15022/62 (NBC)"
+  },
+  {
+   "alias": "AllerVACtest HDM-Df",
+   "generic": "Dermatophagoides farinae (Standardized) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15022/62 (NBC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์เทสต์ เอชดีเอ็ม-ดีพี",
+   "generic": "Dermatophagoides pteronyssinus (Standardized) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15021/62 (NBC)"
+  },
+  {
+   "alias": "AllerVACtest HDM-Dp",
+   "generic": "Dermatophagoides pteronyssinus (Standardized) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15021/62 (NBC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์เทสต์ น้ำยาควบคุมลบ",
+   "generic": "No active ingradient",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15087/62 (NC)"
+  },
+  {
+   "alias": "AllerVactest NEGATIVE CONTROL",
+   "generic": "No active ingradient",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15087/62 (NC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์เทสต์ หญ้าขน",
+   "generic": "Brachialia mutica extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15036/62 (NBC)"
+  },
+  {
+   "alias": "AllerVactest PARAGRASS",
+   "generic": "Brachialia mutica extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15036/62 (NBC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์เทสต์ น้ำยาควบคุุมบวก 10",
+   "generic": "Histamine Phosphate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15088/62 (NC)"
+  },
+  {
+   "alias": "AllerVactest POSITIVE CONTROL 10",
+   "generic": "Histamine Phosphate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1A 15088/62 (NC)"
+  },
+  {
+   "alias": "แอมเจวิต้า 20 มิลลิกรัม",
+   "generic": "Adalimumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอมเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15049/62 (NBS)"
+  },
+  {
+   "alias": "Amgevita",
+   "generic": "Adalimumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอมเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15049/62 (NBS)"
+  },
+  {
+   "alias": "แอมเจวิต้า 40 มิลลิกรัม",
+   "generic": "Adalimumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอมเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15049/62 (NBS)"
+  },
+  {
+   "alias": "อารีพรา 10",
+   "generic": "Aripiprazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15044/62 (NG)"
+  },
+  {
+   "alias": "Arepra 10",
+   "generic": "Aripiprazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15044/62 (NG)"
+  },
+  {
+   "alias": "อารีพรา 15",
+   "generic": "Aripiprazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15045/62 (NG)"
+  },
+  {
+   "alias": "Arepra 15",
+   "generic": "Aripiprazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15045/62 (NG)"
+  },
+  {
+   "alias": "แบริแมค",
+   "generic": "Barium sulfate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เบอร์ลินฟาร์มาซูติคอลอินดัสตรี้ จำกัด",
+   "ref": "1A 15024/62"
+  },
+  {
+   "alias": "Barimac",
+   "generic": "Barium sulfate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เบอร์ลินฟาร์มาซูติคอลอินดัสตรี้ จำกัด",
+   "ref": "1A 15024/62"
+  },
+  {
+   "alias": "บีอี ทีที",
+   "generic": "Tetanus vaccine (Tetanus toxoid)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไบโอจีนีเทค จำกัด",
+   "ref": "1C 15008/62 (NB)"
+  },
+  {
+   "alias": "BEtt (in ampoule)",
+   "generic": "Tetanus vaccine (Tetanus toxoid)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไบโอจีนีเทค จำกัด",
+   "ref": "1C 15008/62 (NB)"
+  },
+  {
+   "alias": "BEtt (in vial)",
+   "generic": "Tetanus vaccine (Tetanus toxoid)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไบโอจีนีเทค จำกัด",
+   "ref": "1C 15007/62 (NB)"
+  },
+  {
+   "alias": "บอร์ทีโซมิบ อัลโวเจน",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อัลโวเจน(ประเทศไทย) จำกัด",
+   "ref": "1C 15082/62 (NG)"
+  },
+  {
+   "alias": "Bortezomib Alvogen 1 mg Powder for solution for Injection",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อัลโวเจน(ประเทศไทย) จำกัด",
+   "ref": "1C 15082/62 (NG)"
+  },
+  {
+   "alias": "Bortezomib Alvogen 3.5 mg Powder for solution for Injection",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อัลโวเจน(ประเทศไทย) จำกัด",
+   "ref": "1C 15083/62 (NG)"
+  },
+  {
+   "alias": "โบรวิซ",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ดีเคเอสเอช(ประเทศไทย) จำกัด",
+   "ref": "1C 15047/62 (NG)"
+  },
+  {
+   "alias": "Borviz",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดีเคเอสเอช(ประเทศไทย) จำกัด",
+   "ref": "1C 15047/62 (NG)"
+  },
+  {
+   "alias": "บูฟาแทส",
+   "generic": "Busulfan",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อินโดไชน่า เฮลท์แคร์ จำกัด",
+   "ref": "1C 15046/62 (NG)"
+  },
+  {
+   "alias": "Bufatas",
+   "generic": "Busulfan",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อินโดไชน่า เฮลท์แคร์ จำกัด",
+   "ref": "1C 15046/62 (NG)"
+  },
+  {
+   "alias": "บัฟเฟอร์ ไบนอสโต",
+   "generic": "Alendronate sodium",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15057/62 (NC)"
+  },
+  {
+   "alias": "Buffered Binosto",
+   "generic": "Alendronate sodium",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15057/62 (NC)"
+  },
+  {
+   "alias": "แคพีไซทาบีน เทวา",
+   "generic": "Capecitabine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15101/62 (NG)"
+  },
+  {
+   "alias": "Capecitabine TEVA",
+   "generic": "Capecitabine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15101/62 (NG)"
+  },
+  {
+   "alias": "คาดิพลอท 20",
+   "generic": "Manidipine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เบอร์ลินฟาร์มาซูติคอลอินดัสตรี้ จำกัด",
+   "ref": "1A 15054/62 (NG)"
+  },
+  {
+   "alias": "Cardiplot 20",
+   "generic": "Manidipine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เบอร์ลินฟาร์มาซูติคอลอินดัสตรี้ จำกัด",
+   "ref": "1A 15054/62 (NG)"
+  },
+  {
+   "alias": "คาร์ริสแกน",
+   "generic": "Gadoterate meglumine eq to gadoteric acid",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เอ.เมนารินี (ประเทศไทย) จำกัด",
+   "ref": "1C 15038/62 (NG)"
+  },
+  {
+   "alias": "Clariscan 0.5 mmol/mL solution for injection",
+   "generic": "Gadoterate meglumine eq to gadoteric acid",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เอ.เมนารินี (ประเทศไทย) จำกัด",
+   "ref": "1C 15038/62 (NG)"
+  },
+  {
+   "alias": "Clariscan 0.5 mmol/mL solution for injection in pre-filled syringe",
+   "generic": "Gadoterate meglumine eq to gadoteric acid",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เอ.เมนารินี (ประเทศไทย) จำกัด",
+   "ref": "1C 15039/62 (NG)"
+  },
+  {
+   "alias": "เดสตาเน็กซ์",
+   "generic": "Desloratadine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15068/62 (NG)"
+  },
+  {
+   "alias": "Deztanex (Desloratadine 5 mg)",
+   "generic": "Desloratadine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15068/62 (NG)"
+  },
+  {
+   "alias": "ดูพิเซน",
+   "generic": "Dupilumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15059/62 (NBC)"
+  },
+  {
+   "alias": "Dupixent",
+   "generic": "Dupilumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15059/62 (NBC)"
+  },
+  {
+   "alias": "เอมีเท็กซ์",
+   "generic": "Pemetrexed",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เอ็กเซลทิส (ประเทศไทย) จำกัด",
+   "ref": "1C 15037/92 (NG)"
+  },
+  {
+   "alias": "Emetex",
+   "generic": "Pemetrexed",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เอ็กเซลทิส (ประเทศไทย) จำกัด",
+   "ref": "1C 15037/92 (NG)"
+  },
+  {
+   "alias": "เอพาเมท 25",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15065/62 (NG)"
+  },
+  {
+   "alias": "Epamate 25 mg",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15065/62 (NG)"
+  },
+  {
+   "alias": "เอพาเมท 50",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15066/62 (NG)"
+  },
+  {
+   "alias": "Epamate 50 mg",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15066/62 (NG)"
+  },
+  {
+   "alias": "เอพาเมท 100",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15067/62 (NG)"
+  },
+  {
+   "alias": "Epamate 100 mg",
+   "generic": "Topiramate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15067/62 (NG)"
+  },
+  {
+   "alias": "เออลีดาร์",
+   "generic": "Apalutamide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15098/62 (NC)"
+  },
+  {
+   "alias": "Erleada",
+   "generic": "Apalutamide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15098/62 (NC)"
+  },
+  {
+   "alias": "อีโซเมปราโซล นอมอน",
+   "generic": "Esomeprazole",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แปซิฟิค เฮลธ์แคร์ (ไทยแลนด์) จำกัด",
+   "ref": "1C 15023/62 (NG)"
+  },
+  {
+   "alias": "Esomeprazole NORMON",
+   "generic": "Esomeprazole",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แปซิฟิค เฮลธ์แคร์ (ไทยแลนด์) จำกัด",
+   "ref": "1C 15023/62 (NG)"
+  },
+  {
+   "alias": "ฟาเซนรา",
+   "generic": "Benralizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอสตร้าเซนเนก้า (ประเทศไทย) จำกัด",
+   "ref": "1C 15058/62 (NBC)"
+  },
+  {
+   "alias": "Fasenra",
+   "generic": "Benralizumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอสตร้าเซนเนก้า (ประเทศไทย) จำกัด",
+   "ref": "1C 15058/62 (NBC)"
+  },
+  {
+   "alias": "Hepasof",
+   "generic": "Teneligliptin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "องค์การเภสัชกรรม",
+   "ref": "1A 15106/62 (NG)"
+  },
+  {
+   "alias": "อิมาทินิป เทวา 100",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15092/62 (NG)"
+  },
+  {
+   "alias": "Imatinib TEVA 100",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15092/62 (NG)"
+  },
+  {
+   "alias": "อิมาทินิป เทวา 400",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15093/62 (NG)"
+  },
+  {
+   "alias": "Imatinib TEVA 400",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15093/62 (NG)"
+  },
+  {
+   "alias": "อิมฟินซี",
+   "generic": "Durvalumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอสตร้าเซนเนก้า (ประเทศไทย) จำกัด",
+   "ref": "1C 15041/62 (NBC)"
+  },
+  {
+   "alias": "Imfinzi",
+   "generic": "Durvalumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอสตร้าเซนเนก้า (ประเทศไทย) จำกัด",
+   "ref": "1C 15041/62 (NBC)"
+  },
+  {
+   "alias": "อิกซิไฟ ยาผงอินฟลิซิแมบ 100 มก. สำหรับการให้ทางหลอดเลือดดำ",
+   "generic": "Infliximab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15048/62 (NBS)"
+  },
+  {
+   "alias": "Ixifi (Infliximab powder for concentrate for solution for infusion 100 mg/vial)",
+   "generic": "Infliximab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จํากัด",
+   "ref": "1C 15048/62 (NBS)"
+  },
+  {
+   "alias": "เคฟซารา",
+   "generic": "Sarilumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15050/62(NBC)"
+  },
+  {
+   "alias": "Kevzara 150 mg (Solution for injection in pre-filled syringe)",
+   "generic": "Sarilumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15050/62(NBC)"
+  },
+  {
+   "alias": "Kevzara 200 mg (Solution for injection in pre-filled syringe)",
+   "generic": "Sarilumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15051/62(NBC)"
+  },
+  {
+   "alias": "Kevzara 150 mg (Solution for injection in pre-filled pen",
+   "generic": "Sarilumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15052/62(NBC)"
+  },
+  {
+   "alias": "Kevzara 200 mg (Solution for injection in pre-filled pen)",
+   "generic": "Sarilumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซาโนฟี่-อเวนตีส (ประเทศไทย) จำกัด",
+   "ref": "1C 15053/62(NBC)"
+  },
+  {
+   "alias": "คริซานา",
+   "generic": "Ribococlib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนวาร์ติส (ประเทศไทย) จำกัด",
+   "ref": "1C 15091/62 (NC)"
+  },
+  {
+   "alias": "Kryxana",
+   "generic": "Ribococlib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนวาร์ติส (ประเทศไทย) จำกัด",
+   "ref": "1C 15091/62 (NC)"
+  },
+  {
+   "alias": "เอ็มวาสิ",
+   "generic": "Bevacizumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แอมเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15004/62 (NBS)"
+  },
+  {
+   "alias": "Mvasi",
+   "generic": "Bevacizumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แอมเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15004/62 (NBS)"
+  },
+  {
+   "alias": "มายเฮพ ออล",
+   "generic": "Sofosbuvir + Velpatasvir",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เมด้า ฟาม่าร์ (ประเทศไทย) จำกัด",
+   "ref": "2C 15097/62 (NG)"
+  },
+  {
+   "alias": "Myhep All",
+   "generic": "Sofosbuvir + Velpatasvir",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เมด้า ฟาม่าร์ (ประเทศไทย) จำกัด",
+   "ref": "2C 15097/62 (NG)"
+  },
+  {
+   "alias": "Nocdurna 25 mcg Oral lyophilisate",
+   "generic": "Desmopressin acetate (DDAVP)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เฟอร์ริ่ง ฟาร์มาซูติคัลล์ จำกัด",
+   "ref": "1C 15016/62 (N)"
+  },
+  {
+   "alias": "Nocdurna 50 mcg Oral lyophilisate",
+   "generic": "Desmopressin acetate (DDAVP)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เฟอร์ริ่ง ฟาร์มาซูติคัลล์ จำกัด",
+   "ref": "1C 15017/62 (N)"
+  },
+  {
+   "alias": "โอลูเมียนท์",
+   "generic": "Baricitinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อีไล ลิลลี่ เอเชีย อิงค์ (สาขาประเทศไทย) จำกัด",
+   "ref": "1C 15019/62 (NC)"
+  },
+  {
+   "alias": "Olumiant",
+   "generic": "Baricitinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อีไล ลิลลี่ เอเชีย อิงค์ (สาขาประเทศไทย) จำกัด",
+   "ref": "1C 15019/62 (NC)"
+  },
+  {
+   "alias": "เพมินทัส 100",
+   "generic": "Pemetrexed",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อินโดไชน่า เฮลท์แคร์ จำกัด",
+   "ref": "1C 15028/62 (NG)"
+  },
+  {
+   "alias": "Pemintas 100",
+   "generic": "Pemetrexed",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อินโดไชน่า เฮลท์แคร์ จำกัด",
+   "ref": "1C 15028/62 (NG)"
+  },
+  {
+   "alias": "เพมินทัส 500",
+   "generic": "Pemetrexed",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อินโดไชน่า เฮลท์แคร์ จำกัด",
+   "ref": "1C 15029/62 (NG)"
+  },
+  {
+   "alias": "Pemintas 500",
+   "generic": "Pemetrexed",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อินโดไชน่า เฮลท์แคร์ จำกัด",
+   "ref": "1C 15029/62 (NG)"
+  },
+  {
+   "alias": "เพอสกินดอลคูล เจล",
+   "generic": "levomenthol",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15025/62"
+  },
+  {
+   "alias": "Perskindol cool (gel)",
+   "generic": "levomenthol",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15025/62"
+  },
+  {
+   "alias": "Pfizer Bortezomib powder for injection",
+   "generic": "Bortezomib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไฟเซอร์ พาร์ค เดวิส (ประเทศไทย) จำกัด",
+   "ref": "1C 15040/62 (NG)"
+  },
+  {
+   "alias": "Phenylephrine Aguettant 50 micrograms/mL",
+   "generic": "Phenylphrine hydrochloride",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อินโดไชน่า เฮลท์ แคร์ จำกัด",
+   "ref": "1C 15031/62 (NG)"
+  },
+  {
+   "alias": "เรบิเเว็กซ์-เอส",
+   "generic": "Rabies Vaccine Inactivated (Freeze dried)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไบโอโนเวล จำกัด",
+   "ref": "1C 15013/62 (NBC)"
+  },
+  {
+   "alias": "Rabivax-S",
+   "generic": "Rabies Vaccine Inactivated (Freeze dried)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไบโอโนเวล จำกัด",
+   "ref": "1C 15013/62 (NBC)"
+  },
+  {
+   "alias": "รีกิลา 1.5 ม.ก.",
+   "generic": "Cariprazine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15072/62 (NC)"
+  },
+  {
+   "alias": "Reagila 1.5 mg",
+   "generic": "Cariprazine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15072/62 (NC)"
+  },
+  {
+   "alias": "รีกิลา 3 ม.ก.",
+   "generic": "Cariprazine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15073/62 (NC)"
+  },
+  {
+   "alias": "Reagila 3 mg",
+   "generic": "Cariprazine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15073/62 (NC)"
+  },
+  {
+   "alias": "รีกิลา 4.5 ม.ก.",
+   "generic": "Cariprazine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15074/62 (NC)"
+  },
+  {
+   "alias": "Reagila 4.5 mg",
+   "generic": "Cariprazine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15074/62 (NC)"
+  },
+  {
+   "alias": "รีกิลา 6 ม.ก.",
+   "generic": "Cariprazine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15075/62 (NC)"
+  },
+  {
+   "alias": "Reagila 6 mg",
+   "generic": "Cariprazine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15075/62 (NC)"
+  },
+  {
+   "alias": "ทินิแบท 100",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15005/62 (NG)"
+  },
+  {
+   "alias": "Tinibat 100",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15005/62 (NG)"
+  },
+  {
+   "alias": "ทินิแบท 400",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15006/62 (NG)"
+  },
+  {
+   "alias": "Tinibat 400",
+   "generic": "Imatinib mesylate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15006/62 (NG)"
+  },
+  {
+   "alias": "เทร็มฟะยา",
+   "generic": "Guselkumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15015/62 (NBC)"
+  },
+  {
+   "alias": "Tremfya",
+   "generic": "Guselkumab",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แจนเซ่น-ซีแลก จำกัด",
+   "ref": "1C 15015/62 (NBC)"
+  },
+  {
+   "alias": "ทริพแวค",
+   "generic": "Diphtheria Toxoid (Corynebacterium) diphteria strain (CN2000);Tetranus Toxoid (Clostidium Tetrani Harvard Strain (49205);Bordetella Pertussis (Whole cell,strain 134 and strain 509)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไบโอจีนีเทค จำกัด",
+   "ref": "2C 15018/62 (NB)"
+  },
+  {
+   "alias": "Tripvac",
+   "generic": "Diphtheria Toxoid (Corynebacterium) diphteria strain (CN2000);Tetranus Toxoid (Clostidium Tetrani Harvard Strain (49205);Bordetella Pertussis (Whole cell,strain 134 and strain 509)",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไบโอจีนีเทค จำกัด",
+   "ref": "2C 15018/62 (NB)"
+  },
+  {
+   "alias": "โซ-ฟลู-ซา",
+   "generic": "Baloxavir marboxil",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "1C 15042/62 (NC)"
+  },
+  {
+   "alias": "Xofluza",
+   "generic": "Baloxavir marboxil",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรช ไทยแลนด์ จำกัด",
+   "ref": "1C 15042/62 (NC)"
+  },
+  {
+   "alias": "ซาวิเซฟตา",
+   "generic": "Ceftazidime + Avibactam",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จำกัด",
+   "ref": "2C 15099/62 (NC)"
+  },
+  {
+   "alias": "Zavicefta 2g/0.5g (Powder for concentrate for solution for infusion)",
+   "generic": "Ceftazidime + Avibactam",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไฟเซอร์ (ประเทศไทย) จำกัด",
+   "ref": "2C 15099/62 (NC)"
+  },
+  {
+   "alias": "เอทอริคอกสิบ อัลโวเจน",
+   "generic": "Etoricoxib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15061/62 (NG)"
+  },
+  {
+   "alias": "Etoricoxib Alvogen 30 mg",
+   "generic": "Etoricoxib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15061/62 (NG)"
+  },
+  {
+   "alias": "Etoricoxib Alvogen 60 mg",
+   "generic": "Etoricoxib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15062/62 (NG)"
+  },
+  {
+   "alias": "Etoricoxib Alvogen 90 mg",
+   "generic": "Etoricoxib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15063/62 (NG)"
+  },
+  {
+   "alias": "Etoricoxib Alvogen 120 mg",
+   "generic": "Etoricoxib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15064/62 (NG)"
+  },
+  {
+   "alias": "ไกเว็กเซีย",
+   "generic": "Bevacizumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เอ็กเซลทิส (ประเทศไทย) จำกัด",
+   "ref": "1C 15069/62 (NBS)"
+  },
+  {
+   "alias": "Gyvexia",
+   "generic": "Bevacizumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เอ็กเซลทิส (ประเทศไทย) จำกัด",
+   "ref": "1C 15069/62 (NBS)"
+  },
+  {
+   "alias": "ไจก้า ยาน้ำแขวนตะกอนชนิดรับประทาน 40 มก./มล.",
+   "generic": "Megestrol acetate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อเมริกัน ไต้หวัน ไบโอฟาร์ม จำกัด",
+   "ref": "1C 15071/62"
+  },
+  {
+   "alias": "Giga Oral Suspension 40 mg/mL",
+   "generic": "Megestrol acetate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อเมริกัน ไต้หวัน ไบโอฟาร์ม จำกัด",
+   "ref": "1C 15071/62"
+  },
+  {
+   "alias": "อีโพ สตาดา",
+   "generic": "Epoetin zeta",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สตาดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15077/62 (NBS)"
+  },
+  {
+   "alias": "Epo stada 3333 IU/mL",
+   "generic": "Epoetin zeta",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สตาดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15077/62 (NBS)"
+  },
+  {
+   "alias": "Epo stada 10,000 IU/mL",
+   "generic": "Epoetin zeta",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สตาดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15078/62 (NBS)"
+  },
+  {
+   "alias": "Epo stada 40,000 IU/mL",
+   "generic": "Epoetin zeta",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สตาดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15079/62 (NBS)"
+  },
+  {
+   "alias": "จาโปรลอค แพทช์",
+   "generic": "Loxoprofen",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15080/62 (NC)"
+  },
+  {
+   "alias": "Japrolox Patch",
+   "generic": "Loxoprofen",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15080/62 (NC)"
+  },
+  {
+   "alias": "ทาลิออน",
+   "generic": "Bepotastine Besilate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15081/62 (NC)"
+  },
+  {
+   "alias": "Talion",
+   "generic": "Bepotastine Besilate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท มิตซูบิชิ ทานาเบะ ฟาร์มา (ไทยแลนด์) จำกัด",
+   "ref": "1C 15081/62 (NC)"
+  },
+  {
+   "alias": "อัลเลอร์แว็กซ์ เอชดีเอ็ม-ดีเอฟ",
+   "generic": "Dermatophagoides farinae (Standardized) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1C 15084/62 (NBC)"
+  },
+  {
+   "alias": "AllerVac HDM-Df",
+   "generic": "Dermatophagoides farinae (Standardized) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1C 15084/62 (NBC)"
+  },
+  {
+   "alias": "AllerVac HDM-Dp",
+   "generic": "Dermatophagoides pteronyssinus (Standardized) extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โรงงานเภสัชกรรม เกร๊ทเตอร์ฟาร์ม่า จำกัด",
+   "ref": "1C 15085/62 (NBC)"
+  },
+  {
+   "alias": "ลาเวนส์",
+   "generic": "Lavender (Lavendula angustifolia) oil",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เมก้า ไลฟ์ไซแอ็นซ์ จำกัด (มหาชน)",
+   "ref": "G 15090/62 (H)"
+  },
+  {
+   "alias": "Lavends",
+   "generic": "Lavender (Lavendula angustifolia) oil",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เมก้า ไลฟ์ไซแอ็นซ์ จำกัด (มหาชน)",
+   "ref": "G 15090/62 (H)"
+  },
+  {
+   "alias": "สเปรย์แก้ไอ ตราตะขาบ 5 ตัว",
+   "generic": "Rhus chinensis Mill, Glycyrrhiza glabra L.;Nelumbo nucifera Gaertn., Prunus armeniaca L.;Polygonuatum odoratum (Mill.) Druce.;OphiopogonJaponicus (Thunb.) KER-GAWL;Phyllanthus emblica L.;Tamarindus indica L.;Citrus Aurantifolia (CHRISTM.) SWINGLE.;Acacia Concinna (WILLD.) DC. extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ห้าตะขาบ (ซิมเทียนฮ้อ) จำกัด",
+   "ref": "G 15003/62 (H)"
+  },
+  {
+   "alias": "Anti-cough mouth spray by 5 Takabb brand",
+   "generic": "Rhus chinensis Mill, Glycyrrhiza glabra L.;Nelumbo nucifera Gaertn., Prunus armeniaca L.;Polygonuatum odoratum (Mill.) Druce.;OphiopogonJaponicus (Thunb.) KER-GAWL;Phyllanthus emblica L.;Tamarindus indica L.;Citrus Aurantifolia (CHRISTM.) SWINGLE.;Acacia Concinna (WILLD.) DC. extract",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ห้าตะขาบ (ซิมเทียนฮ้อ) จำกัด",
+   "ref": "G 15003/62 (H)"
+  },
+  {
+   "alias": "ริลิกซิม่า",
+   "generic": "Rituximab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เอ็กเซลทิส (ประเทศไทย) จำกัด",
+   "ref": "1C 15107/62 (NBS)"
+  },
+  {
+   "alias": "Rilixima",
+   "generic": "Rituximab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เอ็กเซลทิส (ประเทศไทย) จำกัด",
+   "ref": "1C 15107/62 (NBS)"
+  },
+  {
+   "alias": "ฟลูเทอรอล",
+   "generic": "Fluticasone propionate + Salmeterol",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เอ็กเซลทิส (ประเทศไทย) จำกัด",
+   "ref": "2C 15108/62 (NG)"
+  },
+  {
+   "alias": "Fluterol",
+   "generic": "Fluticasone propionate + Salmeterol",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เอ็กเซลทิส (ประเทศไทย) จำกัด",
+   "ref": "2C 15108/62 (NG)"
+  },
+  {
+   "alias": "อัลโวเควาร์",
+   "generic": "Erlotinib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15110/62 (NG)"
+  },
+  {
+   "alias": "Alvoceva 100 mg Film-coated tablets",
+   "generic": "Erlotinib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15110/62 (NG)"
+  },
+  {
+   "alias": "Alvoceva 150 mg Film-coated tablets",
+   "generic": "Erlotinib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15111/62 (NG)"
+  },
+  {
+   "alias": "ฮาฟิฟ แชมพู",
+   "generic": "Carbaryl",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อาร์เอ็กซ์ แมนูแฟคเจอริ่ง จำกัด",
+   "ref": "1A 15117/62"
+  },
+  {
+   "alias": "Hafif Shampoo",
+   "generic": "Carbaryl",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อาร์เอ็กซ์ แมนูแฟคเจอริ่ง จำกัด",
+   "ref": "1A 15117/62"
+  },
+  {
+   "alias": "สกูเด็กซ่า",
+   "generic": "Dexketoprofen;Tramadol",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เอ. เมนารินี (ประเทศไทย) จำกัด",
+   "ref": "2C 15115/62 (NC)"
+  },
+  {
+   "alias": "Skudexa",
+   "generic": "Dexketoprofen;Tramadol",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เอ. เมนารินี (ประเทศไทย) จำกัด",
+   "ref": "2C 15115/62 (NC)"
+  },
+  {
+   "alias": "มายเดรีย แมค",
+   "generic": "Tropicamide;Phenylpehrine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท แม็กซิมอินเตอร์คอร์ปอร์เรชั่น จำกัด",
+   "ref": "2C 15116/62"
+  },
+  {
+   "alias": "Mydria Mac",
+   "generic": "Tropicamide;Phenylpehrine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท แม็กซิมอินเตอร์คอร์ปอร์เรชั่น จำกัด",
+   "ref": "2C 15116/62"
+  },
+  {
+   "alias": "ฟิแอสพ์ เฟล็กซ์ทัช",
+   "generic": "Insulin aspart",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "1C 15117/62 (NB)"
+  },
+  {
+   "alias": "Fiasp Flextouch",
+   "generic": "Insulin aspart",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "1C 15117/62 (NB)"
+  },
+  {
+   "alias": "พรีกาบาลิน เทวา 25",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15118/62 (NG)"
+  },
+  {
+   "alias": "Pregabalin TEVA 25",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15118/62 (NG)"
+  },
+  {
+   "alias": "พรีกาบาลิน เทวา 50",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15119/62 (NG)"
+  },
+  {
+   "alias": "Pregabalin TEVA 50",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15119/62 (NG)"
+  },
+  {
+   "alias": "พรีกาบาลิน เทวา 75",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15120/62 (NG)"
+  },
+  {
+   "alias": "Pregabalin TEVA 75",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15120/62 (NG)"
+  },
+  {
+   "alias": "พรีกาบาลิน เทวา 150",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15121/62 (NG)"
+  },
+  {
+   "alias": "Pregabalin TEVA 150",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15121/62 (NG)"
+  },
+  {
+   "alias": "เบอร์ลอนทิน 100",
+   "generic": "Gabapentin",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เบอร์ลินฟาร์มาซูติคอลอินดัสตรี้ จำกัด",
+   "ref": "1A 15122/62 (NG)"
+  },
+  {
+   "alias": "Berlontin 100",
+   "generic": "Gabapentin",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เบอร์ลินฟาร์มาซูติคอลอินดัสตรี้ จำกัด",
+   "ref": "1A 15122/62 (NG)"
+  },
+  {
+   "alias": "เบอร์ลอนทิน 600",
+   "generic": "Gabapentin",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เบอร์ลินฟาร์มาซูติคอลอินดัสตรี้ จำกัด",
+   "ref": "1A 15123/62 (NG)"
+  },
+  {
+   "alias": "Berlontin 600",
+   "generic": "Gabapentin",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เบอร์ลินฟาร์มาซูติคอลอินดัสตรี้ จำกัด",
+   "ref": "1A 15123/62 (NG)"
+  },
+  {
+   "alias": "วอริโคนาโซล อัลโวเจน",
+   "generic": "Voriconazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15124/62 (NG)"
+  },
+  {
+   "alias": "Voriconazole Alvogen",
+   "generic": "Voriconazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อัลโวเจน (ประเทศไทย) จำกัด",
+   "ref": "1C 15124/62 (NG)"
+  },
+  {
+   "alias": "อลันบริก",
+   "generic": "Brigatinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15125/62 (NC)"
+  },
+  {
+   "alias": "Alunbrig 30 mg",
+   "generic": "Brigatinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15125/62 (NC)"
+  },
+  {
+   "alias": "Alunbrig 90 mg",
+   "generic": "Brigatinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15126/62 (NC)"
+  },
+  {
+   "alias": "Alunbrig 180 mg",
+   "generic": "Brigatinib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ทาเคดา (ประเทศไทย) จำกัด",
+   "ref": "1C 15127/62 (NC)"
+  },
+  {
+   "alias": "แอร์ทาล",
+   "generic": "Aceclofenac",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15130/62 (NC)"
+  },
+  {
+   "alias": "Airtal",
+   "generic": "Aceclofenac",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิลลิค ฟาร์มา จำกัด",
+   "ref": "1C 15130/62 (NC)"
+  },
+  {
+   "alias": "พรีกาบาลิน จีพีโอ",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "องค์การเภสัชกรรม",
+   "ref": "1A 15131/62 (NG)"
+  },
+  {
+   "alias": "Pregabalin GPO",
+   "generic": "Pregabalin",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "องค์การเภสัชกรรม",
+   "ref": "1A 15131/62 (NG)"
+  },
+  {
+   "alias": "เออโลทินิบ เทวา 150",
+   "generic": "Erlotinib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15133/62 (NG)"
+  },
+  {
+   "alias": "Erlotinib TEVA",
+   "generic": "Erlotinib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15133/62 (NG)"
+  },
+  {
+   "alias": "เออโลทินิบ เทวา 100",
+   "generic": "Erlotinib",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15134/62 (NG)"
+  },
+  {
+   "alias": "โคแพคซอน",
+   "generic": "Glatiramer acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15141/62 (NC)"
+  },
+  {
+   "alias": "Copaxone",
+   "generic": "Glatiramer acetate",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15141/62 (NC)"
+  },
+  {
+   "alias": "Descovy",
+   "generic": "Emtricitabine; Tenofovir Alafenamide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดีซีเอช ออริกา (ประเทศไทย) จำกัด",
+   "ref": "2C 15146/62 (NC)"
+  },
+  {
+   "alias": "Biktarvy",
+   "generic": "Bictegravir;Emtricitabine;Tenofovir Alafenamide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ดีซีเอช ออริกา (ประเทศไทย) จำกัด",
+   "ref": "2C 15148/62 (NC)"
+  },
+  {
+   "alias": "ซีเบร็กซ์ (แคปซูล 400 มก.)",
+   "generic": "Celecoxib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ไฟเซอร์ พาร์ค เดวิส (ประเทศไทย) จำกัด",
+   "ref": "1C 15152/62 (N)"
+  },
+  {
+   "alias": "cebrex (capsule 400 mg)",
+   "generic": "Celecoxib",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไฟเซอร์ พาร์ค เดวิส (ประเทศไทย) จำกัด",
+   "ref": "1C 15152/62 (N)"
+  },
+  {
+   "alias": "โฮลด์ดิปิน",
+   "generic": "Nicardipine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท ซิมเจนส์ จำกัด",
+   "ref": "1C 15002/63 (NG)"
+  },
+  {
+   "alias": "Holdipine",
+   "generic": "Nicardipine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ซิมเจนส์ จำกัด",
+   "ref": "1C 15002/63 (NG)"
+  },
+  {
+   "alias": "Rexulti (Brexpiprazole) Tablet 0.25 mg",
+   "generic": "Brexpiprazole",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไทยโอซูก้า จำกัด",
+   "ref": "1C 15005/63 (NC)"
+  },
+  {
+   "alias": "Rexulti (Brexpiprazole) Tablet 0.5 mg",
+   "generic": "Brexpiprazole",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไทยโอซูก้า จำกัด",
+   "ref": "1C 15006/63 (NC)"
+  },
+  {
+   "alias": "Rexulti (Brexpiprazole) Tablet 1 mg",
+   "generic": "Brexpiprazole",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไทยโอซูก้า จำกัด",
+   "ref": "1C 15007/63 (NC)"
+  },
+  {
+   "alias": "Rexulti (Brexpiprazole) Tablet 2 mg",
+   "generic": "Brexpiprazole",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไทยโอซูก้า จำกัด",
+   "ref": "1C 15008/63 (NC)"
+  },
+  {
+   "alias": "Rexulti (Brexpiprazole) Tablet 3 mg",
+   "generic": "Brexpiprazole",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไทยโอซูก้า จำกัด",
+   "ref": "1C 15009/63 (NC)"
+  },
+  {
+   "alias": "Rexulti (Brexpiprazole) Tablet 4 mg",
+   "generic": "Brexpiprazole",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท ไทยโอซูก้า จำกัด",
+   "ref": "1C 15010/63 (NC)"
+  },
+  {
+   "alias": "เมเว็นคลัด",
+   "generic": "Cladribine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท เมอร์ค จำกัด",
+   "ref": "1C 15034/63 (NC)"
+  },
+  {
+   "alias": "Mavenclad",
+   "generic": "Cladribine",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท เมอร์ค จำกัด",
+   "ref": "1C 15034/63 (NC)"
+  },
+  {
+   "alias": "ลีวีโด้",
+   "generic": "Lenalidomide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท อเมริกัน ไต้หวัน ไบโอฟาร์ม จำกัด",
+   "ref": "1C 15018/63 (NG)"
+  },
+  {
+   "alias": "Leavdo capsule 5 mg",
+   "generic": "Lenalidomide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อเมริกัน ไต้หวัน ไบโอฟาร์ม จำกัด",
+   "ref": "1C 15018/63 (NG)"
+  },
+  {
+   "alias": "Leavdo capsule 10 mg",
+   "generic": "Lenalidomide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อเมริกัน ไต้หวัน ไบโอฟาร์ม จำกัด",
+   "ref": "1C 15019/63 (NG)"
+  },
+  {
+   "alias": "Leavdo capsule 15 mg",
+   "generic": "Lenalidomide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อเมริกัน ไต้หวัน ไบโอฟาร์ม จำกัด",
+   "ref": "1C 15020/63 (NG)"
+  },
+  {
+   "alias": "Leavdo capsule 25 mg",
+   "generic": "Lenalidomide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท อเมริกัน ไต้หวัน ไบโอฟาร์ม จำกัด",
+   "ref": "1C 15021/63 (NG)"
+  },
+  {
+   "alias": "โอเซ็มพิค 0.25 มิลลิกรัม",
+   "generic": "Semaglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "1C 15023/63 (NBC)"
+  },
+  {
+   "alias": "Ozempic 0.25 mg",
+   "generic": "Semaglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "1C 15023/63 (NBC)"
+  },
+  {
+   "alias": "โอเซ็มพิค 0.5 มิลลิกรัม",
+   "generic": "Semaglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "1C 15024/63 (NBC)"
+  },
+  {
+   "alias": "Ozempic 0.5 mg",
+   "generic": "Semaglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "1C 15024/63 (NBC)"
+  },
+  {
+   "alias": "โอเซ็มพิค 1 มิลลิกรัม",
+   "generic": "Semaglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "1C 15025/63 (NBC)"
+  },
+  {
+   "alias": "Ozempic 1 mg",
+   "generic": "Semaglutide",
+   "matched": false,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท โนโว นอร์ดิสค์ ฟาร์มา (ประเทศไทย) จำกัด",
+   "ref": "1C 15025/63 (NBC)"
+  },
+  {
+   "alias": "ไมโคฟีโนเลต เทวา 250",
+   "generic": "Mycophenolate mofetil",
+   "matched": true,
+   "kind": "trade",
+   "lang": "th",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15026/63 (NG)"
+  },
+  {
+   "alias": "Mycophenolate Teva 250",
+   "generic": "Mycophenolate mofetil",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "บริษัท สีลมการแพทย์ จำกัด",
+   "ref": "1C 15026/63 (NG)"
+  }
+ ]
+}
