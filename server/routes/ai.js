@@ -7,6 +7,7 @@ const { HttpError, str, parseJSON, allergyMatches } = require('../util');
 const { toMedicine } = require('./medicines');
 const { rateLimit } = require('../rateLimit');
 
+const { resolveThaiName } = require('../thaiDrugNames');
 const router = express.Router();
 // จำกัดการใช้ AI ต่อผู้ใช้ (กันค่าใช้จ่าย API บานปลาย)
 const chatLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: Number(process.env.AI_CHAT_LIMIT) || 30, key: (req) => `u${req.userId}`, message: 'ถามบ่อยเกินไป' });
@@ -197,14 +198,17 @@ router.get('/common-names', (req, res) => {
   const names = String(req.query.names || '').split('|').map((n) => n.trim()).filter(Boolean).slice(0, 50);
   const items = {};
   for (const name of names) {
-    const exact = db.prepare('SELECT id, generic_name FROM medicines WHERE lower(generic_name) = lower(?) ORDER BY id LIMIT 1').get(name);
-    const med = exact || (() => { const m = findMedicinesInText(name, 1)[0]; return m && { id: m.id, generic_name: m.genericName }; })();
+    // ชื่อไทยที่คนทั่วไปเรียก (เช่น "ยาพารา") → แปลงเป็นชื่อสามัญก่อนค้นในบัญชียาหลัก
+    const thai = resolveThaiName(name);
+    const lookup = thai ? thai.name : name;
+    const exact = db.prepare('SELECT id, generic_name FROM medicines WHERE lower(generic_name) = lower(?) ORDER BY id LIMIT 1').get(lookup);
+    const med = exact || (() => { const m = findMedicinesInText(lookup, 1)[0]; return m && { id: m.id, generic_name: m.genericName }; })();
     if (!med) { items[name] = { medicineId: null, commonName: '', genericName: '' }; continue; }
     const prefix = `${med.generic_name.toLowerCase()}|`;
     const rows = db.prepare("SELECT data FROM medicine_ai_info WHERE substr(cache_key, 1, ?) = ? AND cache_key LIKE '%|v3'").all(prefix.length, prefix);
     let info = null;
     for (const r of rows) { const d = parseJSON(r.data, null); if (d?.commonName) { info = d; break; } }
-    items[name] = { medicineId: med.id, genericName: med.generic_name, commonName: info?.commonName || info?.thaiName || '', thaiName: info?.thaiName || '' };
+    items[name] = { medicineId: med.id, genericName: med.generic_name, commonName: info?.commonName || info?.thaiName || (thai ? thai.label.split(' (')[0] : ''), thaiName: info?.thaiName || '' };
   }
   res.json({ items });
 });

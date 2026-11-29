@@ -4,6 +4,7 @@ const express = require('express');
 const { db } = require('../db');
 const { HttpError, str, int, num, allergyMatches, parseJSON } = require('../util');
 
+const { resolveThaiName } = require('../thaiDrugNames');
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^\d{2}:\d{2}$/;
 const VALID_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -36,6 +37,12 @@ const resources = {
     finalize: (v) => {
       // พิมพ์แค่ชื่อที่เรียก (เช่น "ยาพารา") ก็ได้ ใช้เป็นชื่อยาไปเลย
       if (!v.name) v.name = v.nickname;
+      // ชื่อยาเป็นภาษาไทยที่รู้จัก → เก็บชื่อสามัญเป็นชื่อยา ส่วนชื่อไทยเก็บเป็นชื่อที่เรียก (จะได้เปิดข้อมูลยาได้)
+      const thai = resolveThaiName(v.name);
+      if (thai) {
+        if (!v.nickname) v.nickname = v.name;
+        v.name = thai.name;
+      }
       if (!v.name) throw new HttpError(400, 'กรุณากรอกชื่อยา หรือชื่อที่เรียก');
       const times = JSON.parse(v.reminder_times);
       if (times.length) v.daily_dose = v.dose_amount * times.length;
@@ -191,6 +198,8 @@ function commonNameOf(name) {
   }
 }
 function lookupCommonName(name) {
+  const thai = resolveThaiName(name);
+  if (thai) name = thai.name;
   const n = String(name || '').trim().toLowerCase();
   if (!n) return '';
   // ตรงทั้งชื่อก่อน แล้วค่อยหาชื่อที่ขึ้นต้นด้วยชื่อนี้ เช่น "Paracetamol" → "Paracetamol (Acetaminophen)"

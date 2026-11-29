@@ -1,6 +1,6 @@
 // ชื่อยาภาษาไทยที่คนทั่วไปพิมพ์/เรียก → ชื่อสามัญภาษาอังกฤษ (ใช้แนะนำตอนพิมพ์ชื่อยาประจำ)
 // [ชื่อไทยที่อาจพิมพ์, ชื่อสามัญ, ชื่อเรียกทั่วไป]
-module.exports = [
+const THAI_DRUG_NAMES = [
   [['พารา', 'พาราเซตามอล', 'ยาพารา'], 'Paracetamol', 'ยาพารา (แก้ปวด ลดไข้)'],
   [['ไอบูโพรเฟน', 'ไอบู'], 'Ibuprofen', 'ยาแก้ปวด ลดอักเสบ'],
   [['แอสไพริน'], 'Aspirin', 'ยาแอสไพริน'],
@@ -49,3 +49,24 @@ module.exports = [
   [['ไดอะซีแพม'], 'Diazepam', 'ยาคลายกังวล'],
   [['ลอราซีแพม'], 'Lorazepam', 'ยาคลายกังวล'],
 ];
+
+// แปลงชื่อไทยที่ผู้ใช้พิมพ์ (เช่น "ยาพารา", "พาราเซตามอล 500") → { name: 'Paracetamol', label: 'ยาพารา (...)' }
+// ไม่เจอ = null
+function resolveThaiName(text) {
+  const t = String(text || '').replace(/\s+/g, '');
+  if (!/[\u0E00-\u0E7F]/.test(t)) return null; // ไม่มีตัวอักษรไทย
+  const bare = t.replace(/^ยา/, '');
+  let best = null;
+  for (const [aliases, name, label] of THAI_DRUG_NAMES) {
+    for (const a of aliases) {
+      const alias = a.replace(/^ยา/, '');
+      if (alias.length < 3) continue;
+      // ตรงทั้งคำ หรือชื่อที่พิมพ์มีคำนี้อยู่ (เลือกคำที่ยาวที่สุด จะได้แม่นที่สุด)
+      if ((bare === alias || bare.includes(alias)) && (!best || alias.length > best.len)) best = { name, label, len: alias.length };
+    }
+  }
+  return best && { name: best.name, label: best.label };
+}
+
+module.exports = THAI_DRUG_NAMES;
+module.exports.resolveThaiName = resolveThaiName;
