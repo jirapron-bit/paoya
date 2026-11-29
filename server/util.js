@@ -1,9 +1,11 @@
 // ฟังก์ชันช่วยเล็ก ๆ ที่ใช้หลายไฟล์
 
 class HttpError extends Error {
-  constructor(status, message) {
+  // extra = ข้อมูลเพิ่มเติมที่ส่งกลับไปให้หน้าเว็บ เช่น { duplicate: {...} }
+  constructor(status, message, extra) {
     super(message);
     this.status = status;
+    if (extra) this.extra = extra;
   }
 }
 
@@ -29,12 +31,12 @@ function parseJSON(text, fallback) {
   }
 }
 
+// รหัสผ่าน: ตั้งง่าย ๆ ได้ (เหมาะกับผู้สูงอายุ) ขอแค่ 6 ตัวขึ้นไป
+// ความปลอดภัยยังมีระบบล็อกบัญชีชั่วคราวเมื่อใส่รหัสผิดหลายครั้ง และเก็บรหัสแบบเข้ารหัส (scrypt)
+const MIN_PASSWORD = 6;
 function validatePassword(pw) {
-  if (typeof pw !== 'string' || pw.length < 8) throw new HttpError(400, 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');
+  if (typeof pw !== 'string' || pw.length < MIN_PASSWORD) throw new HttpError(400, `รหัสผ่านต้องมีอย่างน้อย ${MIN_PASSWORD} ตัว`);
   if (pw.length > 200) throw new HttpError(400, 'รหัสผ่านยาวเกินไป');
-  if (/^(.)\1+$/.test(pw) || /^(12345678|password|11111111|qwertyui)/i.test(pw)) {
-    throw new HttpError(400, 'รหัสผ่านนี้เดาง่ายเกินไป กรุณาตั้งใหม่');
-  }
 }
 
 // ชื่อยาที่ผู้ใช้แพ้ ตรงกับชื่อยานี้หรือไม่ (เทียบแบบไม่สนตัวพิมพ์ ทั้งสองทาง)

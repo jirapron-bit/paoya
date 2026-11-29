@@ -29,7 +29,7 @@ router.post('/register', registerLimit, (req, res) => {
   const firstName = str(b.firstName, 100);
   const lastName = str(b.lastName, 100);
   const email = str(b.email, 200).toLowerCase();
-  const username = str(b.username, 50);
+  const username = str(b.username, 50).normalize('NFC'); // ภาษาไทยพิมพ์ได้หลายแบบ → ทำให้เป็นแบบเดียวกัน
   const age = int(b.age, { min: 1, max: 130 });
   const disease = str(b.disease, 200);
 
@@ -37,12 +37,13 @@ router.post('/register', registerLimit, (req, res) => {
   if (!age) throw new HttpError(400, 'กรุณากรอกอายุ (1-130 ปี)');
   if (!disease) throw new HttpError(400, 'กรุณากรอกโรคประจำตัว ถ้าไม่มีให้ใส่ -');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, 'รูปแบบอีเมลไม่ถูกต้อง');
-  if (!/^[a-zA-Z0-9_.-]{3,50}$/.test(username)) {
-    throw new HttpError(400, 'ชื่อผู้ใช้ต้องเป็นภาษาอังกฤษ/ตัวเลข 3-50 ตัว (ใช้ _ . - ได้)');
+  // ชื่อผู้ใช้: ภาษาไทย ภาษาอังกฤษ ตัวเลข (และ _ . -) 3-50 ตัว ห้ามเว้นวรรค ห้ามมี @ (กันสับสนกับอีเมล)
+  if (!/^[a-zA-Z0-9_.\-\u0E00-\u0E7F]{3,50}$/.test(username)) {
+    throw new HttpError(400, 'ชื่อผู้ใช้ใช้ได้ทั้งภาษาไทย ภาษาอังกฤษ และตัวเลข 3-50 ตัว (ห้ามเว้นวรรค)');
   }
   validatePassword(b.password);
 
-  const taken = db.prepare('SELECT email, username FROM users WHERE email = ? OR username = ?').get(email, username);
+  const taken = db.prepare('SELECT email, username FROM users WHERE email = ? OR lower(username) = lower(?)').get(email, username);
   if (taken) {
     throw new HttpError(409, taken.email.toLowerCase() === email ? 'อีเมลนี้ถูกใช้แล้ว' : 'ชื่อผู้ใช้นี้ถูกใช้แล้ว');
   }
@@ -59,7 +60,7 @@ router.post('/register', registerLimit, (req, res) => {
 });
 
 router.post('/login', (req, res) => {
-  const login = str(req.body?.login, 200).toLowerCase();
+  const login = str(req.body?.login, 200).normalize('NFC').toLowerCase();
   const password = req.body?.password;
   if (!login || typeof password !== 'string') throw new HttpError(400, 'กรุณากรอกอีเมล/ชื่อผู้ใช้ และรหัสผ่าน');
 
@@ -69,7 +70,7 @@ router.post('/login', (req, res) => {
   if (accountWait) return tooMany(res, accountWait, 'ใส่รหัสผ่านผิดหลายครั้ง บัญชีถูกล็อกชั่วคราว');
   loginIpLimit.hit(req.ip);
 
-  const user = db.prepare('SELECT * FROM users WHERE email = ? OR username = ?').get(login, login);
+  const user = db.prepare('SELECT * FROM users WHERE lower(email) = ? OR lower(username) = ?').get(login, login);
   const ok = user ? verifyPassword(password, user.password_hash) : burnPasswordCheck(password) && false;
   if (!ok) {
     loginFailLimit.hit(login);

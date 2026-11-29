@@ -5,7 +5,7 @@ function AuthLayout({ onBack, icon = 'pill', title, subtitle, children }) {
     <div className="flex-1 flex flex-col p-6 bg-white overflow-y-auto">
       {onBack && (
         <button onClick={onBack} aria-label="ย้อนกลับ"
-          className="self-start p-2 -ml-2 text-gray-600 hover:text-gray-900 rounded-full hover:bg-gray-100">
+          className="self-start p-2 -ml-2 text-gray-600 hover:text-gray-900 active:opacity-60">
           <Icon name="chevron-left" className="w-7 h-7" />
         </button>
       )}
@@ -96,7 +96,7 @@ function RegisterScreen({ go, onLoggedIn }) {
     const age = Number(form.age);
     if (!Number.isInteger(age) || age < 1 || age > 130) return setError('อายุต้องเป็นตัวเลข 1-130 ปี');
     if (form.password !== form.confirm) return setError('รหัสผ่านทั้งสองช่องไม่ตรงกัน');
-    if (form.password.length < 8) return setError('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');
+    if (form.password.length < 6) return setError('รหัสผ่านต้องมีอย่างน้อย 6 ตัว');
     setBusy(true);
     setError('');
     try {
@@ -111,7 +111,7 @@ function RegisterScreen({ go, onLoggedIn }) {
   };
 
   return (
-    <AuthLayout onBack={() => go('login')} title="สร้างบัญชี">
+    <AuthLayout onBack={() => go('welcome')} title="สร้างบัญชี">
       <form onSubmit={submit} noValidate className="space-y-3.5 pb-4">
         <div className="flex gap-2.5">
           <Field label="ชื่อ" className="flex-1 min-w-0">
@@ -138,12 +138,12 @@ function RegisterScreen({ go, onLoggedIn }) {
         <Field label="อีเมล">
           <input type="email" autoComplete="email" placeholder="example@email.com" value={form.email} onChange={set('email')} required className={pillInput} />
         </Field>
-        <Field label="ชื่อผู้ใช้" hint="ภาษาอังกฤษหรือตัวเลข 3 ตัวขึ้นไป">
-          <input type="text" autoComplete="username" placeholder="ตั้งชื่อผู้ใช้" value={form.username} onChange={set('username')}
+        <Field label="ชื่อผู้ใช้" hint="ภาษาไทย ภาษาอังกฤษ หรือตัวเลข 3 ตัวขึ้นไป (ห้ามเว้นวรรค)">
+          <input type="text" autoComplete="username" placeholder="ตั้งชื่อผู้ใช้ เช่น สมศรี หรือ somsri" value={form.username} onChange={set('username')}
             required pattern="[a-zA-Z0-9_.\-]{3,50}" className={pillInput} />
         </Field>
-        <Field label="สร้างรหัสผ่าน" hint="อย่างน้อย 8 ตัวอักษร">
-          <PasswordInput autoComplete="new-password" placeholder="สร้างรหัสผ่าน" value={form.password} onChange={set('password')} required minLength={8} className={pillInput} />
+        <Field label="สร้างรหัสผ่าน" hint="อย่างน้อย 6 ตัว ตั้งให้จำง่าย แต่อย่าใช้วันเกิดหรือเบอร์โทร">
+          <PasswordInput autoComplete="new-password" placeholder="สร้างรหัสผ่าน" value={form.password} onChange={set('password')} required minLength={6} className={pillInput} />
         </Field>
         <Field label="ยืนยันรหัสผ่าน">
           <PasswordInput autoComplete="new-password" placeholder="ยืนยันรหัสผ่านอีกครั้ง" value={form.confirm} onChange={set('confirm')} required className={pillInput} />
@@ -237,8 +237,8 @@ function ResetPasswordScreen({ go, token }) {
         <ErrorText>ลิงก์ไม่ถูกต้อง กรุณาขอลิงก์ใหม่จากหน้า "ลืมรหัสผ่าน"</ErrorText>
       ) : (
         <form onSubmit={submit} className="space-y-4">
-          <Field label="รหัสผ่านใหม่" hint="อย่างน้อย 8 ตัวอักษร">
-            <PasswordInput autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} className={pillInput} />
+          <Field label="รหัสผ่านใหม่" hint="อย่างน้อย 6 ตัว">
+            <PasswordInput autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} className={pillInput} />
           </Field>
           <Field label="ยืนยันรหัสผ่านใหม่">
             <PasswordInput autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required className={pillInput} />

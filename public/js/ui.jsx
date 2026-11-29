@@ -53,7 +53,7 @@ function TopBar({ title, onBack, right, dark = false }) {
     <div className={`${dark ? 'bg-[#004D25] text-white' : 'bg-white text-gray-800 border-b border-gray-100'} px-4 py-3.5 flex items-center justify-between sticky top-0 z-10 shadow-sm`}>
       {onBack ? (
         <button onClick={onBack} aria-label="ย้อนกลับ"
-          className={`p-1.5 -ml-1 rounded-full active:scale-95 transition-all ${dark ? 'hover:bg-white/10' : 'text-gray-600 hover:bg-gray-100'}`}>
+          className={`p-1.5 -ml-1 active:opacity-60 transition-opacity ${dark ? '' : 'text-gray-600 hover:text-gray-900'}`}>
           <Icon name="chevron-left" className="w-6 h-6" />
         </button>
       ) : <div className="w-8" />}

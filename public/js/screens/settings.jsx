@@ -113,7 +113,7 @@ function PasswordModal({ onClose }) {
     <Modal title="เปลี่ยนรหัสผ่าน" icon="lock" onClose={onClose}>
       <form onSubmit={submit} className="space-y-3">
         <Field label="รหัสผ่านเดิม"><PasswordInput autoComplete="current-password" value={f.currentPassword} onChange={(e) => setF({ ...f, currentPassword: e.target.value })} required /></Field>
-        <Field label="รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)"><PasswordInput autoComplete="new-password" value={f.newPassword} onChange={(e) => setF({ ...f, newPassword: e.target.value })} required minLength={8} /></Field>
+        <Field label="รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)"><PasswordInput autoComplete="new-password" value={f.newPassword} onChange={(e) => setF({ ...f, newPassword: e.target.value })} required minLength={6} /></Field>
         <Field label="ยืนยันรหัสผ่านใหม่"><PasswordInput autoComplete="new-password" value={f.confirm} onChange={(e) => setF({ ...f, confirm: e.target.value })} required /></Field>
         <ErrorText>{error}</ErrorText>
         <Button type="submit" className="w-full">บันทึก</Button>
