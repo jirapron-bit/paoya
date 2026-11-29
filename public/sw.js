@@ -3,7 +3,7 @@
 // - ไฟล์หน้าเว็บของเรา: ดึงจากเซิร์ฟเวอร์ก่อน ถ้าเน็ตหลุดค่อยใช้ของในแคช (อัปเดตแล้วเห็นของใหม่ทันที)
 // - ไลบรารีจาก CDN (React, Tailwind, ฟอนต์): ใช้ของในแคชก่อน เพราะเวอร์ชันไม่เปลี่ยน
 // เมื่อแก้ไฟล์ในรายการ APP_SHELL ให้เพิ่มเลข VERSION เพื่อล้างแคชเก่า
-const VERSION = 'paoya-v7';
+const VERSION = 'paoya-v9';
 const SHELL_CACHE = `${VERSION}-shell`;
 const CDN_CACHE = `${VERSION}-cdn`;
 

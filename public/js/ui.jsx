@@ -358,34 +358,82 @@ const tts = (() => {
     .replace(/\s+/g, ' ')
     .trim();
 
+  const isAndroid = /android/i.test(navigator.userAgent || '');
+  let session = 0; // เพิ่มทุกครั้งที่สั่งอ่านใหม่/หยุด เพื่อทิ้งคิวเก่า
+  let current = null; // เก็บ utterance ไว้ กัน Chrome เก็บกวาดทิ้งกลางคันแล้ว onend ไม่ทำงาน
+
   function stop() {
     if (!supported) return;
+    session += 1;
+    current = null;
     window.speechSynthesis.cancel();
     speakingId = null;
     emit();
   }
 
+  // อธิบายให้ผู้ใช้รู้ว่าทำไมไม่มีเสียง (ส่วนใหญ่เกิดบน Android ที่ยังไม่มีเสียงภาษาไทย)
+  let lastHelp = 0;
+  function explainNoSound(reason) {
+    if (Date.now() - lastHelp < 15000) return;
+    lastHelp = Date.now();
+    pickVoice();
+    if (!thaiVoice) {
+      toast(isAndroid
+        ? 'เครื่องนี้ยังไม่มีเสียงอ่านภาษาไทย: ไปที่ ตั้งค่า > การจัดการทั่วไป/ระบบ > ภาษา > เอาต์พุตการอ่านออกเสียงข้อความ (Text-to-speech) เลือก "Google" แล้วดาวน์โหลดภาษาไทย'
+        : 'เครื่องนี้ยังไม่มีเสียงอ่านภาษาไทย กรุณาเพิ่มเสียงภาษาไทยในการตั้งค่าของเครื่อง', 'error');
+    } else {
+      toast(`อ่านออกเสียงไม่สำเร็จ${reason ? ` (${reason})` : ''} ลองเปิดเสียงเครื่อง/ปิดโหมดเงียบ แล้วกดใหม่`, 'error');
+    }
+  }
+
   // id ใช้บอกว่าปุ่มไหนกำลังอ่านอยู่
   function speak(text, id = 'default') {
     if (!supported) return false;
-    window.speechSynthesis.cancel();
     const body = clean(text);
     if (!body) return false;
+    const synth = window.speechSynthesis;
+    const wasBusy = synth.speaking || synth.pending;
+    synth.cancel();
+    const my = ++session;
+    pickVoice(); // Android: รายชื่อเสียงมาช้า/เปลี่ยนได้ หาใหม่ทุกครั้ง
     // แบ่งเป็นท่อนสั้น ๆ (บางเบราว์เซอร์หยุดอ่านเองถ้าข้อความยาวเกินไป)
     const chunks = body.match(/[^.!?。\n]{1,180}(?:[.!?。\n]|$)|[^\s]{180,}/g) || [body];
     speakingId = id;
     emit();
-    chunks.forEach((chunk, i) => {
-      const u = new SpeechSynthesisUtterance(chunk.trim());
+
+    let started = false;
+    const finish = () => { if (session === my) { current = null; if (speakingId === id) { speakingId = null; emit(); } } };
+    // อ่านทีละท่อน (ต่อคิวทีละอัน) — Android อ่านคิวยาว ๆ แล้วมักหยุดกลางทาง
+    const next = (i, useVoice) => {
+      if (session !== my) return;
+      if (i >= chunks.length) { finish(); return; }
+      const u = new SpeechSynthesisUtterance(chunks[i].trim());
       u.lang = 'th-TH';
-      if (thaiVoice) { try { u.voice = thaiVoice; } catch { /* ใช้เสียงเริ่มต้น */ } }
+      if (useVoice && thaiVoice) { try { u.voice = thaiVoice; } catch { /* ใช้เสียงเริ่มต้น */ } }
       u.rate = RATES[rate] || 1;
-      if (i === chunks.length - 1) {
-        u.onend = () => { if (speakingId === id) { speakingId = null; emit(); } };
-      }
-      u.onerror = () => { speakingId = null; emit(); };
-      window.speechSynthesis.speak(u);
-    });
+      u.onstart = () => { started = true; };
+      u.onend = () => next(i + 1, useVoice);
+      u.onerror = (e) => {
+        if (session !== my || e.error === 'interrupted' || e.error === 'canceled') return;
+        // เสียงที่เลือกใช้ไม่ได้ในเครื่องนี้ → ลองใหม่ด้วยเสียงเริ่มต้นของเครื่อง 1 ครั้ง
+        if (useVoice && thaiVoice && !started) { next(i, false); return; }
+        finish();
+        explainNoSound(e.error);
+      };
+      current = u;
+      if (synth.paused) synth.resume(); // Chrome บางรุ่นค้างสถานะ paused
+      synth.speak(u);
+    };
+    // Android Chrome: สั่ง speak ทันทีหลัง cancel มักถูกทิ้งเงียบ ๆ ต้องเว้นจังหวะเล็กน้อย
+    const delay = wasBusy || isAndroid ? 120 : 0;
+    const begin = () => {
+      next(0, true);
+      // ตัวกันเงียบ: 5 วินาทีแล้วยังไม่เริ่มพูด = เครื่องนี้อ่านไม่ได้
+      setTimeout(() => {
+        if (session === my && !started && !synth.speaking && !synth.pending) { finish(); explainNoSound(''); }
+      }, 5000);
+    };
+    if (delay) setTimeout(begin, delay); else begin();
     return true;
   }
 
