@@ -3,7 +3,7 @@
  "label": "RxNorm (U.S. National Library of Medicine)",
  "url": "https://lhncbc.nlm.nih.gov/RxNav/",
  "kind": "aliases",
- "fetchedAt": "2026-11-29T15:37:08Z",
+ "fetchedAt": "2026-11-29T20:15:21Z",
  "count": 2284,
  "items": [
   {
@@ -85,7 +85,7 @@
    "region": "US"
   },
   {
-   "alias": "Maalox Plus",
+   "alias": "Comfort Gel",
    "generic": "Aluminium hydroxide",
    "matched": true,
    "kind": "trade",
@@ -95,7 +95,7 @@
    "region": "US"
   },
   {
-   "alias": "Comfort Gel",
+   "alias": "Maalox Plus",
    "generic": "Aluminium hydroxide",
    "matched": true,
    "kind": "trade",
@@ -161,16 +161,6 @@
    "region": "US"
   },
   {
-   "alias": "Gelusil",
-   "generic": "Simeticone (Simethicone)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 9796",
-   "region": "US"
-  },
-  {
    "alias": "Phazyme",
    "generic": "Simeticone (Simethicone)",
    "matched": true,
@@ -181,7 +171,7 @@
    "region": "US"
   },
   {
-   "alias": "Bicarsim",
+   "alias": "Gelusil",
    "generic": "Simeticone (Simethicone)",
    "matched": true,
    "kind": "trade",
@@ -201,6 +191,16 @@
    "region": "US"
   },
   {
+   "alias": "Almacone",
+   "generic": "Simeticone (Simethicone)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 9796",
+   "region": "US"
+  },
+  {
    "alias": "Gas Aide",
    "generic": "Simeticone (Simethicone)",
    "matched": true,
@@ -211,7 +211,7 @@
    "region": "US"
   },
   {
-   "alias": "Almacone",
+   "alias": "Bicarsim",
    "generic": "Simeticone (Simethicone)",
    "matched": true,
    "kind": "trade",
@@ -261,7 +261,7 @@
    "region": "US"
   },
   {
-   "alias": "Comfort Gel",
+   "alias": "Ri-Mag Plus",
    "generic": "Simeticone (Simethicone)",
    "matched": true,
    "kind": "trade",
@@ -281,7 +281,7 @@
    "region": "US"
   },
   {
-   "alias": "Ri-Mag Plus",
+   "alias": "Comfort Gel",
    "generic": "Simeticone (Simethicone)",
    "matched": true,
    "kind": "trade",
@@ -337,7 +337,7 @@
    "region": "US"
   },
   {
-   "alias": "Reglan",
+   "alias": "Gimoti",
    "generic": "Metoclopramide",
    "matched": true,
    "kind": "trade",
@@ -347,7 +347,7 @@
    "region": "US"
   },
   {
-   "alias": "Gimoti",
+   "alias": "Reglan",
    "generic": "Metoclopramide",
    "matched": true,
    "kind": "trade",
@@ -387,16 +387,6 @@
    "region": "US"
   },
   {
-   "alias": "Prilosec",
-   "generic": "Omeprazole",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 7646",
-   "region": "US"
-  },
-  {
    "alias": "Konvomep",
    "generic": "Omeprazole",
    "matched": true,
@@ -408,6 +398,16 @@
   },
   {
    "alias": "Yosprala",
+   "generic": "Omeprazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 7646",
+   "region": "US"
+  },
+  {
+   "alias": "Prilosec",
    "generic": "Omeprazole",
    "matched": true,
    "kind": "trade",
@@ -457,7 +457,7 @@
    "region": "US"
   },
   {
-   "alias": "Duexis",
+   "alias": "Pepcid",
    "generic": "Famotidine",
    "matched": true,
    "kind": "trade",
@@ -467,7 +467,7 @@
    "region": "US"
   },
   {
-   "alias": "Pepcid",
+   "alias": "Duexis",
    "generic": "Famotidine",
    "matched": true,
    "kind": "trade",
@@ -655,7 +655,7 @@
    "region": "US"
   },
   {
-   "alias": "Imodium",
+   "alias": "Diamode",
    "generic": "Loperamide hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -665,7 +665,7 @@
    "region": "US"
   },
   {
-   "alias": "Diamode",
+   "alias": "Imodium",
    "generic": "Loperamide hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -703,7 +703,7 @@
    "ref": "RxCUI 52582"
   },
   {
-   "alias": "Lialda",
+   "alias": "Apriso",
    "generic": "Mesalazine (Mesalamine)",
    "matched": true,
    "kind": "trade",
@@ -723,7 +723,7 @@
    "region": "US"
   },
   {
-   "alias": "Apriso",
+   "alias": "Canasa",
    "generic": "Mesalazine (Mesalamine)",
    "matched": true,
    "kind": "trade",
@@ -733,7 +733,7 @@
    "region": "US"
   },
   {
-   "alias": "Canasa",
+   "alias": "Lialda",
    "generic": "Mesalazine (Mesalamine)",
    "matched": true,
    "kind": "trade",
@@ -793,7 +793,7 @@
    "region": "US"
   },
   {
-   "alias": "Inflectra",
+   "alias": "Renflexis",
    "generic": "Infliximab",
    "matched": true,
    "kind": "trade",
@@ -813,7 +813,7 @@
    "region": "US"
   },
   {
-   "alias": "Renflexis",
+   "alias": "Inflectra",
    "generic": "Infliximab",
    "matched": true,
    "kind": "trade",
@@ -1001,7 +1001,7 @@
    "region": "US"
   },
   {
-   "alias": "ProcalAmine 3",
+   "alias": "Blink Dry Eye",
    "generic": "Glycerol",
    "matched": true,
    "kind": "trade",
@@ -1011,7 +1011,7 @@
    "region": "US"
   },
   {
-   "alias": "Blink Dry Eye",
+   "alias": "ProcalAmine 3",
    "generic": "Glycerol",
    "matched": true,
    "kind": "trade",
@@ -1159,16 +1159,6 @@
    "region": "US"
   },
   {
-   "alias": "SenoSol",
-   "generic": "Senna",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 36387",
-   "region": "US"
-  },
-  {
    "alias": "Senexon",
    "generic": "Senna",
    "matched": true,
@@ -1189,17 +1179,7 @@
    "region": "US"
   },
   {
-   "alias": "SENOKOT-S",
-   "generic": "Senna",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 36387",
-   "region": "US"
-  },
-  {
-   "alias": "Senexon S",
+   "alias": "SenoSol",
    "generic": "Senna",
    "matched": true,
    "kind": "trade",
@@ -1219,7 +1199,17 @@
    "region": "US"
   },
   {
-   "alias": "Senna-Time",
+   "alias": "Senexon S",
+   "generic": "Senna",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 36387",
+   "region": "US"
+  },
+  {
+   "alias": "SENOKOT-S",
    "generic": "Senna",
    "matched": true,
    "kind": "trade",
@@ -1230,6 +1220,16 @@
   },
   {
    "alias": "SenoSol-SS",
+   "generic": "Senna",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 36387",
+   "region": "US"
+  },
+  {
+   "alias": "Senna-Time",
    "generic": "Senna",
    "matched": true,
    "kind": "trade",
@@ -1327,7 +1327,7 @@
    "region": "US"
   },
   {
-   "alias": "Constulose",
+   "alias": "Kristalose",
    "generic": "Lactulose",
    "matched": true,
    "kind": "trade",
@@ -1337,7 +1337,7 @@
    "region": "US"
   },
   {
-   "alias": "Kristalose",
+   "alias": "Constulose",
    "generic": "Lactulose",
    "matched": true,
    "kind": "trade",
@@ -1495,6 +1495,16 @@
    "region": "US"
   },
   {
+   "alias": "Inzirqo",
+   "generic": "Hydrochlorothiazide (HCTZ)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5487",
+   "region": "US"
+  },
+  {
    "alias": "Avalide",
    "generic": "Hydrochlorothiazide (HCTZ)",
    "matched": true,
@@ -1515,17 +1525,7 @@
    "region": "US"
   },
   {
-   "alias": "Inzirqo",
-   "generic": "Hydrochlorothiazide (HCTZ)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5487",
-   "region": "US"
-  },
-  {
-   "alias": "Tribenzor",
+   "alias": "Accuretic",
    "generic": "Hydrochlorothiazide (HCTZ)",
    "matched": true,
    "kind": "trade",
@@ -1545,7 +1545,7 @@
    "region": "US"
   },
   {
-   "alias": "Accuretic",
+   "alias": "Tribenzor",
    "generic": "Hydrochlorothiazide (HCTZ)",
    "matched": true,
    "kind": "trade",
@@ -1605,7 +1605,7 @@
    "region": "US"
   },
   {
-   "alias": "Tekturna HCT",
+   "alias": "Lotensin HCT",
    "generic": "Hydrochlorothiazide (HCTZ)",
    "matched": true,
    "kind": "trade",
@@ -1615,7 +1615,7 @@
    "region": "US"
   },
   {
-   "alias": "Lotensin HCT",
+   "alias": "Tekturna HCT",
    "generic": "Hydrochlorothiazide (HCTZ)",
    "matched": true,
    "kind": "trade",
@@ -1675,16 +1675,6 @@
    "region": "US"
   },
   {
-   "alias": "Adenoscan",
-   "generic": "Adenosine",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 296",
-   "region": "US"
-  },
-  {
    "alias": "Adenocard",
    "generic": "Adenosine",
    "matched": true,
@@ -1695,17 +1685,17 @@
    "region": "US"
   },
   {
-   "alias": "Duodote",
-   "generic": "Atropine sulfate",
+   "alias": "Adenoscan",
+   "generic": "Adenosine",
    "matched": true,
    "kind": "trade",
    "lang": "en",
    "maker": "",
-   "ref": "RxCUI 1223",
+   "ref": "RxCUI 296",
    "region": "US"
   },
   {
-   "alias": "Lomotil",
+   "alias": "Motofen",
    "generic": "Atropine sulfate",
    "matched": true,
    "kind": "trade",
@@ -1725,7 +1715,17 @@
    "region": "US"
   },
   {
-   "alias": "Motofen",
+   "alias": "Duodote",
+   "generic": "Atropine sulfate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1223",
+   "region": "US"
+  },
+  {
+   "alias": "Lomotil",
    "generic": "Atropine sulfate",
    "matched": true,
    "kind": "trade",
@@ -1785,17 +1785,7 @@
    "region": "US"
   },
   {
-   "alias": "Lidum",
-   "generic": "Lidocaine hydrochloride (preservative free)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6387",
-   "region": "US"
-  },
-  {
-   "alias": "Zensa",
+   "alias": "Akten",
    "generic": "Lidocaine hydrochloride (preservative free)",
    "matched": true,
    "kind": "trade",
@@ -1815,7 +1805,7 @@
    "region": "US"
   },
   {
-   "alias": "Akten",
+   "alias": "Zensa",
    "generic": "Lidocaine hydrochloride (preservative free)",
    "matched": true,
    "kind": "trade",
@@ -1825,17 +1815,7 @@
    "region": "US"
   },
   {
-   "alias": "Unburn",
-   "generic": "Lidocaine hydrochloride (preservative free)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6387",
-   "region": "US"
-  },
-  {
-   "alias": "Lydexa",
+   "alias": "Lidum",
    "generic": "Lidocaine hydrochloride (preservative free)",
    "matched": true,
    "kind": "trade",
@@ -1855,6 +1835,26 @@
    "region": "US"
   },
   {
+   "alias": "ZTlido",
+   "generic": "Lidocaine hydrochloride (preservative free)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6387",
+   "region": "US"
+  },
+  {
+   "alias": "Unburn",
+   "generic": "Lidocaine hydrochloride (preservative free)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6387",
+   "region": "US"
+  },
+  {
    "alias": "Zcaine",
    "generic": "Lidocaine hydrochloride (preservative free)",
    "matched": true,
@@ -1865,7 +1865,17 @@
    "region": "US"
   },
   {
-   "alias": "ZTlido",
+   "alias": "Synera",
+   "generic": "Lidocaine hydrochloride (preservative free)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6387",
+   "region": "US"
+  },
+  {
+   "alias": "Lydexa",
    "generic": "Lidocaine hydrochloride (preservative free)",
    "matched": true,
    "kind": "trade",
@@ -1895,17 +1905,7 @@
    "region": "US"
   },
   {
-   "alias": "Synera",
-   "generic": "Lidocaine hydrochloride (preservative free)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6387",
-   "region": "US"
-  },
-  {
-   "alias": "Workvie",
+   "alias": "Lidocan",
    "generic": "Lidocaine hydrochloride (preservative free)",
    "matched": true,
    "kind": "trade",
@@ -2185,7 +2185,7 @@
    "region": "US"
   },
   {
-   "alias": "Hyzaar",
+   "alias": "Cozaar",
    "generic": "Losartan potassium",
    "matched": true,
    "kind": "trade",
@@ -2195,7 +2195,7 @@
    "region": "US"
   },
   {
-   "alias": "Cozaar",
+   "alias": "Hyzaar",
    "generic": "Losartan potassium",
    "matched": true,
    "kind": "trade",
@@ -2233,26 +2233,6 @@
    "region": "US"
   },
   {
-   "alias": "Nitro-Bid",
-   "generic": "Glyceryl trinitrate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4917",
-   "region": "US"
-  },
-  {
-   "alias": "Nitro-Dur",
-   "generic": "Glyceryl trinitrate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4917",
-   "region": "US"
-  },
-  {
    "alias": "NitroMist",
    "generic": "Glyceryl trinitrate",
    "matched": true,
@@ -2263,7 +2243,27 @@
    "region": "US"
   },
   {
+   "alias": "Nitro-Bid",
+   "generic": "Glyceryl trinitrate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4917",
+   "region": "US"
+  },
+  {
    "alias": "Nitrostat",
+   "generic": "Glyceryl trinitrate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4917",
+   "region": "US"
+  },
+  {
+   "alias": "Nitro-Dur",
    "generic": "Glyceryl trinitrate",
    "matched": true,
    "kind": "trade",
@@ -2333,6 +2333,16 @@
    "region": "US"
   },
   {
+   "alias": "Amodip",
+   "generic": "Amlodipine besilate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 17767",
+   "region": "US"
+  },
+  {
    "alias": "Lotrel",
    "generic": "Amlodipine besilate",
    "matched": true,
@@ -2353,16 +2363,6 @@
    "region": "US"
   },
   {
-   "alias": "Amodip",
-   "generic": "Amlodipine besilate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 17767",
-   "region": "US"
-  },
-  {
    "alias": "Sdamlo",
    "generic": "Amlodipine besilate",
    "matched": true,
@@ -2373,7 +2373,7 @@
    "region": "US"
   },
   {
-   "alias": "Norvasc",
+   "alias": "Exforge",
    "generic": "Amlodipine besilate",
    "matched": true,
    "kind": "trade",
@@ -2383,7 +2383,7 @@
    "region": "US"
   },
   {
-   "alias": "Exforge",
+   "alias": "Norvasc",
    "generic": "Amlodipine besilate",
    "matched": true,
    "kind": "trade",
@@ -2423,7 +2423,7 @@
    "region": "US"
   },
   {
-   "alias": "Consensi",
+   "alias": "Katerzia",
    "generic": "Amlodipine besilate",
    "matched": true,
    "kind": "trade",
@@ -2433,7 +2433,7 @@
    "region": "US"
   },
   {
-   "alias": "Katerzia",
+   "alias": "Consensi",
    "generic": "Amlodipine besilate",
    "matched": true,
    "kind": "trade",
@@ -2483,26 +2483,6 @@
    "region": "US"
   },
   {
-   "alias": "Taztia",
-   "generic": "Diltiazem hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3443",
-   "region": "US"
-  },
-  {
-   "alias": "Cartia",
-   "generic": "Diltiazem hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3443",
-   "region": "US"
-  },
-  {
    "alias": "Tiazac",
    "generic": "Diltiazem hydrochloride",
    "matched": true,
@@ -2514,6 +2494,26 @@
   },
   {
    "alias": "Matzim",
+   "generic": "Diltiazem hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3443",
+   "region": "US"
+  },
+  {
+   "alias": "Taztia",
+   "generic": "Diltiazem hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3443",
+   "region": "US"
+  },
+  {
+   "alias": "Cartia",
    "generic": "Diltiazem hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -2563,7 +2563,7 @@
    "region": "US"
   },
   {
-   "alias": "Isoptin",
+   "alias": "Verelan",
    "generic": "Verapamil hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -2573,7 +2573,7 @@
    "region": "US"
   },
   {
-   "alias": "Verelan",
+   "alias": "Isoptin",
    "generic": "Verapamil hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -2633,7 +2633,7 @@
    "region": "US"
   },
   {
-   "alias": "Liqrev",
+   "alias": "Viagra",
    "generic": "Sildenafil (as citrate)",
    "matched": true,
    "kind": "trade",
@@ -2643,7 +2643,7 @@
    "region": "US"
   },
   {
-   "alias": "Viagra",
+   "alias": "Liqrev",
    "generic": "Sildenafil (as citrate)",
    "matched": true,
    "kind": "trade",
@@ -2711,6 +2711,26 @@
    "region": "US"
   },
   {
+   "alias": "Omidria",
+   "generic": "Phenylephrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8163",
+   "region": "US"
+  },
+  {
+   "alias": "Ventuss",
+   "generic": "Phenylephrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8163",
+   "region": "US"
+  },
+  {
    "alias": "Mydfrin",
    "generic": "Phenylephrine hydrochloride",
    "matched": true,
@@ -2731,27 +2751,37 @@
    "region": "US"
   },
   {
-   "alias": "Ventuss",
-   "generic": "Phenylephrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8163",
-   "region": "US"
-  },
-  {
-   "alias": "Omidria",
-   "generic": "Phenylephrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8163",
-   "region": "US"
-  },
-  {
    "alias": "Mydcombi",
+   "generic": "Phenylephrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8163",
+   "region": "US"
+  },
+  {
+   "alias": "Sudo-Tab",
+   "generic": "Phenylephrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8163",
+   "region": "US"
+  },
+  {
+   "alias": "Vazculep",
+   "generic": "Phenylephrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8163",
+   "region": "US"
+  },
+  {
+   "alias": "Biorphen",
    "generic": "Phenylephrine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -2781,37 +2811,27 @@
    "region": "US"
   },
   {
-   "alias": "Sudo-Tab",
-   "generic": "Phenylephrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8163",
-   "region": "US"
-  },
-  {
-   "alias": "Biorphen",
-   "generic": "Phenylephrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8163",
-   "region": "US"
-  },
-  {
-   "alias": "Vazculep",
-   "generic": "Phenylephrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8163",
-   "region": "US"
-  },
-  {
    "alias": "Alahist D",
+   "generic": "Phenylephrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8163",
+   "region": "US"
+  },
+  {
+   "alias": "Sudafed PE",
+   "generic": "Phenylephrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8163",
+   "region": "US"
+  },
+  {
+   "alias": "Nasopen PE",
    "generic": "Phenylephrine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -2831,27 +2851,17 @@
    "region": "US"
   },
   {
-   "alias": "Wal-Dryl-D",
-   "generic": "Phenylephrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8163",
-   "region": "US"
-  },
-  {
-   "alias": "Immphentiv",
-   "generic": "Phenylephrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8163",
-   "region": "US"
-  },
-  {
    "alias": "Akovaz",
+   "generic": "Ephedrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3966",
+   "region": "US"
+  },
+  {
+   "alias": "Bronkaid",
    "generic": "Ephedrine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -2872,16 +2882,6 @@
   },
   {
    "alias": "Rezipres",
-   "generic": "Ephedrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3966",
-   "region": "US"
-  },
-  {
-   "alias": "Bronkaid",
    "generic": "Ephedrine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -2931,7 +2931,7 @@
    "region": "US"
   },
   {
-   "alias": "Epipen",
+   "alias": "Auvi-Q",
    "generic": "Epinephrine (Adrenaline)",
    "matched": true,
    "kind": "trade",
@@ -2941,7 +2941,7 @@
    "region": "US"
   },
   {
-   "alias": "Auvi-Q",
+   "alias": "Epipen",
    "generic": "Epinephrine (Adrenaline)",
    "matched": true,
    "kind": "trade",
@@ -2981,16 +2981,6 @@
    "region": "US"
   },
   {
-   "alias": "Flavalta",
-   "generic": "Epinephrine (Adrenaline)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3992",
-   "region": "US"
-  },
-  {
    "alias": "Zorcaine",
    "generic": "Epinephrine (Adrenaline)",
    "matched": true,
@@ -3001,7 +2991,7 @@
    "region": "US"
   },
   {
-   "alias": "Vivacaine",
+   "alias": "Flavalta",
    "generic": "Epinephrine (Adrenaline)",
    "matched": true,
    "kind": "trade",
@@ -3022,6 +3012,16 @@
   },
   {
    "alias": "Adrenalin",
+   "generic": "Epinephrine (Adrenaline)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3992",
+   "region": "US"
+  },
+  {
+   "alias": "Vivacaine",
    "generic": "Epinephrine (Adrenaline)",
    "matched": true,
    "kind": "trade",
@@ -3131,6 +3131,16 @@
    "region": "US"
   },
   {
+   "alias": "Ascomp",
+   "generic": "Aspirin (Acetylsalicylic acid)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1191",
+   "region": "US"
+  },
+  {
    "alias": "Saleto",
    "generic": "Aspirin (Acetylsalicylic acid)",
    "matched": true,
@@ -3142,26 +3152,6 @@
   },
   {
    "alias": "Anacin",
-   "generic": "Aspirin (Acetylsalicylic acid)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1191",
-   "region": "US"
-  },
-  {
-   "alias": "Ascomp",
-   "generic": "Aspirin (Acetylsalicylic acid)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1191",
-   "region": "US"
-  },
-  {
-   "alias": "Durlaza",
    "generic": "Aspirin (Acetylsalicylic acid)",
    "matched": true,
    "kind": "trade",
@@ -3191,37 +3181,7 @@
    "region": "US"
   },
   {
-   "alias": "Aspergum",
-   "generic": "Aspirin (Acetylsalicylic acid)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1191",
-   "region": "US"
-  },
-  {
-   "alias": "Aspi-Cor",
-   "generic": "Aspirin (Acetylsalicylic acid)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1191",
-   "region": "US"
-  },
-  {
-   "alias": "Norgesic",
-   "generic": "Aspirin (Acetylsalicylic acid)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1191",
-   "region": "US"
-  },
-  {
-   "alias": "Excedrin",
+   "alias": "Durlaza",
    "generic": "Aspirin (Acetylsalicylic acid)",
    "matched": true,
    "kind": "trade",
@@ -3241,7 +3201,27 @@
    "region": "US"
   },
   {
-   "alias": "Vazalore",
+   "alias": "Excedrin",
+   "generic": "Aspirin (Acetylsalicylic acid)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1191",
+   "region": "US"
+  },
+  {
+   "alias": "Vanquish",
+   "generic": "Aspirin (Acetylsalicylic acid)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1191",
+   "region": "US"
+  },
+  {
+   "alias": "Aspi-Cor",
    "generic": "Aspirin (Acetylsalicylic acid)",
    "matched": true,
    "kind": "trade",
@@ -3261,7 +3241,7 @@
    "region": "US"
   },
   {
-   "alias": "Bufferin",
+   "alias": "Norgesic",
    "generic": "Aspirin (Acetylsalicylic acid)",
    "matched": true,
    "kind": "trade",
@@ -3271,7 +3251,27 @@
    "region": "US"
   },
   {
-   "alias": "Vanquish",
+   "alias": "Aspergum",
+   "generic": "Aspirin (Acetylsalicylic acid)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1191",
+   "region": "US"
+  },
+  {
+   "alias": "Vazalore",
+   "generic": "Aspirin (Acetylsalicylic acid)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1191",
+   "region": "US"
+  },
+  {
+   "alias": "Bufferin",
    "generic": "Aspirin (Acetylsalicylic acid)",
    "matched": true,
    "kind": "trade",
@@ -3397,16 +3397,6 @@
    "region": "US"
   },
   {
-   "alias": "Obizur",
-   "generic": "Coagulation factor VIII",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4257",
-   "region": "US"
-  },
-  {
    "alias": "Advate",
    "generic": "Coagulation factor VIII",
    "matched": true,
@@ -3437,6 +3427,16 @@
    "region": "US"
   },
   {
+   "alias": "Obizur",
+   "generic": "Coagulation factor VIII",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4257",
+   "region": "US"
+  },
+  {
    "alias": "Afstyla",
    "generic": "Coagulation factor VIII",
    "matched": true,
@@ -3448,16 +3448,6 @@
   },
   {
    "alias": "Hemofil",
-   "generic": "Coagulation factor VIII",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4257",
-   "region": "US"
-  },
-  {
-   "alias": "Humate-P",
    "generic": "Coagulation factor VIII",
    "matched": true,
    "kind": "trade",
@@ -3487,6 +3477,16 @@
    "region": "US"
   },
   {
+   "alias": "Esperoct",
+   "generic": "Coagulation factor VIII",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4257",
+   "region": "US"
+  },
+  {
    "alias": "Kovaltry",
    "generic": "Coagulation factor VIII",
    "matched": true,
@@ -3497,7 +3497,7 @@
    "region": "US"
   },
   {
-   "alias": "Esperoct",
+   "alias": "Humate-P",
    "generic": "Coagulation factor VIII",
    "matched": true,
    "kind": "trade",
@@ -3535,6 +3535,16 @@
    "ref": "RxCUI 4249"
   },
   {
+   "alias": "Rixubis",
+   "generic": "Coagulation factor IX",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4249",
+   "region": "US"
+  },
+  {
    "alias": "BeneFIX",
    "generic": "Coagulation factor IX",
    "matched": true,
@@ -3546,16 +3556,6 @@
   },
   {
    "alias": "Rebinyn",
-   "generic": "Coagulation factor IX",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4249",
-   "region": "US"
-  },
-  {
-   "alias": "Rixubis",
    "generic": "Coagulation factor IX",
    "matched": true,
    "kind": "trade",
@@ -3653,7 +3653,7 @@
    "region": "US"
   },
   {
-   "alias": "Habitrol",
+   "alias": "Nicotrol",
    "generic": "Nicotinic acid",
    "matched": true,
    "kind": "trade",
@@ -3663,7 +3663,7 @@
    "region": "US"
   },
   {
-   "alias": "Nicotrol",
+   "alias": "Habitrol",
    "generic": "Nicotinic acid",
    "matched": true,
    "kind": "trade",
@@ -3763,7 +3763,7 @@
    "region": "US"
   },
   {
-   "alias": "Antara",
+   "alias": "Tricor",
    "generic": "Fenofibrate",
    "matched": true,
    "kind": "trade",
@@ -3773,7 +3773,7 @@
    "region": "US"
   },
   {
-   "alias": "Tricor",
+   "alias": "Antara",
    "generic": "Fenofibrate",
    "matched": true,
    "kind": "trade",
@@ -3793,7 +3793,7 @@
    "region": "US"
   },
   {
-   "alias": "Trilipix",
+   "alias": "Fibricor",
    "generic": "Fenofibrate",
    "matched": true,
    "kind": "trade",
@@ -3803,7 +3803,7 @@
    "region": "US"
   },
   {
-   "alias": "Fibricor",
+   "alias": "Trilipix",
    "generic": "Fenofibrate",
    "matched": true,
    "kind": "trade",
@@ -3881,16 +3881,6 @@
    "region": "US"
   },
   {
-   "alias": "Airsupra",
-   "generic": "Salbutamol sulfate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 435",
-   "region": "US"
-  },
-  {
    "alias": "Ventolin",
    "generic": "Salbutamol sulfate",
    "matched": true,
@@ -3901,7 +3891,7 @@
    "region": "US"
   },
   {
-   "alias": "Combivent",
+   "alias": "Airsupra",
    "generic": "Salbutamol sulfate",
    "matched": true,
    "kind": "trade",
@@ -3912,6 +3902,16 @@
   },
   {
    "alias": "Proventil",
+   "generic": "Salbutamol sulfate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 435",
+   "region": "US"
+  },
+  {
+   "alias": "Combivent",
    "generic": "Salbutamol sulfate",
    "matched": true,
    "kind": "trade",
@@ -3981,7 +3981,7 @@
    "region": "US"
   },
   {
-   "alias": "Ortikos",
+   "alias": "Tarpeyo",
    "generic": "Budesonide",
    "matched": true,
    "kind": "trade",
@@ -3991,7 +3991,7 @@
    "region": "US"
   },
   {
-   "alias": "Tarpeyo",
+   "alias": "Ortikos",
    "generic": "Budesonide",
    "matched": true,
    "kind": "trade",
@@ -4021,16 +4021,6 @@
    "region": "US"
   },
   {
-   "alias": "Airsupra",
-   "generic": "Budesonide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 19831",
-   "region": "US"
-  },
-  {
    "alias": "Entocort",
    "generic": "Budesonide",
    "matched": true,
@@ -4041,7 +4031,17 @@
    "region": "US"
   },
   {
-   "alias": "Rhinocort",
+   "alias": "Airsupra",
+   "generic": "Budesonide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 19831",
+   "region": "US"
+  },
+  {
+   "alias": "Pulmicort",
    "generic": "Budesonide",
    "matched": true,
    "kind": "trade",
@@ -4061,7 +4061,7 @@
    "region": "US"
   },
   {
-   "alias": "Pulmicort",
+   "alias": "Rhinocort",
    "generic": "Budesonide",
    "matched": true,
    "kind": "trade",
@@ -4091,27 +4091,7 @@
    "region": "US"
   },
   {
-   "alias": "Xhance",
-   "generic": "Fluticasone propionate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 41126",
-   "region": "US"
-  },
-  {
    "alias": "Wixela",
-   "generic": "Fluticasone propionate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 41126",
-   "region": "US"
-  },
-  {
-   "alias": "Advair",
    "generic": "Fluticasone propionate",
    "matched": true,
    "kind": "trade",
@@ -4131,7 +4111,17 @@
    "region": "US"
   },
   {
-   "alias": "Dymista",
+   "alias": "Xhance",
+   "generic": "Fluticasone propionate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 41126",
+   "region": "US"
+  },
+  {
+   "alias": "Advair",
    "generic": "Fluticasone propionate",
    "matched": true,
    "kind": "trade",
@@ -4161,7 +4151,7 @@
    "region": "US"
   },
   {
-   "alias": "Flovent",
+   "alias": "Dymista",
    "generic": "Fluticasone propionate",
    "matched": true,
    "kind": "trade",
@@ -4181,7 +4171,7 @@
    "region": "US"
   },
   {
-   "alias": "Armonair",
+   "alias": "Flovent",
    "generic": "Fluticasone propionate",
    "matched": true,
    "kind": "trade",
@@ -4192,6 +4182,16 @@
   },
   {
    "alias": "Cutivate",
+   "generic": "Fluticasone propionate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 41126",
+   "region": "US"
+  },
+  {
+   "alias": "Armonair",
    "generic": "Fluticasone propionate",
    "matched": true,
    "kind": "trade",
@@ -4231,7 +4231,7 @@
    "region": "US"
   },
   {
-   "alias": "M-End PE",
+   "alias": "Respa-BR",
    "generic": "Brompheniramine maleate",
    "matched": true,
    "kind": "trade",
@@ -4241,7 +4241,7 @@
    "region": "US"
   },
   {
-   "alias": "Respa-BR",
+   "alias": "M-End PE",
    "generic": "Brompheniramine maleate",
    "matched": true,
    "kind": "trade",
@@ -4261,7 +4261,7 @@
    "region": "US"
   },
   {
-   "alias": "Mar-cof BP",
+   "alias": "Brovex PBC",
    "generic": "Brompheniramine maleate",
    "matched": true,
    "kind": "trade",
@@ -4271,7 +4271,7 @@
    "region": "US"
   },
   {
-   "alias": "Brovex PBC",
+   "alias": "Mar-cof BP",
    "generic": "Brompheniramine maleate",
    "matched": true,
    "kind": "trade",
@@ -4351,7 +4351,7 @@
    "region": "US"
   },
   {
-   "alias": "Wal Zyr D",
+   "alias": "Aller-Tec",
    "generic": "Cetirizine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -4361,7 +4361,7 @@
    "region": "US"
   },
   {
-   "alias": "Aller-Tec",
+   "alias": "Wal Zyr D",
    "generic": "Cetirizine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -4391,7 +4391,7 @@
    "region": "US"
   },
   {
-   "alias": "Ventuss",
+   "alias": "Tuxarin",
    "generic": "Chlorpheniramine maleate (Chlorphenamine maleate)",
    "matched": true,
    "kind": "trade",
@@ -4401,7 +4401,7 @@
    "region": "US"
   },
   {
-   "alias": "Tuxarin",
+   "alias": "Ventuss",
    "generic": "Chlorpheniramine maleate (Chlorphenamine maleate)",
    "matched": true,
    "kind": "trade",
@@ -4431,7 +4431,7 @@
    "region": "US"
   },
   {
-   "alias": "Wal-finate",
+   "alias": "Clorrelief",
    "generic": "Chlorpheniramine maleate (Chlorphenamine maleate)",
    "matched": true,
    "kind": "trade",
@@ -4451,7 +4451,7 @@
    "region": "US"
   },
   {
-   "alias": "Clorrelief",
+   "alias": "Wal-finate",
    "generic": "Chlorpheniramine maleate (Chlorphenamine maleate)",
    "matched": true,
    "kind": "trade",
@@ -4521,7 +4521,7 @@
    "region": "US"
   },
   {
-   "alias": "Dormin",
+   "alias": "Compoz",
    "generic": "Diphenhydramine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -4531,7 +4531,7 @@
    "region": "US"
   },
   {
-   "alias": "Compoz",
+   "alias": "Dormin",
    "generic": "Diphenhydramine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -4551,27 +4551,17 @@
    "region": "US"
   },
   {
-   "alias": "Wal-Som",
-   "generic": "Diphenhydramine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3498",
-   "region": "US"
-  },
-  {
-   "alias": "Calagel",
-   "generic": "Diphenhydramine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3498",
-   "region": "US"
-  },
-  {
    "alias": "Twilite",
+   "generic": "Diphenhydramine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3498",
+   "region": "US"
+  },
+  {
+   "alias": "Wal-Som",
    "generic": "Diphenhydramine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -4591,6 +4581,16 @@
    "region": "US"
   },
   {
+   "alias": "Calagel",
+   "generic": "Diphenhydramine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3498",
+   "region": "US"
+  },
+  {
    "alias": "Zzzquil",
    "generic": "Diphenhydramine hydrochloride",
    "matched": true,
@@ -4601,7 +4601,7 @@
    "region": "US"
   },
   {
-   "alias": "Vanamine",
+   "alias": "Wal-Dryl",
    "generic": "Diphenhydramine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -4611,7 +4611,7 @@
    "region": "US"
   },
   {
-   "alias": "Siladryl",
+   "alias": "Benadryl",
    "generic": "Diphenhydramine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -4621,7 +4621,7 @@
    "region": "US"
   },
   {
-   "alias": "Vetadryl",
+   "alias": "Banophen",
    "generic": "Diphenhydramine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -4641,7 +4641,7 @@
    "region": "US"
   },
   {
-   "alias": "Wal-Dryl",
+   "alias": "Vanamine",
    "generic": "Diphenhydramine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -4681,16 +4681,6 @@
    "region": "US"
   },
   {
-   "alias": "Wal-itin",
-   "generic": "Loratadine",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 28889",
-   "region": "US"
-  },
-  {
    "alias": "Claritin",
    "generic": "Loratadine",
    "matched": true,
@@ -4701,7 +4691,7 @@
    "region": "US"
   },
   {
-   "alias": "Loradamed",
+   "alias": "Wal-itin",
    "generic": "Loratadine",
    "matched": true,
    "kind": "trade",
@@ -4712,6 +4702,16 @@
   },
   {
    "alias": "Alavert D",
+   "generic": "Loratadine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 28889",
+   "region": "US"
+  },
+  {
+   "alias": "Loradamed",
    "generic": "Loratadine",
    "matched": true,
    "kind": "trade",
@@ -4781,7 +4781,7 @@
    "region": "US"
   },
   {
-   "alias": "Auvelity",
+   "alias": "Nuedexta",
    "generic": "Dextromethorphan hydrobromide",
    "matched": true,
    "kind": "trade",
@@ -4791,7 +4791,7 @@
    "region": "US"
   },
   {
-   "alias": "Nuedexta",
+   "alias": "Auvelity",
    "generic": "Dextromethorphan hydrobromide",
    "matched": true,
    "kind": "trade",
@@ -4821,7 +4821,7 @@
    "region": "US"
   },
   {
-   "alias": "Zicam Cough",
+   "alias": "Creomulsion",
    "generic": "Dextromethorphan hydrobromide",
    "matched": true,
    "kind": "trade",
@@ -4831,7 +4831,7 @@
    "region": "US"
   },
   {
-   "alias": "Creomulsion",
+   "alias": "Zicam Cough",
    "generic": "Dextromethorphan hydrobromide",
    "matched": true,
    "kind": "trade",
@@ -4939,7 +4939,7 @@
    "region": "US"
   },
   {
-   "alias": "Mucinex",
+   "alias": "Robafen",
    "generic": "Glyceryl guaiacolate",
    "matched": true,
    "kind": "trade",
@@ -4949,7 +4949,7 @@
    "region": "US"
   },
   {
-   "alias": "Robafen",
+   "alias": "Mucinex",
    "generic": "Glyceryl guaiacolate",
    "matched": true,
    "kind": "trade",
@@ -4999,37 +4999,7 @@
    "region": "US"
   },
   {
-   "alias": "Allfen Jr",
-   "generic": "Glyceryl guaiacolate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5032",
-   "region": "US"
-  },
-  {
-   "alias": "Siltussin",
-   "generic": "Glyceryl guaiacolate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5032",
-   "region": "US"
-  },
-  {
    "alias": "Refenesen",
-   "generic": "Glyceryl guaiacolate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5032",
-   "region": "US"
-  },
-  {
-   "alias": "Allfen CX",
    "generic": "Glyceryl guaiacolate",
    "matched": true,
    "kind": "trade",
@@ -5049,6 +5019,16 @@
    "region": "US"
   },
   {
+   "alias": "Allfen Jr",
+   "generic": "Glyceryl guaiacolate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5032",
+   "region": "US"
+  },
+  {
    "alias": "Cough Out",
    "generic": "Glyceryl guaiacolate",
    "matched": true,
@@ -5059,7 +5039,27 @@
    "region": "US"
   },
   {
-   "alias": "Ambifed CD",
+   "alias": "Allfen CX",
+   "generic": "Glyceryl guaiacolate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5032",
+   "region": "US"
+  },
+  {
+   "alias": "Siltussin",
+   "generic": "Glyceryl guaiacolate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5032",
+   "region": "US"
+  },
+  {
+   "alias": "Lortuss EX",
    "generic": "Glyceryl guaiacolate",
    "matched": true,
    "kind": "trade",
@@ -5099,6 +5099,16 @@
    "region": "US"
   },
   {
+   "alias": "Wal-Act",
+   "generic": "Pseudoephedrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8896",
+   "region": "US"
+  },
+  {
    "alias": "Vi-Sudo",
    "generic": "Pseudoephedrine hydrochloride",
    "matched": true,
@@ -5119,17 +5129,7 @@
    "region": "US"
   },
   {
-   "alias": "Wal-Act",
-   "generic": "Pseudoephedrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8896",
-   "region": "US"
-  },
-  {
-   "alias": "Genaphed",
+   "alias": "Wal-Phed",
    "generic": "Pseudoephedrine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -5149,7 +5149,7 @@
    "region": "US"
   },
   {
-   "alias": "Wal-Phed",
+   "alias": "Genaphed",
    "generic": "Pseudoephedrine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -5189,7 +5189,7 @@
    "region": "US"
   },
   {
-   "alias": "Alavert D",
+   "alias": "Wal Zyr D",
    "generic": "Pseudoephedrine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -5199,7 +5199,17 @@
    "region": "US"
   },
   {
-   "alias": "A-Phedrin",
+   "alias": "Zephrex-D",
+   "generic": "Pseudoephedrine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8896",
+   "region": "US"
+  },
+  {
+   "alias": "Wal-Fex D",
    "generic": "Pseudoephedrine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -5210,16 +5220,6 @@
   },
   {
    "alias": "Biotussin",
-   "generic": "Pseudoephedrine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8896",
-   "region": "US"
-  },
-  {
-   "alias": "Wal Zyr D",
    "generic": "Pseudoephedrine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -5247,16 +5247,6 @@
    "region": "US"
   },
   {
-   "alias": "Esgic",
-   "generic": "Caffeine citrate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1886",
-   "region": "US"
-  },
-  {
    "alias": "Repan",
    "generic": "Caffeine citrate",
    "matched": true,
@@ -5267,7 +5257,17 @@
    "region": "US"
   },
   {
-   "alias": "Cafcit",
+   "alias": "Esgic",
+   "generic": "Caffeine citrate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1886",
+   "region": "US"
+  },
+  {
+   "alias": "Ascomp",
    "generic": "Caffeine citrate",
    "matched": true,
    "kind": "trade",
@@ -5278,6 +5278,26 @@
   },
   {
    "alias": "Trezix",
+   "generic": "Caffeine citrate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1886",
+   "region": "US"
+  },
+  {
+   "alias": "No Doz",
+   "generic": "Caffeine citrate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1886",
+   "region": "US"
+  },
+  {
+   "alias": "Cafcit",
    "generic": "Caffeine citrate",
    "matched": true,
    "kind": "trade",
@@ -5307,17 +5327,7 @@
    "region": "US"
   },
   {
-   "alias": "Ascomp",
-   "generic": "Caffeine citrate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1886",
-   "region": "US"
-  },
-  {
-   "alias": "No Doz",
+   "alias": "Exaprin",
    "generic": "Caffeine citrate",
    "matched": true,
    "kind": "trade",
@@ -5337,7 +5347,7 @@
    "region": "US"
   },
   {
-   "alias": "Vanatol",
+   "alias": "Capacet",
    "generic": "Caffeine citrate",
    "matched": true,
    "kind": "trade",
@@ -5357,17 +5367,7 @@
    "region": "US"
   },
   {
-   "alias": "Exaprin",
-   "generic": "Caffeine citrate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1886",
-   "region": "US"
-  },
-  {
-   "alias": "Capacet",
+   "alias": "Vanatol",
    "generic": "Caffeine citrate",
    "matched": true,
    "kind": "trade",
@@ -5417,7 +5417,7 @@
    "region": "US"
   },
   {
-   "alias": "Valtoco",
+   "alias": "Diastat",
    "generic": "Diazepam",
    "matched": true,
    "kind": "trade",
@@ -5427,7 +5427,7 @@
    "region": "US"
   },
   {
-   "alias": "Diastat",
+   "alias": "Valtoco",
    "generic": "Diazepam",
    "matched": true,
    "kind": "trade",
@@ -5813,17 +5813,7 @@
    "region": "US"
   },
   {
-   "alias": "Metadate",
-   "generic": "Methylphenidate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6901",
-   "region": "US"
-  },
-  {
-   "alias": "Concerta",
+   "alias": "Aptensio",
    "generic": "Methylphenidate",
    "matched": true,
    "kind": "trade",
@@ -5843,16 +5833,6 @@
    "region": "US"
   },
   {
-   "alias": "Cotempla",
-   "generic": "Methylphenidate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6901",
-   "region": "US"
-  },
-  {
    "alias": "Methylin",
    "generic": "Methylphenidate",
    "matched": true,
@@ -5863,7 +5843,7 @@
    "region": "US"
   },
   {
-   "alias": "Daytrana",
+   "alias": "Concerta",
    "generic": "Methylphenidate",
    "matched": true,
    "kind": "trade",
@@ -5873,7 +5853,27 @@
    "region": "US"
   },
   {
-   "alias": "Aptensio",
+   "alias": "Metadate",
+   "generic": "Methylphenidate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6901",
+   "region": "US"
+  },
+  {
+   "alias": "Cotempla",
+   "generic": "Methylphenidate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6901",
+   "region": "US"
+  },
+  {
+   "alias": "Daytrana",
    "generic": "Methylphenidate",
    "matched": true,
    "kind": "trade",
@@ -5903,16 +5903,6 @@
    "region": "US"
   },
   {
-   "alias": "Zyprexa",
-   "generic": "Olanzapine",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 61381",
-   "region": "US"
-  },
-  {
    "alias": "Lybalvi",
    "generic": "Olanzapine",
    "matched": true,
@@ -5933,7 +5923,17 @@
    "region": "US"
   },
   {
-   "alias": "Gravol",
+   "alias": "Zyprexa",
+   "generic": "Olanzapine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 61381",
+   "region": "US"
+  },
+  {
+   "alias": "Airmit",
    "generic": "Dimenhydrinate",
    "matched": true,
    "kind": "trade",
@@ -5943,7 +5943,7 @@
    "region": "US"
   },
   {
-   "alias": "Airmit",
+   "alias": "Gravol",
    "generic": "Dimenhydrinate",
    "matched": true,
    "kind": "trade",
@@ -6013,7 +6013,7 @@
    "region": "US"
   },
   {
-   "alias": "Duexis",
+   "alias": "Motrin",
    "generic": "Ibuprofen",
    "matched": true,
    "kind": "trade",
@@ -6023,7 +6023,7 @@
    "region": "US"
   },
   {
-   "alias": "Motrin",
+   "alias": "Duexis",
    "generic": "Ibuprofen",
    "matched": true,
    "kind": "trade",
@@ -6053,7 +6053,7 @@
    "region": "US"
   },
   {
-   "alias": "Caldolor",
+   "alias": "Addaprin",
    "generic": "Ibuprofen",
    "matched": true,
    "kind": "trade",
@@ -6063,7 +6063,7 @@
    "region": "US"
   },
   {
-   "alias": "Ibuprohm",
+   "alias": "Caldolor",
    "generic": "Ibuprofen",
    "matched": true,
    "kind": "trade",
@@ -6083,17 +6083,7 @@
    "region": "US"
   },
   {
-   "alias": "Addaprin",
-   "generic": "Ibuprofen",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5640",
-   "region": "US"
-  },
-  {
-   "alias": "Motrin PM",
+   "alias": "Ibuprohm",
    "generic": "Ibuprofen",
    "matched": true,
    "kind": "trade",
@@ -6104,6 +6094,16 @@
   },
   {
    "alias": "Reprexain",
+   "generic": "Ibuprofen",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5640",
+   "region": "US"
+  },
+  {
+   "alias": "Motrin PM",
    "generic": "Ibuprofen",
    "matched": true,
    "kind": "trade",
@@ -6133,7 +6133,7 @@
    "region": "US"
   },
   {
-   "alias": "Combogesic",
+   "alias": "Vicoprofen",
    "generic": "Ibuprofen",
    "matched": true,
    "kind": "trade",
@@ -6161,7 +6161,7 @@
    "region": "US"
   },
   {
-   "alias": "Ringl",
+   "alias": "Bupap",
    "generic": "Paracetamol (Acetaminophen)",
    "matched": true,
    "kind": "trade",
@@ -6181,7 +6181,7 @@
    "region": "US"
   },
   {
-   "alias": "Hycet",
+   "alias": "Esgic",
    "generic": "Paracetamol (Acetaminophen)",
    "matched": true,
    "kind": "trade",
@@ -6191,7 +6191,7 @@
    "region": "US"
   },
   {
-   "alias": "Bupap",
+   "alias": "Ringl",
    "generic": "Paracetamol (Acetaminophen)",
    "matched": true,
    "kind": "trade",
@@ -6221,17 +6221,7 @@
    "region": "US"
   },
   {
-   "alias": "Esgic",
-   "generic": "Paracetamol (Acetaminophen)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 161",
-   "region": "US"
-  },
-  {
-   "alias": "Tencon",
+   "alias": "Hycet",
    "generic": "Paracetamol (Acetaminophen)",
    "matched": true,
    "kind": "trade",
@@ -6251,7 +6241,7 @@
    "region": "US"
   },
   {
-   "alias": "Saleto",
+   "alias": "Anabar",
    "generic": "Paracetamol (Acetaminophen)",
    "matched": true,
    "kind": "trade",
@@ -6261,7 +6251,17 @@
    "region": "US"
   },
   {
-   "alias": "Anabar",
+   "alias": "Tencon",
+   "generic": "Paracetamol (Acetaminophen)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 161",
+   "region": "US"
+  },
+  {
+   "alias": "Saleto",
    "generic": "Paracetamol (Acetaminophen)",
    "matched": true,
    "kind": "trade",
@@ -6281,7 +6281,7 @@
    "region": "US"
   },
   {
-   "alias": "Backaid",
+   "alias": "Exaprin",
    "generic": "Paracetamol (Acetaminophen)",
    "matched": true,
    "kind": "trade",
@@ -6291,7 +6291,7 @@
    "region": "US"
   },
   {
-   "alias": "By Ache",
+   "alias": "Tylenol",
    "generic": "Paracetamol (Acetaminophen)",
    "matched": true,
    "kind": "trade",
@@ -6311,16 +6311,6 @@
    "region": "US"
   },
   {
-   "alias": "Ionsys",
-   "generic": "Fentanyl",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4337",
-   "region": "US"
-  },
-  {
    "alias": "Subsys",
    "generic": "Fentanyl",
    "matched": true,
@@ -6331,7 +6321,7 @@
    "region": "US"
   },
   {
-   "alias": "Abstral",
+   "alias": "Ionsys",
    "generic": "Fentanyl",
    "matched": true,
    "kind": "trade",
@@ -6342,6 +6332,16 @@
   },
   {
    "alias": "Fentora",
+   "generic": "Fentanyl",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4337",
+   "region": "US"
+  },
+  {
+   "alias": "Abstral",
    "generic": "Fentanyl",
    "matched": true,
    "kind": "trade",
@@ -6369,6 +6369,36 @@
    "region": "US"
   },
   {
+   "alias": "Brixadi",
+   "generic": "Buprenorphine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1819",
+   "region": "US"
+  },
+  {
+   "alias": "BuTrans",
+   "generic": "Buprenorphine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1819",
+   "region": "US"
+  },
+  {
+   "alias": "Belbuca",
+   "generic": "Buprenorphine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1819",
+   "region": "US"
+  },
+  {
    "alias": "Zorbium",
    "generic": "Buprenorphine hydrochloride",
    "matched": true,
@@ -6389,36 +6419,6 @@
    "region": "US"
   },
   {
-   "alias": "BuTrans",
-   "generic": "Buprenorphine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1819",
-   "region": "US"
-  },
-  {
-   "alias": "Brixadi",
-   "generic": "Buprenorphine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1819",
-   "region": "US"
-  },
-  {
-   "alias": "Belbuca",
-   "generic": "Buprenorphine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1819",
-   "region": "US"
-  },
-  {
    "alias": "Buprenex",
    "generic": "Buprenorphine hydrochloride",
    "matched": true,
@@ -6429,7 +6429,7 @@
    "region": "US"
   },
   {
-   "alias": "Simbadol",
+   "alias": "Suboxone",
    "generic": "Buprenorphine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -6439,7 +6439,7 @@
    "region": "US"
   },
   {
-   "alias": "Suboxone",
+   "alias": "Simbadol",
    "generic": "Buprenorphine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -6529,27 +6529,7 @@
    "region": "US"
   },
   {
-   "alias": "Mar-cof BP",
-   "generic": "Codeine phosphate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2670",
-   "region": "US"
-  },
-  {
-   "alias": "Ambifed CD",
-   "generic": "Codeine phosphate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2670",
-   "region": "US"
-  },
-  {
-   "alias": "Brovex PBC",
+   "alias": "Lortuss EX",
    "generic": "Codeine phosphate",
    "matched": true,
    "kind": "trade",
@@ -6569,7 +6549,7 @@
    "region": "US"
   },
   {
-   "alias": "Lortuss EX",
+   "alias": "Zodryl DEC",
    "generic": "Codeine phosphate",
    "matched": true,
    "kind": "trade",
@@ -6589,7 +6569,17 @@
    "region": "US"
   },
   {
-   "alias": "Zodryl DEC",
+   "alias": "Mar-cof BP",
+   "generic": "Codeine phosphate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2670",
+   "region": "US"
+  },
+  {
+   "alias": "Brovex PBC",
    "generic": "Codeine phosphate",
    "matched": true,
    "kind": "trade",
@@ -6609,7 +6599,17 @@
    "region": "US"
   },
   {
-   "alias": "Ninjacof XG",
+   "alias": "Ambifed CD",
+   "generic": "Codeine phosphate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2670",
+   "region": "US"
+  },
+  {
+   "alias": "Cheratussin",
    "generic": "Codeine phosphate",
    "matched": true,
    "kind": "trade",
@@ -6649,16 +6649,6 @@
    "region": "US"
   },
   {
-   "alias": "Mitigo",
-   "generic": "Morphine sulfate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 7052",
-   "region": "US"
-  },
-  {
    "alias": "Kadian",
    "generic": "Morphine sulfate",
    "matched": true,
@@ -6669,7 +6659,7 @@
    "region": "US"
   },
   {
-   "alias": "Infumorph",
+   "alias": "Mitigo",
    "generic": "Morphine sulfate",
    "matched": true,
    "kind": "trade",
@@ -6690,6 +6680,16 @@
   },
   {
    "alias": "Duramorph",
+   "generic": "Morphine sulfate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 7052",
+   "region": "US"
+  },
+  {
+   "alias": "Infumorph",
    "generic": "Morphine sulfate",
    "matched": true,
    "kind": "trade",
@@ -6759,7 +6759,7 @@
    "region": "US"
   },
   {
-   "alias": "Gabarone",
+   "alias": "Horizant",
    "generic": "Gabapentin",
    "matched": true,
    "kind": "trade",
@@ -6769,7 +6769,7 @@
    "region": "US"
   },
   {
-   "alias": "Horizant",
+   "alias": "Gabarone",
    "generic": "Gabapentin",
    "matched": true,
    "kind": "trade",
@@ -6849,7 +6849,7 @@
    "region": "US"
   },
   {
-   "alias": "Qudexy",
+   "alias": "Qsymia",
    "generic": "Topiramate",
    "matched": true,
    "kind": "trade",
@@ -6859,7 +6859,7 @@
    "region": "US"
   },
   {
-   "alias": "Qsymia",
+   "alias": "Qudexy",
    "generic": "Topiramate",
    "matched": true,
    "kind": "trade",
@@ -6879,7 +6879,7 @@
    "region": "US"
   },
   {
-   "alias": "Eprontia",
+   "alias": "Trokendi",
    "generic": "Topiramate",
    "matched": true,
    "kind": "trade",
@@ -6889,7 +6889,7 @@
    "region": "US"
   },
   {
-   "alias": "Trokendi",
+   "alias": "Eprontia",
    "generic": "Topiramate",
    "matched": true,
    "kind": "trade",
@@ -6947,16 +6947,6 @@
    "ref": "RxCUI 8183"
   },
   {
-   "alias": "Euthasol",
-   "generic": "Phenytoin base",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8183",
-   "region": "US"
-  },
-  {
    "alias": "Phenytek",
    "generic": "Phenytoin base",
    "matched": true,
@@ -6968,6 +6958,16 @@
   },
   {
    "alias": "Dilantin",
+   "generic": "Phenytoin base",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8183",
+   "region": "US"
+  },
+  {
+   "alias": "Euthasol",
    "generic": "Phenytoin base",
    "matched": true,
    "kind": "trade",
@@ -6987,16 +6987,6 @@
    "region": "US"
   },
   {
-   "alias": "Euthasol",
-   "generic": "Phenytoin sodium",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8183",
-   "region": "US"
-  },
-  {
    "alias": "Phenytek",
    "generic": "Phenytoin sodium",
    "matched": true,
@@ -7008,6 +6998,16 @@
   },
   {
    "alias": "Dilantin",
+   "generic": "Phenytoin sodium",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8183",
+   "region": "US"
+  },
+  {
+   "alias": "Euthasol",
    "generic": "Phenytoin sodium",
    "matched": true,
    "kind": "trade",
@@ -7037,7 +7037,7 @@
    "region": "US"
   },
   {
-   "alias": "Spritam",
+   "alias": "Elepsia",
    "generic": "Levetiracetam",
    "matched": true,
    "kind": "trade",
@@ -7047,7 +7047,7 @@
    "region": "US"
   },
   {
-   "alias": "Elepsia",
+   "alias": "Spritam",
    "generic": "Levetiracetam",
    "matched": true,
    "kind": "trade",
@@ -7167,16 +7167,6 @@
    "region": "US"
   },
   {
-   "alias": "Fleqsuvy",
-   "generic": "Baclofen",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1292",
-   "region": "US"
-  },
-  {
    "alias": "Lyvispah",
    "generic": "Baclofen",
    "matched": true,
@@ -7188,6 +7178,16 @@
   },
   {
    "alias": "Lioresal",
+   "generic": "Baclofen",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1292",
+   "region": "US"
+  },
+  {
+   "alias": "Fleqsuvy",
    "generic": "Baclofen",
    "matched": true,
    "kind": "trade",
@@ -7327,7 +7327,7 @@
    "region": "US"
   },
   {
-   "alias": "Mycinette Sore Throat Spray",
+   "alias": "Unguentine Maximum Strength",
    "generic": "Phenol (Phenyl Alcohol)",
    "matched": true,
    "kind": "trade",
@@ -7337,7 +7337,7 @@
    "region": "US"
   },
   {
-   "alias": "Unguentine Maximum Strength",
+   "alias": "Mycinette Sore Throat Spray",
    "generic": "Phenol (Phenyl Alcohol)",
    "matched": true,
    "kind": "trade",
@@ -7375,7 +7375,7 @@
    "region": "US"
   },
   {
-   "alias": "Xeomin",
+   "alias": "Letybo",
    "generic": "Botulinum A toxin",
    "matched": true,
    "kind": "trade",
@@ -7385,7 +7385,7 @@
    "region": "US"
   },
   {
-   "alias": "Letybo",
+   "alias": "Xeomin",
    "generic": "Botulinum A toxin",
    "matched": true,
    "kind": "trade",
@@ -7513,7 +7513,7 @@
    "region": "US"
   },
   {
-   "alias": "Duraclon",
+   "alias": "Qlonilik",
    "generic": "Clonidine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -7533,7 +7533,7 @@
    "region": "US"
   },
   {
-   "alias": "Qlonilik",
+   "alias": "Nexiclon",
    "generic": "Clonidine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -7543,7 +7543,7 @@
    "region": "US"
   },
   {
-   "alias": "Nexiclon",
+   "alias": "Duraclon",
    "generic": "Clonidine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -7583,7 +7583,7 @@
    "region": "US"
   },
   {
-   "alias": "Biomox",
+   "alias": "Trimox",
    "generic": "Amoxicillin trihydrate",
    "matched": true,
    "kind": "trade",
@@ -7593,7 +7593,7 @@
    "region": "US"
   },
   {
-   "alias": "Trimox",
+   "alias": "Biomox",
    "generic": "Amoxicillin trihydrate",
    "matched": true,
    "kind": "trade",
@@ -7643,16 +7643,6 @@
    "region": "US"
   },
   {
-   "alias": "Augmentin",
-   "generic": "Amoxicillin trihydrate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 723",
-   "region": "US"
-  },
-  {
    "alias": "Umbrellin",
    "generic": "Amoxicillin trihydrate",
    "matched": true,
@@ -7664,6 +7654,16 @@
   },
   {
    "alias": "Betacilin",
+   "generic": "Amoxicillin trihydrate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 723",
+   "region": "US"
+  },
+  {
+   "alias": "Augmentin",
    "generic": "Amoxicillin trihydrate",
    "matched": true,
    "kind": "trade",
@@ -8033,7 +8033,7 @@
    "region": "US"
   },
   {
-   "alias": "Adoxa",
+   "alias": "Okebo",
    "generic": "Doxycycline hyclate (Doxycycline hydrochloride)",
    "matched": true,
    "kind": "trade",
@@ -8053,7 +8053,7 @@
    "region": "US"
   },
   {
-   "alias": "Okebo",
+   "alias": "Adoxa",
    "generic": "Doxycycline hyclate (Doxycycline hydrochloride)",
    "matched": true,
    "kind": "trade",
@@ -8123,6 +8123,16 @@
    "region": "US"
   },
   {
+   "alias": "Acticlate",
+   "generic": "Doxycycline hyclate (Doxycycline hydrochloride)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3640",
+   "region": "US"
+  },
+  {
    "alias": "Mondoxyne",
    "generic": "Doxycycline hyclate (Doxycycline hydrochloride)",
    "matched": true,
@@ -8134,16 +8144,6 @@
   },
   {
    "alias": "Periostat",
-   "generic": "Doxycycline hyclate (Doxycycline hydrochloride)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3640",
-   "region": "US"
-  },
-  {
-   "alias": "Acticlate",
    "generic": "Doxycycline hyclate (Doxycycline hydrochloride)",
    "matched": true,
    "kind": "trade",
@@ -8203,7 +8203,7 @@
    "region": "US"
   },
   {
-   "alias": "Genone",
+   "alias": "Otomax",
    "generic": "Gentamicin sulfate",
    "matched": true,
    "kind": "trade",
@@ -8223,17 +8223,7 @@
    "region": "US"
   },
   {
-   "alias": "Otomax",
-   "generic": "Gentamicin sulfate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1596450",
-   "region": "US"
-  },
-  {
-   "alias": "Garasol",
+   "alias": "Genone",
    "generic": "Gentamicin sulfate",
    "matched": true,
    "kind": "trade",
@@ -8244,6 +8234,16 @@
   },
   {
    "alias": "Motazol",
+   "generic": "Gentamicin sulfate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1596450",
+   "region": "US"
+  },
+  {
+   "alias": "Garasol",
    "generic": "Gentamicin sulfate",
    "matched": true,
    "kind": "trade",
@@ -8273,7 +8273,7 @@
    "region": "US"
   },
   {
-   "alias": "Mometavet",
+   "alias": "Gentacalm",
    "generic": "Gentamicin sulfate",
    "matched": true,
    "kind": "trade",
@@ -8283,7 +8283,7 @@
    "region": "US"
   },
   {
-   "alias": "Gentacalm",
+   "alias": "Mometavet",
    "generic": "Gentamicin sulfate",
    "matched": true,
    "kind": "trade",
@@ -8391,16 +8391,6 @@
    "region": "US"
   },
   {
-   "alias": "Ciprodex",
-   "generic": "Ciprofloxacin hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2551",
-   "region": "US"
-  },
-  {
    "alias": "Cipro HC",
    "generic": "Ciprofloxacin hydrochloride",
    "matched": true,
@@ -8421,7 +8411,17 @@
    "region": "US"
   },
   {
-   "alias": "Likmez",
+   "alias": "Ciprodex",
+   "generic": "Ciprofloxacin hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2551",
+   "region": "US"
+  },
+  {
+   "alias": "Flagyl",
    "generic": "Metronidazole",
    "matched": true,
    "kind": "trade",
@@ -8441,17 +8441,7 @@
    "region": "US"
   },
   {
-   "alias": "Flagyl",
-   "generic": "Metronidazole",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6922",
-   "region": "US"
-  },
-  {
-   "alias": "Rosadan",
+   "alias": "Likmez",
    "generic": "Metronidazole",
    "matched": true,
    "kind": "trade",
@@ -8462,6 +8452,16 @@
   },
   {
    "alias": "Nuvessa",
+   "generic": "Metronidazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6922",
+   "region": "US"
+  },
+  {
+   "alias": "Rosadan",
    "generic": "Metronidazole",
    "matched": true,
    "kind": "trade",
@@ -8571,17 +8571,7 @@
    "region": "US"
   },
   {
-   "alias": "Cabtreo",
-   "generic": "Clindamycin",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2582",
-   "region": "US"
-  },
-  {
-   "alias": "Cleocin",
+   "alias": "Onexton",
    "generic": "Clindamycin",
    "matched": true,
    "kind": "trade",
@@ -8601,7 +8591,17 @@
    "region": "US"
   },
   {
-   "alias": "Onexton",
+   "alias": "Cabtreo",
+   "generic": "Clindamycin",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2582",
+   "region": "US"
+  },
+  {
+   "alias": "Cleocin",
    "generic": "Clindamycin",
    "matched": true,
    "kind": "trade",
@@ -8641,7 +8641,7 @@
    "region": "US"
   },
   {
-   "alias": "Clindamax",
+   "alias": "Cleocin-T",
    "generic": "Clindamycin",
    "matched": true,
    "kind": "trade",
@@ -8671,7 +8671,7 @@
    "region": "US"
   },
   {
-   "alias": "Clindesse",
+   "alias": "Clindamax",
    "generic": "Clindamycin",
    "matched": true,
    "kind": "trade",
@@ -8781,16 +8781,6 @@
    "region": "US"
   },
   {
-   "alias": "Bactrim",
-   "generic": "Trimethoprim",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 10829",
-   "region": "US"
-  },
-  {
    "alias": "Uniprim",
    "generic": "Trimethoprim",
    "matched": true,
@@ -8802,6 +8792,16 @@
   },
   {
    "alias": "Primsol",
+   "generic": "Trimethoprim",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 10829",
+   "region": "US"
+  },
+  {
+   "alias": "Bactrim",
    "generic": "Trimethoprim",
    "matched": true,
    "kind": "trade",
@@ -9023,7 +9023,7 @@
    "region": "US"
   },
   {
-   "alias": "Nystop",
+   "alias": "Nyamyc",
    "generic": "Nystatin",
    "matched": true,
    "kind": "trade",
@@ -9033,7 +9033,7 @@
    "region": "US"
   },
   {
-   "alias": "Nyamyc",
+   "alias": "Nystop",
    "generic": "Nystatin",
    "matched": true,
    "kind": "trade",
@@ -9091,7 +9091,7 @@
    "region": "US"
   },
   {
-   "alias": "Vitafol-One",
+   "alias": "ThyroShield",
    "generic": "Saturated solution of potassium iodide (SSKI)",
    "matched": true,
    "kind": "trade",
@@ -9101,7 +9101,7 @@
    "region": "US"
   },
   {
-   "alias": "ThyroShield",
+   "alias": "Vitafol-One",
    "generic": "Saturated solution of potassium iodide (SSKI)",
    "matched": true,
    "kind": "trade",
@@ -9199,7 +9199,7 @@
    "region": "US"
   },
   {
-   "alias": "Noxafil",
+   "alias": "Posatex",
    "generic": "Posaconazole",
    "matched": true,
    "kind": "trade",
@@ -9209,7 +9209,7 @@
    "region": "US"
   },
   {
-   "alias": "Posatex",
+   "alias": "Noxafil",
    "generic": "Posaconazole",
    "matched": true,
    "kind": "trade",
@@ -9257,16 +9257,6 @@
    "region": "US"
   },
   {
-   "alias": "Zovirax",
-   "generic": "Aciclovir (Acyclovir)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 281",
-   "region": "US"
-  },
-  {
    "alias": "Avaclyr",
    "generic": "Aciclovir (Acyclovir)",
    "matched": true,
@@ -9278,6 +9268,16 @@
   },
   {
    "alias": "Sitavig",
+   "generic": "Aciclovir (Acyclovir)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 281",
+   "region": "US"
+  },
+  {
+   "alias": "Zovirax",
    "generic": "Aciclovir (Acyclovir)",
    "matched": true,
    "kind": "trade",
@@ -9367,7 +9367,7 @@
    "region": "US"
   },
   {
-   "alias": "Cimduo",
+   "alias": "Dovato",
    "generic": "Lamivudine (3TC)",
    "matched": true,
    "kind": "trade",
@@ -9377,7 +9377,7 @@
    "region": "US"
   },
   {
-   "alias": "Dovato",
+   "alias": "Cimduo",
    "generic": "Lamivudine (3TC)",
    "matched": true,
    "kind": "trade",
@@ -9417,7 +9417,7 @@
    "region": "US"
   },
   {
-   "alias": "Trizivir",
+   "alias": "Combivir",
    "generic": "Lamivudine (3TC)",
    "matched": true,
    "kind": "trade",
@@ -9427,7 +9427,7 @@
    "region": "US"
   },
   {
-   "alias": "Combivir",
+   "alias": "Trizivir",
    "generic": "Lamivudine (3TC)",
    "matched": true,
    "kind": "trade",
@@ -9467,7 +9467,7 @@
    "region": "US"
   },
   {
-   "alias": "Cimduo",
+   "alias": "Viread",
    "generic": "Tenofovir disoproxil fumarate (TDF)",
    "matched": true,
    "kind": "trade",
@@ -9477,7 +9477,7 @@
    "region": "US"
   },
   {
-   "alias": "Viread",
+   "alias": "Cimduo",
    "generic": "Tenofovir disoproxil fumarate (TDF)",
    "matched": true,
    "kind": "trade",
@@ -9517,7 +9517,7 @@
    "region": "US"
   },
   {
-   "alias": "Complera",
+   "alias": "Stribild",
    "generic": "Tenofovir disoproxil fumarate (TDF)",
    "matched": true,
    "kind": "trade",
@@ -9527,7 +9527,7 @@
    "region": "US"
   },
   {
-   "alias": "Stribild",
+   "alias": "Complera",
    "generic": "Tenofovir disoproxil fumarate (TDF)",
    "matched": true,
    "kind": "trade",
@@ -9544,16 +9544,6 @@
    "lang": "en",
    "maker": "",
    "ref": "RxCUI 300195",
-   "region": "US"
-  },
-  {
-   "alias": "Trizivir",
-   "generic": "Zidovudine (AZT)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 11413",
    "region": "US"
   },
   {
@@ -9577,17 +9567,17 @@
    "region": "US"
   },
   {
-   "alias": "Juluca",
-   "generic": "Rilpivirine (RPV)",
+   "alias": "Trizivir",
+   "generic": "Zidovudine (AZT)",
    "matched": true,
    "kind": "trade",
    "lang": "en",
    "maker": "",
-   "ref": "RxCUI 1102270",
+   "ref": "RxCUI 11413",
    "region": "US"
   },
   {
-   "alias": "Edurant",
+   "alias": "Juluca",
    "generic": "Rilpivirine (RPV)",
    "matched": true,
    "kind": "trade",
@@ -9607,7 +9597,7 @@
    "region": "US"
   },
   {
-   "alias": "Complera",
+   "alias": "Edurant",
    "generic": "Rilpivirine (RPV)",
    "matched": true,
    "kind": "trade",
@@ -9617,13 +9607,13 @@
    "region": "US"
   },
   {
-   "alias": "Dovato",
-   "generic": "Dolutegravir (DTG)",
+   "alias": "Complera",
+   "generic": "Rilpivirine (RPV)",
    "matched": true,
    "kind": "trade",
    "lang": "en",
    "maker": "",
-   "ref": "RxCUI 1433868",
+   "ref": "RxCUI 1102270",
    "region": "US"
   },
   {
@@ -9637,7 +9627,7 @@
    "region": "US"
   },
   {
-   "alias": "Tivicay",
+   "alias": "Dovato",
    "generic": "Dolutegravir (DTG)",
    "matched": true,
    "kind": "trade",
@@ -9648,6 +9638,16 @@
   },
   {
    "alias": "Triumeq",
+   "generic": "Dolutegravir (DTG)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1433868",
+   "region": "US"
+  },
+  {
+   "alias": "Tivicay",
    "generic": "Dolutegravir (DTG)",
    "matched": true,
    "kind": "trade",
@@ -9757,7 +9757,7 @@
    "region": "US"
   },
   {
-   "alias": "Vemlidy",
+   "alias": "Genvoya",
    "generic": "Tenofovir alafenamide (TAF)",
    "matched": true,
    "kind": "trade",
@@ -9777,7 +9777,7 @@
    "region": "US"
   },
   {
-   "alias": "Genvoya",
+   "alias": "Vemlidy",
    "generic": "Tenofovir alafenamide (TAF)",
    "matched": true,
    "kind": "trade",
@@ -9827,7 +9827,7 @@
    "region": "US"
   },
   {
-   "alias": "Moderiba",
+   "alias": "Virazole",
    "generic": "Ribavirin",
    "matched": true,
    "kind": "trade",
@@ -9837,7 +9837,7 @@
    "region": "US"
   },
   {
-   "alias": "Virazole",
+   "alias": "Moderiba",
    "generic": "Ribavirin",
    "matched": true,
    "kind": "trade",
@@ -9967,16 +9967,6 @@
    "region": "US"
   },
   {
-   "alias": "Emverm",
-   "generic": "Mebendazole",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6672",
-   "region": "US"
-  },
-  {
    "alias": "Vermox",
    "generic": "Mebendazole",
    "matched": true,
@@ -9987,7 +9977,17 @@
    "region": "US"
   },
   {
-   "alias": "Droncit",
+   "alias": "Emverm",
+   "generic": "Mebendazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6672",
+   "region": "US"
+  },
+  {
+   "alias": "Drontal",
    "generic": "Praziquantel",
    "matched": true,
    "kind": "trade",
@@ -10007,7 +10007,7 @@
    "region": "US"
   },
   {
-   "alias": "Drontal",
+   "alias": "Droncit",
    "generic": "Praziquantel",
    "matched": true,
    "kind": "trade",
@@ -10018,6 +10018,16 @@
   },
   {
    "alias": "Iverhart",
+   "generic": "Praziquantel",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8628",
+   "region": "US"
+  },
+  {
+   "alias": "Virbantel",
    "generic": "Praziquantel",
    "matched": true,
    "kind": "trade",
@@ -10047,7 +10057,7 @@
    "region": "US"
   },
   {
-   "alias": "Virbantel",
+   "alias": "Quest Plus",
    "generic": "Praziquantel",
    "matched": true,
    "kind": "trade",
@@ -10058,16 +10068,6 @@
   },
   {
    "alias": "Biltricide",
-   "generic": "Praziquantel",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8628",
-   "region": "US"
-  },
-  {
-   "alias": "Quest Plus",
    "generic": "Praziquantel",
    "matched": true,
    "kind": "trade",
@@ -10097,7 +10097,7 @@
    "region": "US"
   },
   {
-   "alias": "NexGard Combo",
+   "alias": "Triple Wormer",
    "generic": "Praziquantel",
    "matched": true,
    "kind": "trade",
@@ -10107,7 +10107,7 @@
    "region": "US"
   },
   {
-   "alias": "Triple Wormer",
+   "alias": "NexGard Combo",
    "generic": "Praziquantel",
    "matched": true,
    "kind": "trade",
@@ -10137,16 +10137,6 @@
    "region": "US"
   },
   {
-   "alias": "Ivomec",
-   "generic": "Ivermectin",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6069",
-   "region": "US"
-  },
-  {
    "alias": "Sklice",
    "generic": "Ivermectin",
    "matched": true,
@@ -10157,7 +10147,7 @@
    "region": "US"
   },
   {
-   "alias": "Equimax",
+   "alias": "Ivomec",
    "generic": "Ivermectin",
    "matched": true,
    "kind": "trade",
@@ -10177,7 +10167,7 @@
    "region": "US"
   },
   {
-   "alias": "Vetrimec",
+   "alias": "Equimax",
    "generic": "Ivermectin",
    "matched": true,
    "kind": "trade",
@@ -10187,7 +10177,7 @@
    "region": "US"
   },
   {
-   "alias": "Bimectin",
+   "alias": "Vetrimec",
    "generic": "Ivermectin",
    "matched": true,
    "kind": "trade",
@@ -10207,7 +10197,7 @@
    "region": "US"
   },
   {
-   "alias": "Soolantra",
+   "alias": "Bimectin",
    "generic": "Ivermectin",
    "matched": true,
    "kind": "trade",
@@ -10227,7 +10217,7 @@
    "region": "US"
   },
   {
-   "alias": "Noromectin",
+   "alias": "Soolantra",
    "generic": "Ivermectin",
    "matched": true,
    "kind": "trade",
@@ -10257,6 +10247,16 @@
    "region": "US"
   },
   {
+   "alias": "Noromectin",
+   "generic": "Ivermectin",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6069",
+   "region": "US"
+  },
+  {
    "alias": "Zimecterin",
    "generic": "Ivermectin",
    "matched": true,
@@ -10277,7 +10277,7 @@
    "region": "US"
   },
   {
-   "alias": "Prazimectin",
+   "alias": "Ivomec Plus",
    "generic": "Ivermectin",
    "matched": true,
    "kind": "trade",
@@ -10307,6 +10307,16 @@
    "region": "US"
   },
   {
+   "alias": "Avagard",
+   "generic": "Chlorhexidine gluconate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2358",
+   "region": "US"
+  },
+  {
    "alias": "Malaseb",
    "generic": "Chlorhexidine gluconate",
    "matched": true,
@@ -10327,17 +10337,7 @@
    "region": "US"
   },
   {
-   "alias": "Avagard",
-   "generic": "Chlorhexidine gluconate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2358",
-   "region": "US"
-  },
-  {
-   "alias": "Otodine",
+   "alias": "Supreme",
    "generic": "Chlorhexidine gluconate",
    "matched": true,
    "kind": "trade",
@@ -10357,37 +10357,7 @@
    "region": "US"
   },
   {
-   "alias": "Supreme",
-   "generic": "Chlorhexidine gluconate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2358",
-   "region": "US"
-  },
-  {
-   "alias": "Dyna-Hex",
-   "generic": "Chlorhexidine gluconate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2358",
-   "region": "US"
-  },
-  {
-   "alias": "Betasept",
-   "generic": "Chlorhexidine gluconate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2358",
-   "region": "US"
-  },
-  {
-   "alias": "Soluprep",
+   "alias": "Otodine",
    "generic": "Chlorhexidine gluconate",
    "matched": true,
    "kind": "trade",
@@ -10407,6 +10377,36 @@
    "region": "US"
   },
   {
+   "alias": "Soluprep",
+   "generic": "Chlorhexidine gluconate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2358",
+   "region": "US"
+  },
+  {
+   "alias": "Betasept",
+   "generic": "Chlorhexidine gluconate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2358",
+   "region": "US"
+  },
+  {
+   "alias": "Dyna-Hex",
+   "generic": "Chlorhexidine gluconate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2358",
+   "region": "US"
+  },
+  {
    "alias": "PerioChip",
    "generic": "Chlorhexidine gluconate",
    "matched": true,
@@ -10417,7 +10417,7 @@
    "region": "US"
   },
   {
-   "alias": "Maxiclens",
+   "alias": "Periogard",
    "generic": "Chlorhexidine gluconate",
    "matched": true,
    "kind": "trade",
@@ -10427,7 +10427,7 @@
    "region": "US"
   },
   {
-   "alias": "Nolvadent",
+   "alias": "Suffusion",
    "generic": "Chlorhexidine gluconate",
    "matched": true,
    "kind": "trade",
@@ -10455,7 +10455,7 @@
    "region": "US"
   },
   {
-   "alias": "Blu-Kote",
+   "alias": "Pad Kote",
    "generic": "Gentian violet",
    "matched": true,
    "kind": "trade",
@@ -10465,7 +10465,7 @@
    "region": "US"
   },
   {
-   "alias": "Pad Kote",
+   "alias": "Blu-Kote",
    "generic": "Gentian violet",
    "matched": true,
    "kind": "trade",
@@ -10495,7 +10495,7 @@
    "region": "US"
   },
   {
-   "alias": "Pur-Oxy",
+   "alias": "Oxycide",
    "generic": "Hydrogen peroxide",
    "matched": true,
    "kind": "trade",
@@ -10515,17 +10515,7 @@
    "region": "US"
   },
   {
-   "alias": "Oxycide",
-   "generic": "Hydrogen peroxide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5499",
-   "region": "US"
-  },
-  {
-   "alias": "Periogel",
+   "alias": "Pur-Oxy",
    "generic": "Hydrogen peroxide",
    "matched": true,
    "kind": "trade",
@@ -10536,6 +10526,16 @@
   },
   {
    "alias": "Astri-UC",
+   "generic": "Hydrogen peroxide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5499",
+   "region": "US"
+  },
+  {
+   "alias": "Periogel",
    "generic": "Hydrogen peroxide",
    "matched": true,
    "kind": "trade",
@@ -10565,16 +10565,6 @@
    "region": "US"
   },
   {
-   "alias": "Perox-A-Mint",
-   "generic": "Hydrogen peroxide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5499",
-   "region": "US"
-  },
-  {
    "alias": "Peroxi-Fresh",
    "generic": "Hydrogen peroxide",
    "matched": true,
@@ -10585,7 +10575,7 @@
    "region": "US"
   },
   {
-   "alias": "Teat Dip-HP10",
+   "alias": "Perox-A-Mint",
    "generic": "Hydrogen peroxide",
    "matched": true,
    "kind": "trade",
@@ -10596,6 +10586,16 @@
   },
   {
    "alias": "Peroxy Shield",
+   "generic": "Hydrogen peroxide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5499",
+   "region": "US"
+  },
+  {
+   "alias": "Teat Dip-HP10",
    "generic": "Hydrogen peroxide",
    "matched": true,
    "kind": "trade",
@@ -10701,7 +10701,7 @@
    "region": "US"
   },
   {
-   "alias": "NovoLog",
+   "alias": "Merilog",
    "generic": "Insulin aspart",
    "matched": true,
    "kind": "trade",
@@ -10711,7 +10711,7 @@
    "region": "US"
   },
   {
-   "alias": "Merilog",
+   "alias": "NovoLog",
    "generic": "Insulin aspart",
    "matched": true,
    "kind": "trade",
@@ -10741,7 +10741,7 @@
    "region": "US"
   },
   {
-   "alias": "Admelog",
+   "alias": "Humalog",
    "generic": "Insulin lispro",
    "matched": true,
    "kind": "trade",
@@ -10751,7 +10751,7 @@
    "region": "US"
   },
   {
-   "alias": "Humalog",
+   "alias": "Admelog",
    "generic": "Insulin lispro",
    "matched": true,
    "kind": "trade",
@@ -10781,16 +10781,6 @@
    "region": "US"
   },
   {
-   "alias": "Lantus",
-   "generic": "Insulin glargine",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 274783",
-   "region": "US"
-  },
-  {
    "alias": "Toujeo",
    "generic": "Insulin glargine",
    "matched": true,
@@ -10801,7 +10791,7 @@
    "region": "US"
   },
   {
-   "alias": "Semglee",
+   "alias": "Lantus",
    "generic": "Insulin glargine",
    "matched": true,
    "kind": "trade",
@@ -10821,7 +10811,7 @@
    "region": "US"
   },
   {
-   "alias": "Basaglar",
+   "alias": "Semglee",
    "generic": "Insulin glargine",
    "matched": true,
    "kind": "trade",
@@ -10832,6 +10822,16 @@
   },
   {
    "alias": "Langlara",
+   "generic": "Insulin glargine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 274783",
+   "region": "US"
+  },
+  {
+   "alias": "Basaglar",
    "generic": "Insulin glargine",
    "matched": true,
    "kind": "trade",
@@ -10949,6 +10949,16 @@
    "region": "US"
   },
   {
+   "alias": "Zituvimet",
+   "generic": "Metformin hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6809",
+   "region": "US"
+  },
+  {
    "alias": "Invokamet",
    "generic": "Metformin hydrochloride",
    "matched": true,
@@ -10959,7 +10969,7 @@
    "region": "US"
   },
   {
-   "alias": "Zituvimet",
+   "alias": "Segluromet",
    "generic": "Metformin hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -10980,16 +10990,6 @@
   },
   {
    "alias": "Glucophage",
-   "generic": "Metformin hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6809",
-   "region": "US"
-  },
-  {
-   "alias": "Segluromet",
    "generic": "Metformin hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -11079,16 +11079,6 @@
    "region": "US"
   },
   {
-   "alias": "Levo-T",
-   "generic": "Levothyroxine sodium (L-thyroxine sodium)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 10582",
-   "region": "US"
-  },
-  {
    "alias": "Ermeza",
    "generic": "Levothyroxine sodium (L-thyroxine sodium)",
    "matched": true,
@@ -11099,7 +11089,7 @@
    "region": "US"
   },
   {
-   "alias": "Levoxyl",
+   "alias": "Levo-T",
    "generic": "Levothyroxine sodium (L-thyroxine sodium)",
    "matched": true,
    "kind": "trade",
@@ -11109,7 +11099,7 @@
    "region": "US"
   },
   {
-   "alias": "Euthyrox",
+   "alias": "Levoxyl",
    "generic": "Levothyroxine sodium (L-thyroxine sodium)",
    "matched": true,
    "kind": "trade",
@@ -11139,6 +11129,16 @@
    "region": "US"
   },
   {
+   "alias": "Euthyrox",
+   "generic": "Levothyroxine sodium (L-thyroxine sodium)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 10582",
+   "region": "US"
+  },
+  {
    "alias": "ThyroKare",
    "generic": "Levothyroxine sodium (L-thyroxine sodium)",
    "matched": true,
@@ -11159,7 +11159,7 @@
    "region": "US"
   },
   {
-   "alias": "Unithroid",
+   "alias": "Thyrocryn",
    "generic": "Levothyroxine sodium (L-thyroxine sodium)",
    "matched": true,
    "kind": "trade",
@@ -11169,7 +11169,7 @@
    "region": "US"
   },
   {
-   "alias": "Thyrocryn",
+   "alias": "Unithroid",
    "generic": "Levothyroxine sodium (L-thyroxine sodium)",
    "matched": true,
    "kind": "trade",
@@ -11257,16 +11257,6 @@
    "region": "US"
   },
   {
-   "alias": "Dexlyt",
-   "generic": "Dexamethasone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3264",
-   "region": "US"
-  },
-  {
    "alias": "Dexium",
    "generic": "Dexamethasone",
    "matched": true,
@@ -11277,7 +11267,7 @@
    "region": "US"
   },
   {
-   "alias": "Hemady",
+   "alias": "Dexycu",
    "generic": "Dexamethasone",
    "matched": true,
    "kind": "trade",
@@ -11287,7 +11277,17 @@
    "region": "US"
   },
   {
-   "alias": "Dexycu",
+   "alias": "Dexlyt",
+   "generic": "Dexamethasone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3264",
+   "region": "US"
+  },
+  {
+   "alias": "Hemady",
    "generic": "Dexamethasone",
    "matched": true,
    "kind": "trade",
@@ -11317,57 +11317,7 @@
    "region": "US"
   },
   {
-   "alias": "Ciprodex",
-   "generic": "Dexamethasone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3264",
-   "region": "US"
-  },
-  {
-   "alias": "Dextenza",
-   "generic": "Dexamethasone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3264",
-   "region": "US"
-  },
-  {
    "alias": "Dexasone",
-   "generic": "Dexamethasone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3264",
-   "region": "US"
-  },
-  {
-   "alias": "Poly-Dex",
-   "generic": "Dexamethasone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3264",
-   "region": "US"
-  },
-  {
-   "alias": "Tobradex",
-   "generic": "Dexamethasone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3264",
-   "region": "US"
-  },
-  {
-   "alias": "Maxitrol",
    "generic": "Dexamethasone",
    "matched": true,
    "kind": "trade",
@@ -11387,6 +11337,56 @@
    "region": "US"
   },
   {
+   "alias": "Dextenza",
+   "generic": "Dexamethasone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3264",
+   "region": "US"
+  },
+  {
+   "alias": "Maxitrol",
+   "generic": "Dexamethasone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3264",
+   "region": "US"
+  },
+  {
+   "alias": "Ciprodex",
+   "generic": "Dexamethasone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3264",
+   "region": "US"
+  },
+  {
+   "alias": "Tobradex",
+   "generic": "Dexamethasone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3264",
+   "region": "US"
+  },
+  {
+   "alias": "Poly-Dex",
+   "generic": "Dexamethasone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3264",
+   "region": "US"
+  },
+  {
    "alias": "Tresaderm",
    "generic": "Dexamethasone",
    "matched": true,
@@ -11397,77 +11397,7 @@
    "region": "US"
   },
   {
-   "alias": "Cortef",
-   "generic": "Hydrocortisone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5492",
-   "region": "US"
-  },
-  {
-   "alias": "Xerese",
-   "generic": "Hydrocortisone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5492",
-   "region": "US"
-  },
-  {
-   "alias": "Locoid",
-   "generic": "Hydrocortisone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5492",
-   "region": "US"
-  },
-  {
-   "alias": "Evesse",
-   "generic": "Hydrocortisone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5492",
-   "region": "US"
-  },
-  {
    "alias": "Hemril",
-   "generic": "Hydrocortisone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5492",
-   "region": "US"
-  },
-  {
-   "alias": "Vytone",
-   "generic": "Hydrocortisone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5492",
-   "region": "US"
-  },
-  {
-   "alias": "Nucort",
-   "generic": "Hydrocortisone",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 5492",
-   "region": "US"
-  },
-  {
-   "alias": "Pandel",
    "generic": "Hydrocortisone",
    "matched": true,
    "kind": "trade",
@@ -11487,7 +11417,7 @@
    "region": "US"
   },
   {
-   "alias": "Alkindi",
+   "alias": "Pandel",
    "generic": "Hydrocortisone",
    "matched": true,
    "kind": "trade",
@@ -11497,7 +11427,7 @@
    "region": "US"
   },
   {
-   "alias": "Beta-HC",
+   "alias": "Cortef",
    "generic": "Hydrocortisone",
    "matched": true,
    "kind": "trade",
@@ -11507,7 +11437,7 @@
    "region": "US"
   },
   {
-   "alias": "Cortaid",
+   "alias": "Vytone",
    "generic": "Hydrocortisone",
    "matched": true,
    "kind": "trade",
@@ -11517,7 +11447,7 @@
    "region": "US"
   },
   {
-   "alias": "Ana-Lex",
+   "alias": "Evesse",
    "generic": "Hydrocortisone",
    "matched": true,
    "kind": "trade",
@@ -11527,7 +11457,27 @@
    "region": "US"
   },
   {
-   "alias": "Kera-HC",
+   "alias": "Nucort",
+   "generic": "Hydrocortisone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5492",
+   "region": "US"
+  },
+  {
+   "alias": "Locoid",
+   "generic": "Hydrocortisone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5492",
+   "region": "US"
+  },
+  {
+   "alias": "Xerese",
    "generic": "Hydrocortisone",
    "matched": true,
    "kind": "trade",
@@ -11547,13 +11497,53 @@
    "region": "US"
   },
   {
-   "alias": "Orapred",
-   "generic": "Prednisolone",
+   "alias": "Alkindi",
+   "generic": "Hydrocortisone",
    "matched": true,
    "kind": "trade",
    "lang": "en",
    "maker": "",
-   "ref": "RxCUI 8638",
+   "ref": "RxCUI 5492",
+   "region": "US"
+  },
+  {
+   "alias": "Kera-HC",
+   "generic": "Hydrocortisone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5492",
+   "region": "US"
+  },
+  {
+   "alias": "Ana-Lex",
+   "generic": "Hydrocortisone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5492",
+   "region": "US"
+  },
+  {
+   "alias": "Cortaid",
+   "generic": "Hydrocortisone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5492",
+   "region": "US"
+  },
+  {
+   "alias": "Beta-HC",
+   "generic": "Hydrocortisone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 5492",
    "region": "US"
   },
   {
@@ -11567,7 +11557,7 @@
    "region": "US"
   },
   {
-   "alias": "Veripred",
+   "alias": "Orapred",
    "generic": "Prednisolone",
    "matched": true,
    "kind": "trade",
@@ -11577,7 +11567,7 @@
    "region": "US"
   },
   {
-   "alias": "Pred Mild",
+   "alias": "Veripred",
    "generic": "Prednisolone",
    "matched": true,
    "kind": "trade",
@@ -11607,6 +11597,16 @@
    "region": "US"
   },
   {
+   "alias": "Pred Mild",
+   "generic": "Prednisolone",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8638",
+   "region": "US"
+  },
+  {
    "alias": "MILLIPRED",
    "generic": "Prednisolone",
    "matched": true,
@@ -11627,7 +11627,7 @@
    "region": "US"
   },
   {
-   "alias": "Prednistab",
+   "alias": "Blephamide",
    "generic": "Prednisolone",
    "matched": true,
    "kind": "trade",
@@ -11647,7 +11647,7 @@
    "region": "US"
   },
   {
-   "alias": "Blephamide",
+   "alias": "Prednistab",
    "generic": "Prednisolone",
    "matched": true,
    "kind": "trade",
@@ -11677,7 +11677,7 @@
    "region": "US"
   },
   {
-   "alias": "Solu-Medrol",
+   "alias": "Depo-Medrol",
    "generic": "Methylprednisolone",
    "matched": true,
    "kind": "trade",
@@ -11687,7 +11687,7 @@
    "region": "US"
   },
   {
-   "alias": "Depo-Medrol",
+   "alias": "Solu-Medrol",
    "generic": "Methylprednisolone",
    "matched": true,
    "kind": "trade",
@@ -11707,7 +11707,7 @@
    "region": "US"
   },
   {
-   "alias": "Genesis",
+   "alias": "Oralone",
    "generic": "Triamcinolone acetonide",
    "matched": true,
    "kind": "trade",
@@ -11727,7 +11727,7 @@
    "region": "US"
   },
   {
-   "alias": "Kourzeq",
+   "alias": "Genesis",
    "generic": "Triamcinolone acetonide",
    "matched": true,
    "kind": "trade",
@@ -11757,7 +11757,7 @@
    "region": "US"
   },
   {
-   "alias": "Oralone",
+   "alias": "Kourzeq",
    "generic": "Triamcinolone acetonide",
    "matched": true,
    "kind": "trade",
@@ -11787,7 +11787,7 @@
    "region": "US"
   },
   {
-   "alias": "Triesence",
+   "alias": "AllerNaze",
    "generic": "Triamcinolone acetonide",
    "matched": true,
    "kind": "trade",
@@ -11797,7 +11797,7 @@
    "region": "US"
   },
   {
-   "alias": "AllerNaze",
+   "alias": "Triesence",
    "generic": "Triamcinolone acetonide",
    "matched": true,
    "kind": "trade",
@@ -11875,7 +11875,7 @@
    "region": "US"
   },
   {
-   "alias": "Estrace",
+   "alias": "Divigel",
    "generic": "Estradiol (17β-estradiol)",
    "matched": true,
    "kind": "trade",
@@ -11885,17 +11885,7 @@
    "region": "US"
   },
   {
-   "alias": "Femring",
-   "generic": "Estradiol (17β-estradiol)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4083",
-   "region": "US"
-  },
-  {
-   "alias": "Yuvafem",
+   "alias": "Synovex",
    "generic": "Estradiol (17β-estradiol)",
    "matched": true,
    "kind": "trade",
@@ -11915,16 +11905,6 @@
    "region": "US"
   },
   {
-   "alias": "Vagifem",
-   "generic": "Estradiol (17β-estradiol)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4083",
-   "region": "US"
-  },
-  {
    "alias": "Vivelle",
    "generic": "Estradiol (17β-estradiol)",
    "matched": true,
@@ -11935,7 +11915,7 @@
    "region": "US"
   },
   {
-   "alias": "Imvexxy",
+   "alias": "Estring",
    "generic": "Estradiol (17β-estradiol)",
    "matched": true,
    "kind": "trade",
@@ -11945,7 +11925,7 @@
    "region": "US"
   },
   {
-   "alias": "Divigel",
+   "alias": "Vagifem",
    "generic": "Estradiol (17β-estradiol)",
    "matched": true,
    "kind": "trade",
@@ -11955,7 +11935,7 @@
    "region": "US"
   },
   {
-   "alias": "Revalor",
+   "alias": "Estrace",
    "generic": "Estradiol (17β-estradiol)",
    "matched": true,
    "kind": "trade",
@@ -11975,7 +11955,7 @@
    "region": "US"
   },
   {
-   "alias": "Evamist",
+   "alias": "Femring",
    "generic": "Estradiol (17β-estradiol)",
    "matched": true,
    "kind": "trade",
@@ -11985,7 +11965,27 @@
    "region": "US"
   },
   {
-   "alias": "Estring",
+   "alias": "Revalor",
+   "generic": "Estradiol (17β-estradiol)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4083",
+   "region": "US"
+  },
+  {
+   "alias": "Imvexxy",
+   "generic": "Estradiol (17β-estradiol)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4083",
+   "region": "US"
+  },
+  {
+   "alias": "Evamist",
    "generic": "Estradiol (17β-estradiol)",
    "matched": true,
    "kind": "trade",
@@ -12077,16 +12077,6 @@
    "region": "US"
   },
   {
-   "alias": "Zomacton",
-   "generic": "Somatropin",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 61148",
-   "region": "US"
-  },
-  {
    "alias": "Nutropin",
    "generic": "Somatropin",
    "matched": true,
@@ -12097,7 +12087,7 @@
    "region": "US"
   },
   {
-   "alias": "Zorbtive",
+   "alias": "Zomacton",
    "generic": "Somatropin",
    "matched": true,
    "kind": "trade",
@@ -12108,6 +12098,16 @@
   },
   {
    "alias": "Serostim",
+   "generic": "Somatropin",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 61148",
+   "region": "US"
+  },
+  {
+   "alias": "Zorbtive",
    "generic": "Somatropin",
    "matched": true,
    "kind": "trade",
@@ -12177,6 +12177,16 @@
    "region": "US"
   },
   {
+   "alias": "Noctiva",
+   "generic": "Desmopressin acetate (DDAVP)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3251",
+   "region": "US"
+  },
+  {
    "alias": "Stimate",
    "generic": "Desmopressin acetate (DDAVP)",
    "matched": true,
@@ -12188,16 +12198,6 @@
   },
   {
    "alias": "Desmoda",
-   "generic": "Desmopressin acetate (DDAVP)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3251",
-   "region": "US"
-  },
-  {
-   "alias": "Noctiva",
    "generic": "Desmopressin acetate (DDAVP)",
    "matched": true,
    "kind": "trade",
@@ -12265,7 +12265,7 @@
    "region": "US"
   },
   {
-   "alias": "Parlodel",
+   "alias": "Cycloset",
    "generic": "Bromocriptine mesilate",
    "matched": true,
    "kind": "trade",
@@ -12275,7 +12275,7 @@
    "region": "US"
   },
   {
-   "alias": "Cycloset",
+   "alias": "Parlodel",
    "generic": "Bromocriptine mesilate",
    "matched": true,
    "kind": "trade",
@@ -12303,7 +12303,7 @@
    "region": "US"
   },
   {
-   "alias": "Camcevi",
+   "alias": "Eligard",
    "generic": "Leuprorelin acetate",
    "matched": true,
    "kind": "trade",
@@ -12313,7 +12313,7 @@
    "region": "US"
   },
   {
-   "alias": "Eligard",
+   "alias": "Camcevi",
    "generic": "Leuprorelin acetate",
    "matched": true,
    "kind": "trade",
@@ -12393,7 +12393,7 @@
    "region": "US"
   },
   {
-   "alias": "Ketodan",
+   "alias": "Xolegel",
    "generic": "Ketoconazole",
    "matched": true,
    "kind": "trade",
@@ -12413,7 +12413,7 @@
    "region": "US"
   },
   {
-   "alias": "Xolegel",
+   "alias": "Ketodan",
    "generic": "Ketoconazole",
    "matched": true,
    "kind": "trade",
@@ -12424,26 +12424,6 @@
   },
   {
    "alias": "Recorlev",
-   "generic": "Ketoconazole",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6135",
-   "region": "US"
-  },
-  {
-   "alias": "Malacetic",
-   "generic": "Ketoconazole",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6135",
-   "region": "US"
-  },
-  {
-   "alias": "Mal-A-Ket",
    "generic": "Ketoconazole",
    "matched": true,
    "kind": "trade",
@@ -12464,6 +12444,26 @@
   },
   {
    "alias": "Ketochlor",
+   "generic": "Ketoconazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6135",
+   "region": "US"
+  },
+  {
+   "alias": "Malacetic",
+   "generic": "Ketoconazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6135",
+   "region": "US"
+  },
+  {
+   "alias": "Mal-A-Ket",
    "generic": "Ketoconazole",
    "matched": true,
    "kind": "trade",
@@ -12541,7 +12541,7 @@
    "region": "US"
   },
   {
-   "alias": "Muse",
+   "alias": "Edex",
    "generic": "Alprostadil",
    "matched": true,
    "kind": "trade",
@@ -12551,7 +12551,7 @@
    "region": "US"
   },
   {
-   "alias": "Edex",
+   "alias": "Muse",
    "generic": "Alprostadil",
    "matched": true,
    "kind": "trade",
@@ -12639,7 +12639,7 @@
    "region": "US"
   },
   {
-   "alias": "Jock-Eze",
+   "alias": "Lotrimin",
    "generic": "Clotrimazole",
    "matched": true,
    "kind": "trade",
@@ -12649,7 +12649,7 @@
    "region": "US"
   },
   {
-   "alias": "Dermatin",
+   "alias": "Jock-Eze",
    "generic": "Clotrimazole",
    "matched": true,
    "kind": "trade",
@@ -12669,27 +12669,7 @@
    "region": "US"
   },
   {
-   "alias": "Lotrimin",
-   "generic": "Clotrimazole",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2623",
-   "region": "US"
-  },
-  {
-   "alias": "Fungistat",
-   "generic": "Clotrimazole",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2623",
-   "region": "US"
-  },
-  {
-   "alias": "Trimazole",
+   "alias": "Dermatin",
    "generic": "Clotrimazole",
    "matched": true,
    "kind": "trade",
@@ -12709,7 +12689,27 @@
    "region": "US"
   },
   {
+   "alias": "Fungistat",
+   "generic": "Clotrimazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2623",
+   "region": "US"
+  },
+  {
    "alias": "Mometavet",
+   "generic": "Clotrimazole",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2623",
+   "region": "US"
+  },
+  {
+   "alias": "Trimazole",
    "generic": "Clotrimazole",
    "matched": true,
    "kind": "trade",
@@ -12769,7 +12769,7 @@
    "region": "US"
   },
   {
-   "alias": "NuvaRing",
+   "alias": "Haloette",
    "generic": "Etonogestrel",
    "matched": true,
    "kind": "trade",
@@ -12779,7 +12779,7 @@
    "region": "US"
   },
   {
-   "alias": "Haloette",
+   "alias": "NuvaRing",
    "generic": "Etonogestrel",
    "matched": true,
    "kind": "trade",
@@ -12809,7 +12809,7 @@
    "region": "US"
   },
   {
-   "alias": "Curae",
+   "alias": "React",
    "generic": "Levonorgestrel",
    "matched": true,
    "kind": "trade",
@@ -12829,7 +12829,7 @@
    "region": "US"
   },
   {
-   "alias": "E-Con",
+   "alias": "Curae",
    "generic": "Levonorgestrel",
    "matched": true,
    "kind": "trade",
@@ -12849,7 +12849,27 @@
    "region": "US"
   },
   {
-   "alias": "React",
+   "alias": "E-Con",
+   "generic": "Levonorgestrel",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6373",
+   "region": "US"
+  },
+  {
+   "alias": "Mirena",
+   "generic": "Levonorgestrel",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6373",
+   "region": "US"
+  },
+  {
+   "alias": "Aftera",
    "generic": "Levonorgestrel",
    "matched": true,
    "kind": "trade",
@@ -12879,17 +12899,7 @@
    "region": "US"
   },
   {
-   "alias": "Aftera",
-   "generic": "Levonorgestrel",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6373",
-   "region": "US"
-  },
-  {
-   "alias": "Mirena",
+   "alias": "Restart",
    "generic": "Levonorgestrel",
    "matched": true,
    "kind": "trade",
@@ -12919,6 +12929,16 @@
    "region": "US"
   },
   {
+   "alias": "Liletta",
+   "generic": "Levonorgestrel",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6373",
+   "region": "US"
+  },
+  {
    "alias": "New Day",
    "generic": "Levonorgestrel",
    "matched": true,
@@ -12930,26 +12950,6 @@
   },
   {
    "alias": "Kyleena",
-   "generic": "Levonorgestrel",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6373",
-   "region": "US"
-  },
-  {
-   "alias": "Liletta",
-   "generic": "Levonorgestrel",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6373",
-   "region": "US"
-  },
-  {
-   "alias": "Restart",
    "generic": "Levonorgestrel",
    "matched": true,
    "kind": "trade",
@@ -13179,7 +13179,7 @@
    "region": "US"
   },
   {
-   "alias": "Bendeka",
+   "alias": "Treanda",
    "generic": "Bendamustine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -13189,7 +13189,7 @@
    "region": "US"
   },
   {
-   "alias": "Treanda",
+   "alias": "Bendeka",
    "generic": "Bendamustine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -13279,7 +13279,7 @@
    "region": "US"
   },
   {
-   "alias": "Jelmyto",
+   "alias": "Zusduri",
    "generic": "Mitomycin",
    "matched": true,
    "kind": "trade",
@@ -13289,7 +13289,7 @@
    "region": "US"
   },
   {
-   "alias": "Zusduri",
+   "alias": "Jelmyto",
    "generic": "Mitomycin",
    "matched": true,
    "kind": "trade",
@@ -13389,7 +13389,7 @@
    "region": "US"
   },
   {
-   "alias": "Inlexzo",
+   "alias": "Avgemsi",
    "generic": "Gemcitabine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -13409,7 +13409,7 @@
    "region": "US"
   },
   {
-   "alias": "Avgemsi",
+   "alias": "Inlexzo",
    "generic": "Gemcitabine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -13449,6 +13449,16 @@
    "region": "US"
   },
   {
+   "alias": "Trexall",
+   "generic": "Methotrexate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6851",
+   "region": "US"
+  },
+  {
    "alias": "Otrexup",
    "generic": "Methotrexate",
    "matched": true,
@@ -13460,16 +13470,6 @@
   },
   {
    "alias": "Jylamvo",
-   "generic": "Methotrexate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6851",
-   "region": "US"
-  },
-  {
-   "alias": "Trexall",
    "generic": "Methotrexate",
    "matched": true,
    "kind": "trade",
@@ -13775,7 +13775,7 @@
    "region": "US"
   },
   {
-   "alias": "Renova",
+   "alias": "Veltin",
    "generic": "Tretinoin (all-trans-Retinoic acid)",
    "matched": true,
    "kind": "trade",
@@ -13785,7 +13785,7 @@
    "region": "US"
   },
   {
-   "alias": "Veltin",
+   "alias": "Renova",
    "generic": "Tretinoin (all-trans-Retinoic acid)",
    "matched": true,
    "kind": "trade",
@@ -13915,7 +13915,7 @@
    "region": "US"
   },
   {
-   "alias": "Zenatane",
+   "alias": "Accutane",
    "generic": "Isotretinoin (13-cis Retinoic acid)",
    "matched": true,
    "kind": "trade",
@@ -13925,7 +13925,7 @@
    "region": "US"
   },
   {
-   "alias": "Accutane",
+   "alias": "Claravis",
    "generic": "Isotretinoin (13-cis Retinoic acid)",
    "matched": true,
    "kind": "trade",
@@ -13945,7 +13945,7 @@
    "region": "US"
   },
   {
-   "alias": "Claravis",
+   "alias": "Zenatane",
    "generic": "Isotretinoin (13-cis Retinoic acid)",
    "matched": true,
    "kind": "trade",
@@ -14015,7 +14015,7 @@
    "region": "US"
   },
   {
-   "alias": "Alymsys",
+   "alias": "Jobevne",
    "generic": "Bevacizumab",
    "matched": true,
    "kind": "trade",
@@ -14025,7 +14025,7 @@
    "region": "US"
   },
   {
-   "alias": "Jobevne",
+   "alias": "Alymsys",
    "generic": "Bevacizumab",
    "matched": true,
    "kind": "trade",
@@ -14145,7 +14145,7 @@
    "region": "US"
   },
   {
-   "alias": "Sprycel",
+   "alias": "Phyrago",
    "generic": "Dasatinib",
    "matched": true,
    "kind": "trade",
@@ -14155,7 +14155,7 @@
    "region": "US"
   },
   {
-   "alias": "Phyrago",
+   "alias": "Sprycel",
    "generic": "Dasatinib",
    "matched": true,
    "kind": "trade",
@@ -14275,16 +14275,6 @@
    "region": "US"
   },
   {
-   "alias": "Kanjinti",
-   "generic": "Trastuzumab",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 224905",
-   "region": "US"
-  },
-  {
    "alias": "Hercessi",
    "generic": "Trastuzumab",
    "matched": true,
@@ -14295,7 +14285,7 @@
    "region": "US"
   },
   {
-   "alias": "Ontruzant",
+   "alias": "Kanjinti",
    "generic": "Trastuzumab",
    "matched": true,
    "kind": "trade",
@@ -14306,6 +14296,16 @@
   },
   {
    "alias": "Herceptin",
+   "generic": "Trastuzumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 224905",
+   "region": "US"
+  },
+  {
+   "alias": "Ontruzant",
    "generic": "Trastuzumab",
    "matched": true,
    "kind": "trade",
@@ -14363,7 +14363,7 @@
    "ref": "RxCUI 3008"
   },
   {
-   "alias": "Cequa",
+   "alias": "Vevye",
    "generic": "Ciclosporin (Cyclosporin)",
    "matched": true,
    "kind": "trade",
@@ -14373,7 +14373,7 @@
    "region": "US"
   },
   {
-   "alias": "Vevye",
+   "alias": "Cequa",
    "generic": "Ciclosporin (Cyclosporin)",
    "matched": true,
    "kind": "trade",
@@ -14393,7 +14393,7 @@
    "region": "US"
   },
   {
-   "alias": "Atopica",
+   "alias": "Modulis",
    "generic": "Ciclosporin (Cyclosporin)",
    "matched": true,
    "kind": "trade",
@@ -14413,7 +14413,7 @@
    "region": "US"
   },
   {
-   "alias": "Modulis",
+   "alias": "Atopica",
    "generic": "Ciclosporin (Cyclosporin)",
    "matched": true,
    "kind": "trade",
@@ -14503,7 +14503,7 @@
    "region": "US"
   },
   {
-   "alias": "Zortress",
+   "alias": "Afinitor",
    "generic": "Everolimus",
    "matched": true,
    "kind": "trade",
@@ -14513,7 +14513,7 @@
    "region": "US"
   },
   {
-   "alias": "Afinitor",
+   "alias": "Zortress",
    "generic": "Everolimus",
    "matched": true,
    "kind": "trade",
@@ -14533,16 +14533,6 @@
    "region": "US"
   },
   {
-   "alias": "Cellcept",
-   "generic": "Mycophenolate mofetil",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 68149",
-   "region": "US"
-  },
-  {
    "alias": "Myhibbin",
    "generic": "Mycophenolate mofetil",
    "matched": true,
@@ -14553,7 +14543,17 @@
    "region": "US"
   },
   {
-   "alias": "Fyarro",
+   "alias": "Cellcept",
+   "generic": "Mycophenolate mofetil",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 68149",
+   "region": "US"
+  },
+  {
+   "alias": "Hyftor",
    "generic": "Sirolimus (Rapamycin)",
    "matched": true,
    "kind": "trade",
@@ -14563,7 +14563,7 @@
    "region": "US"
   },
   {
-   "alias": "Hyftor",
+   "alias": "Fyarro",
    "generic": "Sirolimus (Rapamycin)",
    "matched": true,
    "kind": "trade",
@@ -14733,16 +14733,6 @@
    "region": "US"
   },
   {
-   "alias": "Jadenu",
-   "generic": "Deferasirox",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 614373",
-   "region": "US"
-  },
-  {
    "alias": "Exjade",
    "generic": "Deferasirox",
    "matched": true,
@@ -14753,7 +14743,17 @@
    "region": "US"
   },
   {
-   "alias": "Zarxio",
+   "alias": "Jadenu",
+   "generic": "Deferasirox",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 614373",
+   "region": "US"
+  },
+  {
+   "alias": "Nypozi",
    "generic": "Filgrastim",
    "matched": true,
    "kind": "trade",
@@ -14763,7 +14763,7 @@
    "region": "US"
   },
   {
-   "alias": "Nypozi",
+   "alias": "Zarxio",
    "generic": "Filgrastim",
    "matched": true,
    "kind": "trade",
@@ -14803,7 +14803,7 @@
    "region": "US"
   },
   {
-   "alias": "Nivestym",
+   "alias": "Neupogen",
    "generic": "Filgrastim",
    "matched": true,
    "kind": "trade",
@@ -14813,7 +14813,7 @@
    "region": "US"
   },
   {
-   "alias": "Neupogen",
+   "alias": "Nivestym",
    "generic": "Filgrastim",
    "matched": true,
    "kind": "trade",
@@ -14853,7 +14853,7 @@
    "region": "US"
   },
   {
-   "alias": "Plasma-Lyte 56 in 5 % Dextrose",
+   "alias": "Aminosyn 3.5 % M, Sulfite Free",
    "generic": "Potassium acetate",
    "matched": true,
    "kind": "trade",
@@ -14863,7 +14863,7 @@
    "region": "US"
   },
   {
-   "alias": "Aminosyn 3.5 % M, Sulfite Free",
+   "alias": "Plasma-Lyte 56 in 5 % Dextrose",
    "generic": "Potassium acetate",
    "matched": true,
    "kind": "trade",
@@ -14893,16 +14893,6 @@
    "region": "US"
   },
   {
-   "alias": "Pokonza",
-   "generic": "Potassium chloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8591",
-   "region": "US"
-  },
-  {
    "alias": "TriLyte",
    "generic": "Potassium chloride",
    "matched": true,
@@ -14913,17 +14903,7 @@
    "region": "US"
   },
   {
-   "alias": "Golytely",
-   "generic": "Potassium chloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8591",
-   "region": "US"
-  },
-  {
-   "alias": "Klor-Con",
+   "alias": "Pokonza",
    "generic": "Potassium chloride",
    "matched": true,
    "kind": "trade",
@@ -14943,27 +14923,27 @@
    "region": "US"
   },
   {
+   "alias": "Klor-Con",
+   "generic": "Potassium chloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8591",
+   "region": "US"
+  },
+  {
+   "alias": "Golytely",
+   "generic": "Potassium chloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8591",
+   "region": "US"
+  },
+  {
    "alias": "Isolyte S",
-   "generic": "Potassium chloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8591",
-   "region": "US"
-  },
-  {
-   "alias": "Isolyte P",
-   "generic": "Potassium chloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8591",
-   "region": "US"
-  },
-  {
-   "alias": "Medi-Lyte",
    "generic": "Potassium chloride",
    "matched": true,
    "kind": "trade",
@@ -14983,7 +14963,27 @@
    "region": "US"
   },
   {
+   "alias": "Medi-Lyte",
+   "generic": "Potassium chloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8591",
+   "region": "US"
+  },
+  {
    "alias": "Physiosol",
+   "generic": "Potassium chloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8591",
+   "region": "US"
+  },
+  {
+   "alias": "Isolyte P",
    "generic": "Potassium chloride",
    "matched": true,
    "kind": "trade",
@@ -15003,7 +15003,7 @@
    "region": "US"
   },
   {
-   "alias": "GaviLyte-C",
+   "alias": "Ionosol-MB",
    "generic": "Potassium chloride",
    "matched": true,
    "kind": "trade",
@@ -15013,7 +15013,7 @@
    "region": "US"
   },
   {
-   "alias": "Normosol-R",
+   "alias": "GaviLyte-N",
    "generic": "Potassium chloride",
    "matched": true,
    "kind": "trade",
@@ -15033,7 +15033,7 @@
    "region": "US"
   },
   {
-   "alias": "Isolyte P",
+   "alias": "Physiosol",
    "generic": "Sodium acetate",
    "matched": true,
    "kind": "trade",
@@ -15043,7 +15043,7 @@
    "region": "US"
   },
   {
-   "alias": "Physiosol",
+   "alias": "Isolyte P",
    "generic": "Sodium acetate",
    "matched": true,
    "kind": "trade",
@@ -15123,6 +15123,16 @@
    "region": "US"
   },
   {
+   "alias": "Clinimix E 5/15",
+   "generic": "Sodium acetate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 56443",
+   "region": "US"
+  },
+  {
    "alias": "Plasma-lyte 148",
    "generic": "Sodium acetate",
    "matched": true,
@@ -15143,16 +15153,6 @@
    "region": "US"
   },
   {
-   "alias": "Clinimix E 5/15",
-   "generic": "Sodium acetate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 56443",
-   "region": "US"
-  },
-  {
    "alias": "Trophamine 10 %",
    "generic": "Sodium acetate",
    "matched": true,
@@ -15163,7 +15163,7 @@
    "region": "US"
   },
   {
-   "alias": "Clinimix E 4.25/5",
+   "alias": "Clinimix E 2.75/5",
    "generic": "Sodium acetate",
    "matched": true,
    "kind": "trade",
@@ -15213,16 +15213,6 @@
    "region": "US"
   },
   {
-   "alias": "Na-zone",
-   "generic": "Sodium chloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 9863",
-   "region": "US"
-  },
-  {
    "alias": "TriLyte",
    "generic": "Sodium chloride",
    "matched": true,
@@ -15233,7 +15223,27 @@
    "region": "US"
   },
   {
-   "alias": "Golytely",
+   "alias": "Na-zone",
+   "generic": "Sodium chloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 9863",
+   "region": "US"
+  },
+  {
+   "alias": "Rhinomel",
+   "generic": "Sodium chloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 9863",
+   "region": "US"
+  },
+  {
+   "alias": "MoviPrep",
    "generic": "Sodium chloride",
    "matched": true,
    "kind": "trade",
@@ -15253,7 +15263,7 @@
    "region": "US"
   },
   {
-   "alias": "Sea Soft",
+   "alias": "SaltAire",
    "generic": "Sodium chloride",
    "matched": true,
    "kind": "trade",
@@ -15263,7 +15273,7 @@
    "region": "US"
   },
   {
-   "alias": "PulmoSal",
+   "alias": "Sea Soft",
    "generic": "Sodium chloride",
    "matched": true,
    "kind": "trade",
@@ -15283,7 +15293,17 @@
    "region": "US"
   },
   {
-   "alias": "Regiocit",
+   "alias": "PulmoSal",
+   "generic": "Sodium chloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 9863",
+   "region": "US"
+  },
+  {
+   "alias": "Golytely",
    "generic": "Sodium chloride",
    "matched": true,
    "kind": "trade",
@@ -15294,26 +15314,6 @@
   },
   {
    "alias": "Muro 128",
-   "generic": "Sodium chloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 9863",
-   "region": "US"
-  },
-  {
-   "alias": "SaltAire",
-   "generic": "Sodium chloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 9863",
-   "region": "US"
-  },
-  {
-   "alias": "MoviPrep",
    "generic": "Sodium chloride",
    "matched": true,
    "kind": "trade",
@@ -15351,16 +15351,6 @@
    "region": "US"
   },
   {
-   "alias": "Kedbumin",
-   "generic": "Human albumin",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 828529",
-   "region": "US"
-  },
-  {
    "alias": "Albutein",
    "generic": "Human albumin",
    "matched": true,
@@ -15371,7 +15361,7 @@
    "region": "US"
   },
   {
-   "alias": "Flexbumin",
+   "alias": "Kedbumin",
    "generic": "Human albumin",
    "matched": true,
    "kind": "trade",
@@ -15401,6 +15391,16 @@
    "region": "US"
   },
   {
+   "alias": "Flexbumin",
+   "generic": "Human albumin",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 828529",
+   "region": "US"
+  },
+  {
    "alias": "Human Albumin Grifols",
    "generic": "Human albumin",
    "matched": true,
@@ -15411,7 +15411,7 @@
    "region": "US"
   },
   {
-   "alias": "Infuvite",
+   "alias": "Lactocal",
    "generic": "Vitamin A",
    "matched": true,
    "kind": "trade",
@@ -15421,7 +15421,7 @@
    "region": "US"
   },
   {
-   "alias": "Lactocal",
+   "alias": "Infuvite",
    "generic": "Vitamin A",
    "matched": true,
    "kind": "trade",
@@ -15539,7 +15539,7 @@
    "ref": "RxCUI 10454"
   },
   {
-   "alias": "Infuvite",
+   "alias": "Lactocal",
    "generic": "Vitamin B1 (Thiamine as hydrochloride or mononitrate)",
    "matched": true,
    "kind": "trade",
@@ -15549,7 +15549,7 @@
    "region": "US"
   },
   {
-   "alias": "Lactocal",
+   "alias": "Infuvite",
    "generic": "Vitamin B1 (Thiamine as hydrochloride or mononitrate)",
    "matched": true,
    "kind": "trade",
@@ -15589,6 +15589,26 @@
    "region": "US"
   },
   {
+   "alias": "Tandem Plus",
+   "generic": "Vitamin B1 (Thiamine as hydrochloride or mononitrate)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 10454",
+   "region": "US"
+  },
+  {
+   "alias": "Ellis Tonic",
+   "generic": "Vitamin B1 (Thiamine as hydrochloride or mononitrate)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 10454",
+   "region": "US"
+  },
+  {
    "alias": "Poly-Vi-Sol",
    "generic": "Vitamin B1 (Thiamine as hydrochloride or mononitrate)",
    "matched": true,
@@ -15609,27 +15629,7 @@
    "region": "US"
   },
   {
-   "alias": "Ellis Tonic",
-   "generic": "Vitamin B1 (Thiamine as hydrochloride or mononitrate)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 10454",
-   "region": "US"
-  },
-  {
    "alias": "Vitafol-One",
-   "generic": "Vitamin B1 (Thiamine as hydrochloride or mononitrate)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 10454",
-   "region": "US"
-  },
-  {
-   "alias": "Tandem Plus",
    "generic": "Vitamin B1 (Thiamine as hydrochloride or mononitrate)",
    "matched": true,
    "kind": "trade",
@@ -15697,7 +15697,7 @@
    "ref": "RxCUI 9346"
   },
   {
-   "alias": "Infuvite",
+   "alias": "Lactocal",
    "generic": "Vitamin B2",
    "matched": true,
    "kind": "trade",
@@ -15707,7 +15707,7 @@
    "region": "US"
   },
   {
-   "alias": "Lactocal",
+   "alias": "Infuvite",
    "generic": "Vitamin B2",
    "matched": true,
    "kind": "trade",
@@ -15747,6 +15747,26 @@
    "region": "US"
   },
   {
+   "alias": "Tandem Plus",
+   "generic": "Vitamin B2",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 9346",
+   "region": "US"
+  },
+  {
+   "alias": "Ellis Tonic",
+   "generic": "Vitamin B2",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 9346",
+   "region": "US"
+  },
+  {
    "alias": "Poly-Vi-Sol",
    "generic": "Vitamin B2",
    "matched": true,
@@ -15767,27 +15787,7 @@
    "region": "US"
   },
   {
-   "alias": "Ellis Tonic",
-   "generic": "Vitamin B2",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 9346",
-   "region": "US"
-  },
-  {
    "alias": "Vitafol-One",
-   "generic": "Vitamin B2",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 9346",
-   "region": "US"
-  },
-  {
-   "alias": "Tandem Plus",
    "generic": "Vitamin B2",
    "matched": true,
    "kind": "trade",
@@ -15855,16 +15855,6 @@
    "ref": "RxCUI 684879"
   },
   {
-   "alias": "Beelith",
-   "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 684879",
-   "region": "US"
-  },
-  {
    "alias": "NicAzel",
    "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
    "matched": true,
@@ -15875,7 +15865,7 @@
    "region": "US"
   },
   {
-   "alias": "Lactocal",
+   "alias": "Beelith",
    "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
    "matched": true,
    "kind": "trade",
@@ -15885,7 +15875,7 @@
    "region": "US"
   },
   {
-   "alias": "Bonjesta",
+   "alias": "Lactocal",
    "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
    "matched": true,
    "kind": "trade",
@@ -15915,7 +15905,7 @@
    "region": "US"
   },
   {
-   "alias": "Infuvite",
+   "alias": "Bonjesta",
    "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
    "matched": true,
    "kind": "trade",
@@ -15925,7 +15915,7 @@
    "region": "US"
   },
   {
-   "alias": "Rena-Vite",
+   "alias": "Infuvite",
    "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
    "matched": true,
    "kind": "trade",
@@ -15945,27 +15935,7 @@
    "region": "US"
   },
   {
-   "alias": "Vita-Respa",
-   "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 684879",
-   "region": "US"
-  },
-  {
-   "alias": "Concept OB",
-   "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 684879",
-   "region": "US"
-  },
-  {
-   "alias": "Eldertonic",
+   "alias": "Rena-Vite",
    "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
    "matched": true,
    "kind": "trade",
@@ -15985,7 +15955,27 @@
    "region": "US"
   },
   {
-   "alias": "Ellis Tonic",
+   "alias": "Vita-Respa",
+   "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 684879",
+   "region": "US"
+  },
+  {
+   "alias": "Eldertonic",
+   "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 684879",
+   "region": "US"
+  },
+  {
+   "alias": "Concept OB",
    "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
    "matched": true,
    "kind": "trade",
@@ -16005,6 +15995,26 @@
    "region": "US"
   },
   {
+   "alias": "Multi-Delyn",
+   "generic": "Vitamin B6 (Pyridoxine hydrochloride)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 684879",
+   "region": "US"
+  },
+  {
+   "alias": "Dodex",
+   "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 11248",
+   "region": "US"
+  },
+  {
    "alias": "Hemax",
    "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
    "matched": true,
@@ -16015,7 +16025,7 @@
    "region": "US"
   },
   {
-   "alias": "Dodex",
+   "alias": "Folbic",
    "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
    "matched": true,
    "kind": "trade",
@@ -16035,7 +16045,7 @@
    "region": "US"
   },
   {
-   "alias": "Folbic",
+   "alias": "Ferocon",
    "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
    "matched": true,
    "kind": "trade",
@@ -16065,37 +16075,7 @@
    "region": "US"
   },
   {
-   "alias": "Ferocon",
-   "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 11248",
-   "region": "US"
-  },
-  {
-   "alias": "Foltrate",
-   "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 11248",
-   "region": "US"
-  },
-  {
    "alias": "Lactocal",
-   "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 11248",
-   "region": "US"
-  },
-  {
-   "alias": "Multigen",
    "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
    "matched": true,
    "kind": "trade",
@@ -16115,7 +16095,7 @@
    "region": "US"
   },
   {
-   "alias": "Infuvite",
+   "alias": "Multigen",
    "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
    "matched": true,
    "kind": "trade",
@@ -16135,7 +16115,27 @@
    "region": "US"
   },
   {
-   "alias": "Rena-Vite",
+   "alias": "Foltrate",
+   "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 11248",
+   "region": "US"
+  },
+  {
+   "alias": "Infuvite",
+   "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 11248",
+   "region": "US"
+  },
+  {
+   "alias": "Ferraplus",
    "generic": "Vitamin B12 (Cyanocobalamin หรือ Hydroxocobalamin)",
    "matched": true,
    "kind": "trade",
@@ -16213,16 +16213,6 @@
    "region": "US"
   },
   {
-   "alias": "Folitab",
-   "generic": "Vitamin C",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1151",
-   "region": "US"
-  },
-  {
    "alias": "Ferocon",
    "generic": "Vitamin C",
    "matched": true,
@@ -16233,7 +16223,7 @@
    "region": "US"
   },
   {
-   "alias": "Lactocal",
+   "alias": "Folitab",
    "generic": "Vitamin C",
    "matched": true,
    "kind": "trade",
@@ -16253,37 +16243,17 @@
    "region": "US"
   },
   {
+   "alias": "Lactocal",
+   "generic": "Vitamin C",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1151",
+   "region": "US"
+  },
+  {
    "alias": "Infuvite",
-   "generic": "Vitamin C",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1151",
-   "region": "US"
-  },
-  {
-   "alias": "Rena-Vite",
-   "generic": "Vitamin C",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1151",
-   "region": "US"
-  },
-  {
-   "alias": "Integra F",
-   "generic": "Vitamin C",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1151",
-   "region": "US"
-  },
-  {
-   "alias": "Hematogen",
    "generic": "Vitamin C",
    "matched": true,
    "kind": "trade",
@@ -16303,7 +16273,37 @@
    "region": "US"
   },
   {
-   "alias": "Folivane-F",
+   "alias": "Hematogen",
+   "generic": "Vitamin C",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1151",
+   "region": "US"
+  },
+  {
+   "alias": "Integra F",
+   "generic": "Vitamin C",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1151",
+   "region": "US"
+  },
+  {
+   "alias": "Rena-Vite",
+   "generic": "Vitamin C",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1151",
+   "region": "US"
+  },
+  {
+   "alias": "Tri-Vi-Sol",
    "generic": "Vitamin C",
    "matched": true,
    "kind": "trade",
@@ -16323,7 +16323,7 @@
    "region": "US"
   },
   {
-   "alias": "Infuvite",
+   "alias": "Mephyton",
    "generic": "Vitamin K1 (Phytomenadione)",
    "matched": true,
    "kind": "trade",
@@ -16333,7 +16333,7 @@
    "region": "US"
   },
   {
-   "alias": "Mephyton",
+   "alias": "Infuvite",
    "generic": "Vitamin K1 (Phytomenadione)",
    "matched": true,
    "kind": "trade",
@@ -16443,7 +16443,7 @@
    "region": "US"
   },
   {
-   "alias": "Poly-Vi-Sol",
+   "alias": "Multi-Delyn",
    "generic": "Vitamin E",
    "matched": true,
    "kind": "trade",
@@ -16453,7 +16453,7 @@
    "region": "US"
   },
   {
-   "alias": "Multi-Delyn",
+   "alias": "Poly-Vi-Sol",
    "generic": "Vitamin E",
    "matched": true,
    "kind": "trade",
@@ -16473,7 +16473,7 @@
    "region": "US"
   },
   {
-   "alias": "MVC-Fluoride",
+   "alias": "PreserVision",
    "generic": "Vitamin E",
    "matched": true,
    "kind": "trade",
@@ -16483,7 +16483,7 @@
    "region": "US"
   },
   {
-   "alias": "PreserVision",
+   "alias": "MVC-Fluoride",
    "generic": "Vitamin E",
    "matched": true,
    "kind": "trade",
@@ -16601,7 +16601,7 @@
    "region": "US"
   },
   {
-   "alias": "Nutralox",
+   "alias": "Cal Gest",
    "generic": "Calcium carbonate",
    "matched": true,
    "kind": "trade",
@@ -16621,16 +16621,6 @@
    "region": "US"
   },
   {
-   "alias": "Florical",
-   "generic": "Calcium carbonate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1897",
-   "region": "US"
-  },
-  {
    "alias": "Caltrate",
    "generic": "Calcium carbonate",
    "matched": true,
@@ -16641,7 +16631,7 @@
    "region": "US"
   },
   {
-   "alias": "Cal Gest",
+   "alias": "Nutralox",
    "generic": "Calcium carbonate",
    "matched": true,
    "kind": "trade",
@@ -16661,7 +16651,7 @@
    "region": "US"
   },
   {
-   "alias": "MagneBind",
+   "alias": "Florical",
    "generic": "Calcium carbonate",
    "matched": true,
    "kind": "trade",
@@ -16681,6 +16671,16 @@
    "region": "US"
   },
   {
+   "alias": "MagneBind",
+   "generic": "Calcium carbonate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1897",
+   "region": "US"
+  },
+  {
    "alias": "Calgonate",
    "generic": "Calcium gluconate",
    "matched": true,
@@ -16691,7 +16691,7 @@
    "region": "US"
   },
   {
-   "alias": "Miudella",
+   "alias": "ParaGard",
    "generic": "Copper sulfate solution",
    "matched": true,
    "kind": "trade",
@@ -16701,7 +16701,7 @@
    "region": "US"
   },
   {
-   "alias": "ParaGard",
+   "alias": "Miudella",
    "generic": "Copper sulfate solution",
    "matched": true,
    "kind": "trade",
@@ -16751,7 +16751,7 @@
    "region": "US"
   },
   {
-   "alias": "Integra F",
+   "alias": "Hematogen",
    "generic": "Ferrous fumarate",
    "matched": true,
    "kind": "trade",
@@ -16761,7 +16761,7 @@
    "region": "US"
   },
   {
-   "alias": "Hematogen",
+   "alias": "Integra F",
    "generic": "Ferrous fumarate",
    "matched": true,
    "kind": "trade",
@@ -16907,7 +16907,7 @@
    "region": "US"
   },
   {
-   "alias": "Clinimix E 2.75/5",
+   "alias": "Clinimix E 4.25/5",
    "generic": "Dipotassium hydrogen phosphate",
    "matched": true,
    "kind": "trade",
@@ -16917,7 +16917,7 @@
    "region": "US"
   },
   {
-   "alias": "Clinimix E 4.25/5",
+   "alias": "Clinimix E 2.75/5",
    "generic": "Dipotassium hydrogen phosphate",
    "matched": true,
    "kind": "trade",
@@ -16963,6 +16963,16 @@
    "region": "US"
   },
   {
+   "alias": "Allday",
+   "generic": "Oral neutral phosphate solution",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 9873",
+   "region": "US"
+  },
+  {
    "alias": "Ludent",
    "generic": "Oral neutral phosphate solution",
    "matched": true,
@@ -16983,7 +16993,7 @@
    "region": "US"
   },
   {
-   "alias": "Allday",
+   "alias": "Epiflur",
    "generic": "Oral neutral phosphate solution",
    "matched": true,
    "kind": "trade",
@@ -16994,16 +17004,6 @@
   },
   {
    "alias": "Colgate",
-   "generic": "Oral neutral phosphate solution",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 9873",
-   "region": "US"
-  },
-  {
-   "alias": "Epiflur",
    "generic": "Oral neutral phosphate solution",
    "matched": true,
    "kind": "trade",
@@ -17033,16 +17033,6 @@
    "region": "US"
   },
   {
-   "alias": "Florical",
-   "generic": "Oral neutral phosphate solution",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 9873",
-   "region": "US"
-  },
-  {
    "alias": "Nafrinse",
    "generic": "Oral neutral phosphate solution",
    "matched": true,
@@ -17053,7 +17043,7 @@
    "region": "US"
   },
   {
-   "alias": "Fluorinse",
+   "alias": "Florical",
    "generic": "Oral neutral phosphate solution",
    "matched": true,
    "kind": "trade",
@@ -17063,7 +17053,7 @@
    "region": "US"
   },
   {
-   "alias": "Fluorabon",
+   "alias": "Listerine",
    "generic": "Oral neutral phosphate solution",
    "matched": true,
    "kind": "trade",
@@ -17073,7 +17063,7 @@
    "region": "US"
   },
   {
-   "alias": "Prevident",
+   "alias": "Fluoridex",
    "generic": "Oral neutral phosphate solution",
    "matched": true,
    "kind": "trade",
@@ -17093,7 +17083,17 @@
    "region": "US"
   },
   {
-   "alias": "Listerine",
+   "alias": "Prevident",
+   "generic": "Oral neutral phosphate solution",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 9873",
+   "region": "US"
+  },
+  {
+   "alias": "Fluorabon",
    "generic": "Oral neutral phosphate solution",
    "matched": true,
    "kind": "trade",
@@ -17171,7 +17171,7 @@
    "ref": "RxCUI 3022"
   },
   {
-   "alias": "Procysbi",
+   "alias": "Cystagon",
    "generic": "Mercaptamine (Cysteamine bitartrate)",
    "matched": true,
    "kind": "trade",
@@ -17181,7 +17181,7 @@
    "region": "US"
   },
   {
-   "alias": "Cystagon",
+   "alias": "Procysbi",
    "generic": "Mercaptamine (Cysteamine bitartrate)",
    "matched": true,
    "kind": "trade",
@@ -17221,7 +17221,7 @@
    "region": "US"
   },
   {
-   "alias": "Orfadin",
+   "alias": "Harliku",
    "generic": "Nitisinone",
    "matched": true,
    "kind": "trade",
@@ -17231,7 +17231,7 @@
    "region": "US"
   },
   {
-   "alias": "Harliku",
+   "alias": "Orfadin",
    "generic": "Nitisinone",
    "matched": true,
    "kind": "trade",
@@ -17251,7 +17251,7 @@
    "region": "US"
   },
   {
-   "alias": "Zelvysia",
+   "alias": "Javygtor",
    "generic": "Sapropterin (BH4)",
    "matched": true,
    "kind": "trade",
@@ -17261,7 +17261,7 @@
    "region": "US"
   },
   {
-   "alias": "Javygtor",
+   "alias": "Zelvysia",
    "generic": "Sapropterin (BH4)",
    "matched": true,
    "kind": "trade",
@@ -17301,7 +17301,7 @@
    "region": "US"
   },
   {
-   "alias": "Cambia",
+   "alias": "Licart",
    "generic": "Diclofenac sodium",
    "matched": true,
    "kind": "trade",
@@ -17311,7 +17311,7 @@
    "region": "US"
   },
   {
-   "alias": "Licart",
+   "alias": "Cambia",
    "generic": "Diclofenac sodium",
    "matched": true,
    "kind": "trade",
@@ -17341,17 +17341,7 @@
    "region": "US"
   },
   {
-   "alias": "Cataflam",
-   "generic": "Diclofenac sodium",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 3355",
-   "region": "US"
-  },
-  {
-   "alias": "Zorvolex",
+   "alias": "Pennsaid",
    "generic": "Diclofenac sodium",
    "matched": true,
    "kind": "trade",
@@ -17371,7 +17361,17 @@
    "region": "US"
   },
   {
-   "alias": "Pennsaid",
+   "alias": "Zorvolex",
+   "generic": "Diclofenac sodium",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 3355",
+   "region": "US"
+  },
+  {
+   "alias": "Cataflam",
    "generic": "Diclofenac sodium",
    "matched": true,
    "kind": "trade",
@@ -17441,6 +17441,16 @@
    "region": "US"
   },
   {
+   "alias": "Naprelan",
+   "generic": "Naproxen",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 7258",
+   "region": "US"
+  },
+  {
    "alias": "Aleve PM",
    "generic": "Naproxen",
    "matched": true,
@@ -17462,16 +17472,6 @@
   },
   {
    "alias": "Naprosyn",
-   "generic": "Naproxen",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 7258",
-   "region": "US"
-  },
-  {
-   "alias": "Naprelan",
    "generic": "Naproxen",
    "matched": true,
    "kind": "trade",
@@ -17541,16 +17541,6 @@
    "region": "US"
   },
   {
-   "alias": "Humira",
-   "generic": "Adalimumab",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 327361",
-   "region": "US"
-  },
-  {
    "alias": "Idacio",
    "generic": "Adalimumab",
    "matched": true,
@@ -17561,7 +17551,17 @@
    "region": "US"
   },
   {
-   "alias": "Hadlima",
+   "alias": "Humira",
+   "generic": "Adalimumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 327361",
+   "region": "US"
+  },
+  {
+   "alias": "Yusimry",
    "generic": "Adalimumab",
    "matched": true,
    "kind": "trade",
@@ -17572,6 +17572,16 @@
   },
   {
    "alias": "Cyltezo",
+   "generic": "Adalimumab",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 327361",
+   "region": "US"
+  },
+  {
+   "alias": "Hadlima",
    "generic": "Adalimumab",
    "matched": true,
    "kind": "trade",
@@ -17601,7 +17611,7 @@
    "region": "US"
   },
   {
-   "alias": "Yusimry",
+   "alias": "Simlandi",
    "generic": "Adalimumab",
    "matched": true,
    "kind": "trade",
@@ -17622,16 +17632,6 @@
   },
   {
    "alias": "Amjevita",
-   "generic": "Adalimumab",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 327361",
-   "region": "US"
-  },
-  {
-   "alias": "Simlandi",
    "generic": "Adalimumab",
    "matched": true,
    "kind": "trade",
@@ -17811,7 +17811,7 @@
    "region": "US"
   },
   {
-   "alias": "Zanaflex",
+   "alias": "Ontralfy",
    "generic": "Tizanidine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -17821,7 +17821,7 @@
    "region": "US"
   },
   {
-   "alias": "Ontralfy",
+   "alias": "Zanaflex",
    "generic": "Tizanidine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -17839,16 +17839,6 @@
    "ref": "RxCUI 29787"
   },
   {
-   "alias": "Kofal",
-   "generic": "Methyl salicylate cream compound",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 29787",
-   "region": "US"
-  },
-  {
    "alias": "Xoten",
    "generic": "Methyl salicylate cream compound",
    "matched": true,
@@ -17859,7 +17849,7 @@
    "region": "US"
   },
   {
-   "alias": "Medrox",
+   "alias": "Kofal",
    "generic": "Methyl salicylate cream compound",
    "matched": true,
    "kind": "trade",
@@ -17879,7 +17869,7 @@
    "region": "US"
   },
   {
-   "alias": "Katinko",
+   "alias": "Medrox",
    "generic": "Methyl salicylate cream compound",
    "matched": true,
    "kind": "trade",
@@ -17889,7 +17879,7 @@
    "region": "US"
   },
   {
-   "alias": "Xoten-C",
+   "alias": "Katinko",
    "generic": "Methyl salicylate cream compound",
    "matched": true,
    "kind": "trade",
@@ -17909,7 +17899,27 @@
    "region": "US"
   },
   {
+   "alias": "Xoten-C",
+   "generic": "Methyl salicylate cream compound",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 29787",
+   "region": "US"
+  },
+  {
    "alias": "Rocainol",
+   "generic": "Methyl salicylate cream compound",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 29787",
+   "region": "US"
+  },
+  {
+   "alias": "Methagual",
    "generic": "Methyl salicylate cream compound",
    "matched": true,
    "kind": "trade",
@@ -17939,37 +17949,7 @@
    "region": "US"
   },
   {
-   "alias": "Methagual",
-   "generic": "Methyl salicylate cream compound",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 29787",
-   "region": "US"
-  },
-  {
    "alias": "Gordogesic",
-   "generic": "Methyl salicylate cream compound",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 29787",
-   "region": "US"
-  },
-  {
-   "alias": "Thera-Gesic",
-   "generic": "Methyl salicylate cream compound",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 29787",
-   "region": "US"
-  },
-  {
-   "alias": "Cramergesic",
    "generic": "Methyl salicylate cream compound",
    "matched": true,
    "kind": "trade",
@@ -17989,6 +17969,26 @@
    "region": "US"
   },
   {
+   "alias": "Cramergesic",
+   "generic": "Methyl salicylate cream compound",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 29787",
+   "region": "US"
+  },
+  {
+   "alias": "Thera-Gesic",
+   "generic": "Methyl salicylate cream compound",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 29787",
+   "region": "US"
+  },
+  {
    "alias": "Viceton",
    "generic": "Chloramphenicol",
    "matched": true,
@@ -17999,7 +17999,7 @@
    "region": "US"
   },
   {
-   "alias": "Cequa",
+   "alias": "Vevye",
    "generic": "Cyclosporine",
    "matched": true,
    "kind": "trade",
@@ -18009,7 +18009,7 @@
    "region": "US"
   },
   {
-   "alias": "Vevye",
+   "alias": "Cequa",
    "generic": "Cyclosporine",
    "matched": true,
    "kind": "trade",
@@ -18029,7 +18029,7 @@
    "region": "US"
   },
   {
-   "alias": "Atopica",
+   "alias": "Modulis",
    "generic": "Cyclosporine",
    "matched": true,
    "kind": "trade",
@@ -18049,7 +18049,7 @@
    "region": "US"
   },
   {
-   "alias": "Modulis",
+   "alias": "Atopica",
    "generic": "Cyclosporine",
    "matched": true,
    "kind": "trade",
@@ -18177,7 +18177,7 @@
    "region": "US"
   },
   {
-   "alias": "PATANASE",
+   "alias": "Ryaltris",
    "generic": "Olopatadine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18187,7 +18187,7 @@
    "region": "US"
   },
   {
-   "alias": "Ryaltris",
+   "alias": "PATANASE",
    "generic": "Olopatadine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18497,7 +18497,7 @@
    "region": "US"
   },
   {
-   "alias": "Kovanaze",
+   "alias": "Tetcaine",
    "generic": "Tetracaine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18507,7 +18507,7 @@
    "region": "US"
   },
   {
-   "alias": "Tetcaine",
+   "alias": "Kovanaze",
    "generic": "Tetracaine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18527,16 +18527,6 @@
    "region": "US"
   },
   {
-   "alias": "Altacaine",
-   "generic": "Tetracaine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 10391",
-   "region": "US"
-  },
-  {
    "alias": "Cetacaine",
    "generic": "Tetracaine hydrochloride",
    "matched": true,
@@ -18547,7 +18537,7 @@
    "region": "US"
   },
   {
-   "alias": "Pontocaine",
+   "alias": "Altacaine",
    "generic": "Tetracaine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18558,6 +18548,16 @@
   },
   {
    "alias": "Neo-Predef",
+   "generic": "Tetracaine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 10391",
+   "region": "US"
+  },
+  {
+   "alias": "Pontocaine",
    "generic": "Tetracaine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18587,7 +18587,7 @@
    "region": "US"
   },
   {
-   "alias": "Goniosoft",
+   "alias": "Goniovisc",
    "generic": "Hypromellose (with preservative)",
    "matched": true,
    "kind": "trade",
@@ -18597,7 +18597,7 @@
    "region": "US"
   },
   {
-   "alias": "Goniovisc",
+   "alias": "Goniosoft",
    "generic": "Hypromellose (with preservative)",
    "matched": true,
    "kind": "trade",
@@ -18815,7 +18815,7 @@
    "region": "US"
   },
   {
-   "alias": "Four-Way",
+   "alias": "Kovanaze",
    "generic": "Oxymetazoline hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18825,7 +18825,7 @@
    "region": "US"
   },
   {
-   "alias": "Kovanaze",
+   "alias": "Four-Way",
    "generic": "Oxymetazoline hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18855,7 +18855,7 @@
    "region": "US"
   },
   {
-   "alias": "Duramist Plus",
+   "alias": "Sinufrin Plus",
    "generic": "Oxymetazoline hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18865,7 +18865,7 @@
    "region": "US"
   },
   {
-   "alias": "Sinufrin Plus",
+   "alias": "Duramist Plus",
    "generic": "Oxymetazoline hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18915,7 +18915,7 @@
    "region": "US"
   },
   {
-   "alias": "Qlearquil Nasal Decongestant",
+   "alias": "Allerest 12 Hour Nasal Spray",
    "generic": "Oxymetazoline hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18925,7 +18925,7 @@
    "region": "US"
   },
   {
-   "alias": "Allerest 12 Hour Nasal Spray",
+   "alias": "Qlearquil Nasal Decongestant",
    "generic": "Oxymetazoline hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -18973,6 +18973,16 @@
    "region": "US"
   },
   {
+   "alias": "Iluvien",
+   "generic": "Fluocinolone acetonide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4461",
+   "region": "US"
+  },
+  {
    "alias": "Synotic",
    "generic": "Fluocinolone acetonide",
    "matched": true,
@@ -18984,26 +18994,6 @@
   },
   {
    "alias": "Synalar",
-   "generic": "Fluocinolone acetonide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4461",
-   "region": "US"
-  },
-  {
-   "alias": "Iluvien",
-   "generic": "Fluocinolone acetonide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 4461",
-   "region": "US"
-  },
-  {
-   "alias": "Dermotic",
    "generic": "Fluocinolone acetonide",
    "matched": true,
    "kind": "trade",
@@ -19033,6 +19023,16 @@
    "region": "US"
   },
   {
+   "alias": "Dermotic",
+   "generic": "Fluocinolone acetonide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 4461",
+   "region": "US"
+  },
+  {
    "alias": "Neo-Synalar",
    "generic": "Fluocinolone acetonide",
    "matched": true,
@@ -19053,7 +19053,7 @@
    "region": "US"
   },
   {
-   "alias": "Inzo",
+   "alias": "Baza",
    "generic": "Miconazole nitrate",
    "matched": true,
    "kind": "trade",
@@ -19063,7 +19063,7 @@
    "region": "US"
   },
   {
-   "alias": "Baza",
+   "alias": "Inzo",
    "generic": "Miconazole nitrate",
    "matched": true,
    "kind": "trade",
@@ -19093,7 +19093,17 @@
    "region": "US"
   },
   {
-   "alias": "MacerRx",
+   "alias": "Surolan",
+   "generic": "Miconazole nitrate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6932",
+   "region": "US"
+  },
+  {
+   "alias": "Desenex",
    "generic": "Miconazole nitrate",
    "matched": true,
    "kind": "trade",
@@ -19104,16 +19114,6 @@
   },
   {
    "alias": "Malaseb",
-   "generic": "Miconazole nitrate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6932",
-   "region": "US"
-  },
-  {
-   "alias": "Lagicam",
    "generic": "Miconazole nitrate",
    "matched": true,
    "kind": "trade",
@@ -19153,6 +19153,16 @@
    "region": "US"
   },
   {
+   "alias": "Lagicam",
+   "generic": "Miconazole nitrate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6932",
+   "region": "US"
+  },
+  {
    "alias": "Lasolex",
    "generic": "Miconazole nitrate",
    "matched": true,
@@ -19163,17 +19173,7 @@
    "region": "US"
   },
   {
-   "alias": "Desenex",
-   "generic": "Miconazole nitrate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6932",
-   "region": "US"
-  },
-  {
-   "alias": "Surolan",
+   "alias": "MacerRx",
    "generic": "Miconazole nitrate",
    "matched": true,
    "kind": "trade",
@@ -19193,7 +19193,7 @@
    "region": "US"
   },
   {
-   "alias": "Fungizyl",
+   "alias": "Monistat",
    "generic": "Miconazole nitrate",
    "matched": true,
    "kind": "trade",
@@ -19295,7 +19295,7 @@
    "region": "US"
   },
   {
-   "alias": "Hooflex",
+   "alias": "Micrell",
    "generic": "Special mouthwash (chloroxylenol)",
    "matched": true,
    "kind": "trade",
@@ -19305,7 +19305,7 @@
    "region": "US"
   },
   {
-   "alias": "Micrell",
+   "alias": "Hooflex",
    "generic": "Special mouthwash (chloroxylenol)",
    "matched": true,
    "kind": "trade",
@@ -19385,6 +19385,16 @@
    "region": "US"
   },
   {
+   "alias": "Balmex",
+   "generic": "Zinc oxide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 11423",
+   "region": "US"
+  },
+  {
    "alias": "Vusion",
    "generic": "Zinc oxide",
    "matched": true,
@@ -19405,7 +19415,7 @@
    "region": "US"
   },
   {
-   "alias": "Balmex",
+   "alias": "Desitin",
    "generic": "Zinc oxide",
    "matched": true,
    "kind": "trade",
@@ -19425,16 +19435,6 @@
    "region": "US"
   },
   {
-   "alias": "Z-Guard",
-   "generic": "Zinc oxide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 11423",
-   "region": "US"
-  },
-  {
    "alias": "Ocuvite",
    "generic": "Zinc oxide",
    "matched": true,
@@ -19445,7 +19445,7 @@
    "region": "US"
   },
   {
-   "alias": "Desitin",
+   "alias": "Z-Guard",
    "generic": "Zinc oxide",
    "matched": true,
    "kind": "trade",
@@ -19455,7 +19455,7 @@
    "region": "US"
   },
   {
-   "alias": "Nicomide",
+   "alias": "Flanders",
    "generic": "Zinc oxide",
    "matched": true,
    "kind": "trade",
@@ -19475,7 +19475,27 @@
    "region": "US"
   },
   {
-   "alias": "Flanders",
+   "alias": "Nicomide",
+   "generic": "Zinc oxide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 11423",
+   "region": "US"
+  },
+  {
+   "alias": "Caldesene",
+   "generic": "Zinc oxide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 11423",
+   "region": "US"
+  },
+  {
+   "alias": "Booty Goo",
    "generic": "Zinc oxide",
    "matched": true,
    "kind": "trade",
@@ -19496,26 +19516,6 @@
   },
   {
    "alias": "PeriGuard",
-   "generic": "Zinc oxide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 11423",
-   "region": "US"
-  },
-  {
-   "alias": "Booty Goo",
-   "generic": "Zinc oxide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 11423",
-   "region": "US"
-  },
-  {
-   "alias": "Caldesene",
    "generic": "Zinc oxide",
    "matched": true,
    "kind": "trade",
@@ -19553,7 +19553,7 @@
    "region": "US"
   },
   {
-   "alias": "Dandrene",
+   "alias": "DHS Zinc",
    "generic": "White head varnish",
    "matched": true,
    "kind": "trade",
@@ -19563,7 +19563,7 @@
    "region": "US"
   },
   {
-   "alias": "DHS Zinc",
+   "alias": "Dandrene",
    "generic": "White head varnish",
    "matched": true,
    "kind": "trade",
@@ -19711,7 +19711,7 @@
    "region": "US"
   },
   {
-   "alias": "Centany",
+   "alias": "Muricin",
    "generic": "Mupirocin",
    "matched": true,
    "kind": "trade",
@@ -19721,7 +19721,7 @@
    "region": "US"
   },
   {
-   "alias": "Muricin",
+   "alias": "Centany",
    "generic": "Mupirocin",
    "matched": true,
    "kind": "trade",
@@ -19771,7 +19771,7 @@
    "region": "US"
   },
   {
-   "alias": "Acticin",
+   "alias": "Elimite",
    "generic": "Permethrin",
    "matched": true,
    "kind": "trade",
@@ -19781,7 +19781,7 @@
    "region": "US"
   },
   {
-   "alias": "Elimite",
+   "alias": "Acticin",
    "generic": "Permethrin",
    "matched": true,
    "kind": "trade",
@@ -19831,7 +19831,7 @@
    "region": "US"
   },
   {
-   "alias": "Clenia",
+   "alias": "Thylox",
    "generic": "Sulfur (Sulphur)",
    "matched": true,
    "kind": "trade",
@@ -19851,7 +19851,7 @@
    "region": "US"
   },
   {
-   "alias": "Thylox",
+   "alias": "Clenia",
    "generic": "Sulfur (Sulphur)",
    "matched": true,
    "kind": "trade",
@@ -19861,7 +19861,7 @@
    "region": "US"
   },
   {
-   "alias": "Rezamid",
+   "alias": "End-Zit",
    "generic": "Sulfur (Sulphur)",
    "matched": true,
    "kind": "trade",
@@ -19872,6 +19872,16 @@
   },
   {
    "alias": "Sulfoam",
+   "generic": "Sulfur (Sulphur)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 10223",
+   "region": "US"
+  },
+  {
+   "alias": "Rosanil",
    "generic": "Sulfur (Sulphur)",
    "matched": true,
    "kind": "trade",
@@ -19911,16 +19921,6 @@
    "region": "US"
   },
   {
-   "alias": "End-Zit",
-   "generic": "Sulfur (Sulphur)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 10223",
-   "region": "US"
-  },
-  {
    "alias": "Sumaxin",
    "generic": "Sulfur (Sulphur)",
    "matched": true,
@@ -19931,7 +19931,7 @@
    "region": "US"
   },
   {
-   "alias": "Rosanil",
+   "alias": "Rezamid",
    "generic": "Sulfur (Sulphur)",
    "matched": true,
    "kind": "trade",
@@ -20009,7 +20009,7 @@
    "region": "US"
   },
   {
-   "alias": "Soothe Night Time",
+   "alias": "Tears Naturale PM",
    "generic": "Mineral oil",
    "matched": true,
    "kind": "trade",
@@ -20019,7 +20019,7 @@
    "region": "US"
   },
   {
-   "alias": "Tears Naturale PM",
+   "alias": "Soothe Night Time",
    "generic": "Mineral oil",
    "matched": true,
    "kind": "trade",
@@ -20059,7 +20059,7 @@
    "region": "US"
   },
   {
-   "alias": "U-Kera",
+   "alias": "Umecta",
    "generic": "Urea",
    "matched": true,
    "kind": "trade",
@@ -20069,17 +20069,7 @@
    "region": "US"
   },
   {
-   "alias": "Carmol",
-   "generic": "Urea",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 11002",
-   "region": "US"
-  },
-  {
-   "alias": "Rea-Lo",
+   "alias": "Utopic",
    "generic": "Urea",
    "matched": true,
    "kind": "trade",
@@ -20099,7 +20089,17 @@
    "region": "US"
   },
   {
-   "alias": "Umecta",
+   "alias": "Carmol",
+   "generic": "Urea",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 11002",
+   "region": "US"
+  },
+  {
+   "alias": "U-Kera",
    "generic": "Urea",
    "matched": true,
    "kind": "trade",
@@ -20119,7 +20119,7 @@
    "region": "US"
   },
   {
-   "alias": "Utopic",
+   "alias": "Rea-Lo",
    "generic": "Urea",
    "matched": true,
    "kind": "trade",
@@ -20149,7 +20149,7 @@
    "region": "US"
   },
   {
-   "alias": "Hydro 40",
+   "alias": "Hydro 35",
    "generic": "Urea",
    "matched": true,
    "kind": "trade",
@@ -20169,7 +20169,17 @@
    "region": "US"
   },
   {
-   "alias": "Hydro 35",
+   "alias": "U-Lactin",
+   "generic": "Urea",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 11002",
+   "region": "US"
+  },
+  {
+   "alias": "Hydro 40",
    "generic": "Urea",
    "matched": true,
    "kind": "trade",
@@ -20189,17 +20199,7 @@
    "region": "US"
   },
   {
-   "alias": "U-Lactin",
-   "generic": "Urea",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 11002",
-   "region": "US"
-  },
-  {
-   "alias": "Nutraplus",
+   "alias": "Aqua Care",
    "generic": "Urea",
    "matched": true,
    "kind": "trade",
@@ -20227,7 +20227,7 @@
    "region": "US"
   },
   {
-   "alias": "Vusion",
+   "alias": "Lypsyl",
    "generic": "White petrolatum",
    "matched": true,
    "kind": "trade",
@@ -20237,7 +20237,7 @@
    "region": "US"
   },
   {
-   "alias": "Lypsyl",
+   "alias": "Vusion",
    "generic": "White petrolatum",
    "matched": true,
    "kind": "trade",
@@ -20267,7 +20267,7 @@
    "region": "US"
   },
   {
-   "alias": "Vaseline",
+   "alias": "Altalube",
    "generic": "White petrolatum",
    "matched": true,
    "kind": "trade",
@@ -20287,16 +20287,6 @@
    "region": "US"
   },
   {
-   "alias": "Dermafix",
-   "generic": "White petrolatum",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 8091",
-   "region": "US"
-  },
-  {
    "alias": "Aquaphor",
    "generic": "White petrolatum",
    "matched": true,
@@ -20307,7 +20297,17 @@
    "region": "US"
   },
   {
-   "alias": "Altalube",
+   "alias": "Dermafix",
+   "generic": "White petrolatum",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8091",
+   "region": "US"
+  },
+  {
+   "alias": "Vaseline",
    "generic": "White petrolatum",
    "matched": true,
    "kind": "trade",
@@ -20327,7 +20327,7 @@
    "region": "US"
   },
   {
-   "alias": "DermaPhor",
+   "alias": "Skin-Lube",
    "generic": "White petrolatum",
    "matched": true,
    "kind": "trade",
@@ -20347,7 +20347,7 @@
    "region": "US"
   },
   {
-   "alias": "Skin-Lube",
+   "alias": "DermaPhor",
    "generic": "White petrolatum",
    "matched": true,
    "kind": "trade",
@@ -20357,7 +20357,7 @@
    "region": "US"
   },
   {
-   "alias": "Baza Clear",
+   "alias": "DermaCerin",
    "generic": "White petrolatum",
    "matched": true,
    "kind": "trade",
@@ -20407,17 +20407,7 @@
    "region": "US"
   },
   {
-   "alias": "Genone",
-   "generic": "Betamethasone dipropionate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1514",
-   "region": "US"
-  },
-  {
-   "alias": "Duotic",
+   "alias": "Attero",
    "generic": "Betamethasone dipropionate",
    "matched": true,
    "kind": "trade",
@@ -20437,7 +20427,17 @@
    "region": "US"
   },
   {
-   "alias": "Attero",
+   "alias": "Duotic",
+   "generic": "Betamethasone dipropionate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1514",
+   "region": "US"
+  },
+  {
+   "alias": "Genone",
    "generic": "Betamethasone dipropionate",
    "matched": true,
    "kind": "trade",
@@ -20467,16 +20467,6 @@
    "region": "US"
   },
   {
-   "alias": "Osurnia",
-   "generic": "Betamethasone dipropionate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1514",
-   "region": "US"
-  },
-  {
    "alias": "Betavet",
    "generic": "Betamethasone dipropionate",
    "matched": true,
@@ -20487,7 +20477,7 @@
    "region": "US"
   },
   {
-   "alias": "GentaVed",
+   "alias": "Osurnia",
    "generic": "Betamethasone dipropionate",
    "matched": true,
    "kind": "trade",
@@ -20507,16 +20497,6 @@
    "region": "US"
   },
   {
-   "alias": "Del-Beta",
-   "generic": "Betamethasone dipropionate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1514",
-   "region": "US"
-  },
-  {
    "alias": "Taclonex",
    "generic": "Betamethasone dipropionate",
    "matched": true,
@@ -20527,7 +20507,17 @@
    "region": "US"
   },
   {
-   "alias": "Diprolene",
+   "alias": "Del-Beta",
+   "generic": "Betamethasone dipropionate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1514",
+   "region": "US"
+  },
+  {
+   "alias": "GentaVed",
    "generic": "Betamethasone dipropionate",
    "matched": true,
    "kind": "trade",
@@ -20538,6 +20528,16 @@
   },
   {
    "alias": "Gentacalm",
+   "generic": "Betamethasone dipropionate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1514",
+   "region": "US"
+  },
+  {
+   "alias": "Diprolene",
    "generic": "Betamethasone dipropionate",
    "matched": true,
    "kind": "trade",
@@ -20587,7 +20587,7 @@
    "region": "US"
   },
   {
-   "alias": "Clobex",
+   "alias": "Clodan",
    "generic": "Clobetasol propionate",
    "matched": true,
    "kind": "trade",
@@ -20597,7 +20597,7 @@
    "region": "US"
   },
   {
-   "alias": "Clodan",
+   "alias": "Clobex",
    "generic": "Clobetasol propionate",
    "matched": true,
    "kind": "trade",
@@ -20647,7 +20647,7 @@
    "region": "US"
   },
   {
-   "alias": "Klentz",
+   "alias": "Sinuva",
    "generic": "Mometasone furoate",
    "matched": true,
    "kind": "trade",
@@ -20667,7 +20667,17 @@
    "region": "US"
   },
   {
-   "alias": "Sinuva",
+   "alias": "Klentz",
+   "generic": "Mometasone furoate",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 30145",
+   "region": "US"
+  },
+  {
+   "alias": "Nasonex",
    "generic": "Mometasone furoate",
    "matched": true,
    "kind": "trade",
@@ -20697,7 +20707,7 @@
    "region": "US"
   },
   {
-   "alias": "Nasonex",
+   "alias": "Ryaltris",
    "generic": "Mometasone furoate",
    "matched": true,
    "kind": "trade",
@@ -20708,16 +20718,6 @@
   },
   {
    "alias": "Simplera",
-   "generic": "Mometasone furoate",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 30145",
-   "region": "US"
-  },
-  {
-   "alias": "Ryaltris",
    "generic": "Mometasone furoate",
    "matched": true,
    "kind": "trade",
@@ -20757,16 +20757,6 @@
    "region": "US"
   },
   {
-   "alias": "Ionil T",
-   "generic": "Coal tar",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 2635",
-   "region": "US"
-  },
-  {
    "alias": "Scytera",
    "generic": "Coal tar",
    "matched": true,
@@ -20777,7 +20767,7 @@
    "region": "US"
   },
   {
-   "alias": "Medicasp",
+   "alias": "Ionil T",
    "generic": "Coal tar",
    "matched": true,
    "kind": "trade",
@@ -20788,6 +20778,16 @@
   },
   {
    "alias": "Balnetar",
+   "generic": "Coal tar",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 2635",
+   "region": "US"
+  },
+  {
+   "alias": "Medicasp",
    "generic": "Coal tar",
    "matched": true,
    "kind": "trade",
@@ -20953,16 +20953,6 @@
    "ref": "RxCUI 29365"
   },
   {
-   "alias": "Pellix",
-   "generic": "Calcipotriol",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 29365",
-   "region": "US"
-  },
-  {
    "alias": "Attero",
    "generic": "Calcipotriol",
    "matched": true,
@@ -20973,7 +20963,7 @@
    "region": "US"
   },
   {
-   "alias": "Sorilux",
+   "alias": "Pellix",
    "generic": "Calcipotriol",
    "matched": true,
    "kind": "trade",
@@ -20994,6 +20984,16 @@
   },
   {
    "alias": "Dovonex",
+   "generic": "Calcipotriol",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 29365",
+   "region": "US"
+  },
+  {
+   "alias": "Sorilux",
    "generic": "Calcipotriol",
    "matched": true,
    "kind": "trade",
@@ -21043,7 +21043,7 @@
    "region": "US"
   },
   {
-   "alias": "Phexxi",
+   "alias": "Encore",
    "generic": "Lactic acid",
    "matched": true,
    "kind": "trade",
@@ -21053,7 +21053,7 @@
    "region": "US"
   },
   {
-   "alias": "Encore",
+   "alias": "Phexxi",
    "generic": "Lactic acid",
    "matched": true,
    "kind": "trade",
@@ -21073,7 +21073,27 @@
    "region": "US"
   },
   {
+   "alias": "Amlactin",
+   "generic": "Lactic acid",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 114202",
+   "region": "US"
+  },
+  {
    "alias": "Astri-UC",
+   "generic": "Lactic acid",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 114202",
+   "region": "US"
+  },
+  {
+   "alias": "Lactinol",
    "generic": "Lactic acid",
    "matched": true,
    "kind": "trade",
@@ -21103,17 +21123,7 @@
    "region": "US"
   },
   {
-   "alias": "Amlactin",
-   "generic": "Lactic acid",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 114202",
-   "region": "US"
-  },
-  {
-   "alias": "Lactinol",
+   "alias": "Extraneal",
    "generic": "Lactic acid",
    "matched": true,
    "kind": "trade",
@@ -21143,26 +21153,6 @@
    "region": "US"
   },
   {
-   "alias": "Extraneal",
-   "generic": "Lactic acid",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 114202",
-   "region": "US"
-  },
-  {
-   "alias": "Ionosol-MB",
-   "generic": "Lactic acid",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 114202",
-   "region": "US"
-  },
-  {
    "alias": "Atrac-Tain",
    "generic": "Lactic acid",
    "matched": true,
@@ -21174,6 +21164,16 @@
   },
   {
    "alias": "Lac-Hydrin",
+   "generic": "Lactic acid",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 114202",
+   "region": "US"
+  },
+  {
+   "alias": "Ionosol-MB",
    "generic": "Lactic acid",
    "matched": true,
    "kind": "trade",
@@ -21259,16 +21259,6 @@
    "region": "US"
   },
   {
-   "alias": "PEDIARIX",
-   "generic": "Recombinant acellular Pertussis vaccine (aP)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 798302",
-   "region": "US"
-  },
-  {
    "alias": "Daptacel",
    "generic": "Recombinant acellular Pertussis vaccine (aP)",
    "matched": true,
@@ -21289,7 +21279,7 @@
    "region": "US"
   },
   {
-   "alias": "Infanrix",
+   "alias": "PEDIARIX",
    "generic": "Recombinant acellular Pertussis vaccine (aP)",
    "matched": true,
    "kind": "trade",
@@ -21300,6 +21290,16 @@
   },
   {
    "alias": "Boostrix",
+   "generic": "Recombinant acellular Pertussis vaccine (aP)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 798302",
+   "region": "US"
+  },
+  {
+   "alias": "Infanrix",
    "generic": "Recombinant acellular Pertussis vaccine (aP)",
    "matched": true,
    "kind": "trade",
@@ -21327,7 +21327,7 @@
    "ref": "RxCUI 797752"
   },
   {
-   "alias": "Twinrix",
+   "alias": "Vaxelis",
    "generic": "Hepatitis B vaccine (HB)",
    "matched": true,
    "kind": "trade",
@@ -21337,7 +21337,7 @@
    "region": "US"
   },
   {
-   "alias": "Vaxelis",
+   "alias": "Twinrix",
    "generic": "Hepatitis B vaccine (HB)",
    "matched": true,
    "kind": "trade",
@@ -21405,7 +21405,7 @@
    "ref": "RxCUI 762817"
   },
   {
-   "alias": "Priorix",
+   "alias": "ProQuad",
    "generic": "Rubella vaccine",
    "matched": true,
    "kind": "trade",
@@ -21415,7 +21415,7 @@
    "region": "US"
   },
   {
-   "alias": "ProQuad",
+   "alias": "Priorix",
    "generic": "Rubella vaccine",
    "matched": true,
    "kind": "trade",
@@ -21493,16 +21493,6 @@
    "region": "US"
   },
   {
-   "alias": "PEDIARIX",
-   "generic": "Tetanus vaccine (Tetanus toxoid)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 798306",
-   "region": "US"
-  },
-  {
    "alias": "Daptacel",
    "generic": "Tetanus vaccine (Tetanus toxoid)",
    "matched": true,
@@ -21523,7 +21513,7 @@
    "region": "US"
   },
   {
-   "alias": "Infanrix",
+   "alias": "PEDIARIX",
    "generic": "Tetanus vaccine (Tetanus toxoid)",
    "matched": true,
    "kind": "trade",
@@ -21543,7 +21533,7 @@
    "region": "US"
   },
   {
-   "alias": "Quadracel",
+   "alias": "Infanrix",
    "generic": "Tetanus vaccine (Tetanus toxoid)",
    "matched": true,
    "kind": "trade",
@@ -21553,13 +21543,13 @@
    "region": "US"
   },
   {
-   "alias": "Propoven",
-   "generic": "Propofol",
+   "alias": "Quadracel",
+   "generic": "Tetanus vaccine (Tetanus toxoid)",
    "matched": true,
    "kind": "trade",
    "lang": "en",
    "maker": "",
-   "ref": "RxCUI 8782",
+   "ref": "RxCUI 798306",
    "region": "US"
   },
   {
@@ -21573,7 +21563,7 @@
    "region": "US"
   },
   {
-   "alias": "Propovan",
+   "alias": "Propoven",
    "generic": "Propofol",
    "matched": true,
    "kind": "trade",
@@ -21593,6 +21583,16 @@
    "region": "US"
   },
   {
+   "alias": "Propovan",
+   "generic": "Propofol",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 8782",
+   "region": "US"
+  },
+  {
    "alias": "Amidate",
    "generic": "Etomidate",
    "matched": true,
@@ -21603,7 +21603,7 @@
    "region": "US"
   },
   {
-   "alias": "Ketaset",
+   "alias": "Ketalar",
    "generic": "Ketamine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -21613,7 +21613,7 @@
    "region": "US"
   },
   {
-   "alias": "Ketalar",
+   "alias": "Ketaset",
    "generic": "Ketamine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -21673,16 +21673,6 @@
    "region": "US"
   },
   {
-   "alias": "Petrem",
-   "generic": "Sevoflurane",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 36453",
-   "region": "US"
-  },
-  {
    "alias": "Ultane",
    "generic": "Sevoflurane",
    "matched": true,
@@ -21693,7 +21683,7 @@
    "region": "US"
   },
   {
-   "alias": "SevoFlo",
+   "alias": "Petrem",
    "generic": "Sevoflurane",
    "matched": true,
    "kind": "trade",
@@ -21704,6 +21694,16 @@
   },
   {
    "alias": "Sojourn",
+   "generic": "Sevoflurane",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 36453",
+   "region": "US"
+  },
+  {
+   "alias": "SevoFlo",
    "generic": "Sevoflurane",
    "matched": true,
    "kind": "trade",
@@ -21751,7 +21751,7 @@
    "ref": "RxCUI 10154"
   },
   {
-   "alias": "Quelicin",
+   "alias": "Anectine",
    "generic": "Suxamethonium chloride (Succinylcholine chloride)",
    "matched": true,
    "kind": "trade",
@@ -21761,7 +21761,7 @@
    "region": "US"
   },
   {
-   "alias": "Anectine",
+   "alias": "Quelicin",
    "generic": "Suxamethonium chloride (Succinylcholine chloride)",
    "matched": true,
    "kind": "trade",
@@ -21871,46 +21871,6 @@
    "region": "US"
   },
   {
-   "alias": "Qbrexza",
-   "generic": "Glycopyrronium bromide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1546438",
-   "region": "US"
-  },
-  {
-   "alias": "Lonhala",
-   "generic": "Glycopyrronium bromide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1546438",
-   "region": "US"
-  },
-  {
-   "alias": "Glycate",
-   "generic": "Glycopyrronium bromide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1546438",
-   "region": "US"
-  },
-  {
-   "alias": "Cuvposa",
-   "generic": "Glycopyrronium bromide",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1546438",
-   "region": "US"
-  },
-  {
    "alias": "Prevduo",
    "generic": "Glycopyrronium bromide",
    "matched": true,
@@ -21921,7 +21881,37 @@
    "region": "US"
   },
   {
+   "alias": "Robinul",
+   "generic": "Glycopyrronium bromide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1546438",
+   "region": "US"
+  },
+  {
    "alias": "Breztri",
+   "generic": "Glycopyrronium bromide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1546438",
+   "region": "US"
+  },
+  {
+   "alias": "Qbrexza",
+   "generic": "Glycopyrronium bromide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1546438",
+   "region": "US"
+  },
+  {
+   "alias": "Cuvposa",
    "generic": "Glycopyrronium bromide",
    "matched": true,
    "kind": "trade",
@@ -21951,7 +21941,17 @@
    "region": "US"
   },
   {
-   "alias": "Robinul",
+   "alias": "Glycate",
+   "generic": "Glycopyrronium bromide",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1546438",
+   "region": "US"
+  },
+  {
+   "alias": "Lonhala",
    "generic": "Glycopyrronium bromide",
    "matched": true,
    "kind": "trade",
@@ -22021,7 +22021,7 @@
    "region": "US"
   },
   {
-   "alias": "Foille",
+   "alias": "StingX",
    "generic": "Benzocaine",
    "matched": true,
    "kind": "trade",
@@ -22031,7 +22031,7 @@
    "region": "US"
   },
   {
-   "alias": "StingX",
+   "alias": "Foille",
    "generic": "Benzocaine",
    "matched": true,
    "kind": "trade",
@@ -22061,16 +22061,6 @@
    "region": "US"
   },
   {
-   "alias": "Orabase",
-   "generic": "Benzocaine",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1399",
-   "region": "US"
-  },
-  {
    "alias": "Anbesol",
    "generic": "Benzocaine",
    "matched": true,
@@ -22081,27 +22071,7 @@
    "region": "US"
   },
   {
-   "alias": "Topicale",
-   "generic": "Benzocaine",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1399",
-   "region": "US"
-  },
-  {
-   "alias": "Anacaine",
-   "generic": "Benzocaine",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1399",
-   "region": "US"
-  },
-  {
-   "alias": "Lanacane",
+   "alias": "Orabase",
    "generic": "Benzocaine",
    "matched": true,
    "kind": "trade",
@@ -22121,16 +22091,6 @@
    "region": "US"
   },
   {
-   "alias": "Fire Out",
-   "generic": "Benzocaine",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1399",
-   "region": "US"
-  },
-  {
    "alias": "Medicone",
    "generic": "Benzocaine",
    "matched": true,
@@ -22141,7 +22101,37 @@
    "region": "US"
   },
   {
-   "alias": "Benzodent",
+   "alias": "Topicale",
+   "generic": "Benzocaine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1399",
+   "region": "US"
+  },
+  {
+   "alias": "Fire Out",
+   "generic": "Benzocaine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1399",
+   "region": "US"
+  },
+  {
+   "alias": "Lanacane",
+   "generic": "Benzocaine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1399",
+   "region": "US"
+  },
+  {
+   "alias": "Anacaine",
    "generic": "Benzocaine",
    "matched": true,
    "kind": "trade",
@@ -22152,6 +22142,16 @@
   },
   {
    "alias": "Benzo-Jel",
+   "generic": "Benzocaine",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1399",
+   "region": "US"
+  },
+  {
+   "alias": "Cetacaine",
    "generic": "Benzocaine",
    "matched": true,
    "kind": "trade",
@@ -22211,16 +22211,6 @@
    "region": "US"
   },
   {
-   "alias": "Posimir",
-   "generic": "Bupivacaine hydrochloride",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 1815",
-   "region": "US"
-  },
-  {
    "alias": "Exparel",
    "generic": "Bupivacaine hydrochloride",
    "matched": true,
@@ -22231,7 +22221,7 @@
    "region": "US"
   },
   {
-   "alias": "Marcaine",
+   "alias": "Posimir",
    "generic": "Bupivacaine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -22252,6 +22242,16 @@
   },
   {
    "alias": "Xaracoll",
+   "generic": "Bupivacaine hydrochloride",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 1815",
+   "region": "US"
+  },
+  {
+   "alias": "Marcaine",
    "generic": "Bupivacaine hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -22375,7 +22375,7 @@
    "ref": "RxCUI 1546424"
   },
   {
-   "alias": "Ustell",
+   "alias": "Uribel",
    "generic": "Methylene blue (Methylthioninium chloride)",
    "matched": true,
    "kind": "trade",
@@ -22395,17 +22395,7 @@
    "region": "US"
   },
   {
-   "alias": "Uribel",
-   "generic": "Methylene blue (Methylthioninium chloride)",
-   "matched": true,
-   "kind": "trade",
-   "lang": "en",
-   "maker": "",
-   "ref": "RxCUI 6878",
-   "region": "US"
-  },
-  {
-   "alias": "Hyophen",
+   "alias": "Ustell",
    "generic": "Methylene blue (Methylthioninium chloride)",
    "matched": true,
    "kind": "trade",
@@ -22425,6 +22415,16 @@
    "region": "US"
   },
   {
+   "alias": "Hyophen",
+   "generic": "Methylene blue (Methylthioninium chloride)",
+   "matched": true,
+   "kind": "trade",
+   "lang": "en",
+   "maker": "",
+   "ref": "RxCUI 6878",
+   "region": "US"
+  },
+  {
    "alias": "Uro-Blue",
    "generic": "Methylene blue (Methylthioninium chloride)",
    "matched": true,
@@ -22435,7 +22435,7 @@
    "region": "US"
   },
   {
-   "alias": "Phosphasal",
+   "alias": "Provayblue",
    "generic": "Methylene blue (Methylthioninium chloride)",
    "matched": true,
    "kind": "trade",
@@ -22445,7 +22445,7 @@
    "region": "US"
   },
   {
-   "alias": "Provayblue",
+   "alias": "Phosphasal",
    "generic": "Methylene blue (Methylthioninium chloride)",
    "matched": true,
    "kind": "trade",
@@ -22563,7 +22563,7 @@
    "region": "US"
   },
   {
-   "alias": "Bunavail",
+   "alias": "Kloxxado",
    "generic": "Naloxone hydrochloride",
    "matched": true,
    "kind": "trade",
@@ -22573,7 +22573,7 @@
    "region": "US"
   },
   {
-   "alias": "Kloxxado",
+   "alias": "Bunavail",
    "generic": "Naloxone hydrochloride",
    "matched": true,
    "kind": "trade",
