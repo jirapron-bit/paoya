@@ -274,7 +274,7 @@ function MedFormFields({ form, setForm }) {
 // popup เพิ่ม/แก้ไขยาประจำ (ไม่ส่ง item = เพิ่มใหม่)
 const EMPTY_MED_FORM = { name: '', nickname: '', dosage: '', time: '', dailyDose: '1', doseAmount: '1', reminderTimes: [], totalCapacity: '30', stock: '' };
 // initial = ค่าเริ่มต้นตอนเพิ่มจากหน้าอื่น (เช่น หน้ารายละเอียดยา / ผลสแกน) { name, dosage, nickname, photo }
-function MedFormModal({ item, initial, title, onSave, onClose }) {
+function MedFormModal({ item, initial, title, onSave, onMerge, onClose }) {
   const [form, setForm] = useState(item ? {
     name: item.name, nickname: item.nickname || '', dosage: item.dosage || '', time: item.time || '', dailyDose: String(item.dailyDose),
     doseAmount: String(item.doseAmount ?? 1), reminderTimes: item.reminderTimes || [],
@@ -293,7 +293,7 @@ function MedFormModal({ item, initial, title, onSave, onClose }) {
       await onSave(allowDuplicate ? Object.assign({}, form, { allowDuplicate: true }) : form);
       onClose();
     } catch (err) {
-      if (err.status === 409 && err.data?.duplicate) setDuplicate(err.message);
+      if (err.status === 409 && err.data?.duplicate) setDuplicate({ message: err.message, detail: err.data.duplicateDetail || '', item: err.data.duplicate });
       else toast(err.message, 'error');
     } finally { setBusy(false); }
   };
@@ -304,8 +304,15 @@ function MedFormModal({ item, initial, title, onSave, onClose }) {
         <MedFormFields form={form} setForm={(f) => { setDuplicate(null); setForm(f); }} />
         {duplicate && (
           <div className="rounded-2xl p-3 space-y-2" style={{ background: '#FFFBEB', border: '1.5px solid #FCD34D' }} role="alert">
-            <p className="text-sm font-bold text-amber-900 flex items-center gap-1.5"><Icon name="alert-triangle" className="w-4 h-4" /> {duplicate}</p>
-            <p className="text-xs text-amber-800">ไม่ต้องเพิ่มซ้ำ ถ้าเป็นยาตัวเดิม (แก้ไขเวลาเตือนหรือจำนวนเม็ดได้ที่รายการเดิม) เพิ่มซ้ำเฉพาะกรณีเป็นคนละขนาด/คนละวิธีกิน</p>
+            <p className="text-sm font-bold text-amber-900 flex items-start gap-1.5"><Icon name="alert-triangle" className="w-4 h-4 flex-shrink-0 mt-0.5" /> {duplicate.message}</p>
+            {duplicate.detail && <p className="text-xs text-amber-800">{duplicate.detail}</p>}
+            <p className="text-xs text-amber-800">ถ้าเป็นยาตัวเดิม เลือก “รวมกับรายการเดิม” (ระบบเพิ่มเวลากิน/รูป/ชื่อที่เรียกที่ยังไม่มีให้) เพิ่มซ้ำเฉพาะกรณีเป็นคนละขนาด/คนละวิธีกิน</p>
+            <Button type="button" className="w-full" disabled={busy} onClick={async () => {
+              setBusy(true);
+              try { await (onMerge || mergeIntoMed)(duplicate.item, form); onClose(); } catch (err) { toast(err.message, 'error'); } finally { setBusy(false); }
+            }}>
+              <Icon name="check" className="w-4 h-4" /> รวมกับรายการเดิม
+            </Button>
             <div className="grid grid-cols-2 gap-2">
               <Button type="button" variant="ghost" onClick={onClose}>ไม่เพิ่ม</Button>
               <Button type="button" variant="outline" disabled={busy} onClick={() => save(true)}>เพิ่มซ้ำอยู่ดี</Button>
@@ -319,6 +326,31 @@ function MedFormModal({ item, initial, title, onSave, onClose }) {
       </form>
     </Modal>
   );
+}
+
+// รวมข้อมูลยาที่จะเพิ่ม เข้ากับรายการเดิมที่ซ้ำ: เก็บของเดิมไว้ เติมเฉพาะช่องที่ว่าง + รวมเวลากิน + ใส่รูปถ้าเดิมยังไม่มี
+async function mergeIntoMed(existing, form) {
+  const pick = (a, b) => (a !== undefined && a !== null && String(a).trim() !== '' ? a : b);
+  const times = [...new Set([...(existing.reminderTimes || []), ...(form.reminderTimes || [])])].sort();
+  const body = {
+    name: existing.name,
+    nickname: pick(existing.nickname, form.nickname),
+    dosage: pick(existing.dosage, form.dosage),
+    time: pick(existing.time, form.time),
+    dailyDose: existing.dailyDose,
+    doseAmount: existing.doseAmount,
+    reminderTimes: times,
+    totalCapacity: existing.totalCapacity,
+    stock: existing.stock || Number(form.stock) || 0,
+  };
+  const res = await api.put(`/meds/${existing.id}`, body);
+  let item = res.item;
+  if (form.photo && !existing.photoVersion) {
+    try { const r = await api.put(`/meds/${existing.id}/photo`, { image: form.photo }); item = { ...item, photoVersion: r.photoVersion }; } catch { /* ไม่เป็นไร */ }
+  }
+  toast('รวมกับรายการเดิมแล้ว ไม่ได้เพิ่มซ้ำ');
+  window.dispatchEvent(new Event('paoya:doses-changed'));
+  return item;
 }
 
 // บันทึกยาประจำใหม่จากหน้าอื่น (หน้ารายละเอียดยา / ผลสแกน) พร้อมรูป
@@ -367,6 +399,37 @@ function useMedCommonNames(items) {
   return map;
 }
 
+// แจ้งเตือนยาที่น่าจะซ้ำกันในรายการ (เช่น เพิ่มเองครั้งหนึ่ง + เพิ่มจากการสแกนอีกครั้ง)
+function DuplicateMedsBanner({ items, names, onDelete }) {
+  const [groups, setGroups] = useState([]);
+  const key = items.map((m) => `${m.id}:${m.name}`).join('|');
+  useEffect(() => {
+    if (items.length < 2) { setGroups([]); return; }
+    api.get('/meds/duplicates').then((r) => setGroups(r.groups || [])).catch(() => setGroups([]));
+  }, [key]);
+  if (!groups.length) return null;
+  const title = (m) => (m.nickname && m.nickname !== m.name ? m.nickname : names[m.name]?.commonName || m.name);
+  return (
+    <div className="rounded-2xl p-3.5 space-y-2.5" style={{ background: '#FFFBEB', border: '1.5px solid #FCD34D' }}>
+      <p className="text-sm font-bold text-amber-900 flex items-center gap-1.5"><Icon name="alert-triangle" className="w-4 h-4" /> พบยาที่อาจซ้ำกัน</p>
+      <p className="text-xs text-amber-800">รายการเหล่านี้เป็นตัวยาเดียวกัน ถ้าไม่ได้ตั้งใจกินคนละขนาด ให้ลบรายการที่ไม่ใช้ออก จะได้ไม่เตือนซ้ำและนับยาถูกต้อง</p>
+      {groups.map((g, gi) => (
+        <div key={gi} className="bg-white rounded-xl border border-amber-200 divide-y divide-amber-100">
+          {g.map((m) => (
+            <div key={m.id} className="flex items-center gap-2 px-3 py-2">
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-bold text-gray-800 truncate">{title(m)}</p>
+                <p className="text-[11px] text-gray-500 truncate">{m.name}{m.dosage ? ` • ${m.dosage}` : ''} • {m.reminderTimes?.length ? m.reminderTimes.join(', ') : 'ไม่ได้ตั้งเวลา'}</p>
+              </div>
+              <button onClick={() => onDelete(m)} className="text-xs font-bold text-red-600 px-2.5 py-1.5 rounded-lg border border-red-200 hover:bg-red-50 whitespace-nowrap">ลบอันนี้</button>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function MedsTab({ records, openMedicine }) {
   const [editing, setEditing] = useState(null); // null = ปิด, 'new' = เพิ่มใหม่, หรือรายการที่กำลังแก้
   const [confirmDel, setConfirmDel] = useState(null);
@@ -405,6 +468,8 @@ function MedsTab({ records, openMedicine }) {
       <Button onClick={() => setEditing('new')} className="w-full py-3.5 text-base flex items-center justify-center gap-2 shadow-md">
         <Icon name="plus-circle" className="w-5 h-5" /> เพิ่มยาประจำ
       </Button>
+
+      <DuplicateMedsBanner items={records.items} names={names} onDelete={(item) => setConfirmDel(item)} />
 
       {withReminders.length > 0 && <CalendarReminderCard />}
 
@@ -452,7 +517,9 @@ function MedsTab({ records, openMedicine }) {
 
       {editing && (
         <MedFormModal item={editing === 'new' ? null : editing}
-          onSave={(data) => save(editing === 'new' ? null : editing.id, data)} onClose={() => setEditing(null)} />
+          onSave={(data) => save(editing === 'new' ? null : editing.id, data)}
+          onMerge={async (existing, form) => { const item = await mergeIntoMed(existing, form); records.replace(item); }}
+          onClose={() => setEditing(null)} />
       )}
 
       {confirmDel && (

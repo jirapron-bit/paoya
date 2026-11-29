@@ -31,6 +31,24 @@ const resources = {
       { field: 'reminder_times', key: 'reminderTimes', parse: parseTimes, out: (v) => parseJSON(v, []) },
       { field: 'dose_amount', key: 'doseAmount', parse: (v) => num(v, { min: 0.25, max: 20, fallback: 1 }) },
     ],
+    // กันเพิ่มยาซ้ำ: ดูทั้งชื่อทางการ (ตัดชื่อเกลือ เช่น hydrochloride ออก), ชื่อไทย/ชื่อที่เรียก และบอกเวลากินที่ซ้ำกัน
+    // ผู้ใช้ยังเลือกเพิ่มซ้ำได้ (allowDuplicate) เช่น ยาเดียวกันคนละขนาด
+    beforeCreate: (v, userId, body, toJSON) => {
+      if (body?.allowDuplicate === true) return;
+      const dup = findDuplicateMed(userId, v);
+      if (!dup) return;
+      const m = dup.row;
+      const label = m.nickname && m.nickname !== m.name ? `${m.nickname} (${m.name})` : m.name;
+      const times = parseJSON(m.reminder_times, []);
+      const newTimes = JSON.parse(v.reminder_times);
+      const sameTimes = times.filter((t) => newTimes.includes(t));
+      const detail = [
+        dup.reason,
+        times.length ? `เวลากินเดิม ${times.join(', ')} น.` : 'ยังไม่ได้ตั้งเวลากิน',
+        sameTimes.length ? `(เวลาซ้ำกัน ${sameTimes.join(', ')} น.)` : '',
+      ].filter(Boolean).join(' • ');
+      throw new HttpError(409, `มี ${label}${m.dosage ? ` ${m.dosage}` : ''} อยู่ในยาประจำแล้ว`, { duplicate: toJSON(m), duplicateDetail: detail });
+    },
     // ไม่ส่งตัวรูปมาในรายการ (หนัก) ส่งแค่เลขเวอร์ชัน แล้วให้หน้าเว็บโหลดรูปจาก /api/meds/:id/photo?v=...
     extraOut: (row) => ({ photoVersion: row.photo ? row.photo_at || 1 : null }),
     // ถ้าตั้งเวลาเตือนไว้ ให้คำนวณ "วันละกี่เม็ด" จาก ครั้งละ x จำนวนเวลา
@@ -86,7 +104,7 @@ const resources = {
   },
 };
 
-function makeRouter({ table, order, fields, finalize = (v) => v, extraOut = () => ({}) }) {
+function makeRouter({ table, order, fields, finalize = (v) => v, extraOut = () => ({}), beforeCreate = () => {} }) {
   const router = express.Router();
   const toJSON = (row) => {
     const out = { id: row.id };
@@ -115,6 +133,7 @@ function makeRouter({ table, order, fields, finalize = (v) => v, extraOut = () =
 
   router.post('/', (req, res) => {
     const v = parseBody(req.body);
+    beforeCreate(v, req.userId, req.body, toJSON);
     const cols = Object.keys(v);
     const { lastInsertRowid } = db.prepare(
       `INSERT INTO ${table} (user_id, ${cols.join(', ')}) VALUES (?, ${cols.map(() => '?').join(', ')})`
@@ -187,6 +206,49 @@ built.meds.router.get('/:id/photo', (req, res) => {
   res.set('Content-Type', 'image/jpeg');
   res.set('Cache-Control', 'private, max-age=31536000, immutable'); // URL มี ?v= เปลี่ยนเมื่อเปลี่ยนรูป
   res.send(Buffer.from(med.photo, 'base64'));
+});
+
+// ---------- ตรวจยาซ้ำ ----------
+// คำที่เป็นแค่ "รูปเกลือ/รูปแบบ" ของยา ไม่ใช่ตัวยา (Cetirizine hydrochloride = Cetirizine dihydrochloride)
+const SALT_WORDS = new Set(['hydrochloride', 'dihydrochloride', 'hcl', 'sodium', 'potassium', 'maleate', 'besilate', 'besylate',
+  'sulfate', 'sulphate', 'tartrate', 'acetate', 'hydrobromide', 'trihydrate', 'monohydrate', 'dihydrate', 'calcium', 'magnesium',
+  'fumarate', 'citrate', 'mesylate', 'mesilate', 'succinate', 'bisulfate', 'phosphate', 'bromide', 'chloride', 'nitrate',
+  'tab', 'tablet', 'tablets', 'cap', 'capsule', 'capsules', 'mg', 'syrup']);
+// ชื่อยา → คีย์ของตัวยา เช่น "Norethisterone 5mg" → "norethisterone", "ยาพารา" → "paracetamol"
+function drugKey(name) {
+  const thai = resolveThaiName(name);
+  const n = String(thai ? thai.name : name || '').toLowerCase().replace(/\([^)]*\)/g, ' ');
+  const words = n.split(/[^a-z0-9\u0E00-\u0E7F-]+/).filter((w) => w && !/^\d/.test(w));
+  const core = words.filter((w) => !SALT_WORDS.has(w));
+  return (core[0] || words[0] || '').trim();
+}
+const sameText = (a, b) => a && b && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+function findDuplicateMed(userId, v, exceptId = 0) {
+  const key = drugKey(v.name);
+  const nickKey = v.nickname ? drugKey(v.nickname) : '';
+  const meds = db.prepare('SELECT * FROM my_meds WHERE user_id = ? AND id != ?').all(userId, exceptId);
+  for (const m of meds) {
+    const mKey = drugKey(m.name);
+    if (key && key === mKey) return { row: m, reason: 'เป็นตัวยาเดียวกัน' };
+    if (sameText(v.nickname, m.nickname) || sameText(v.nickname, m.name) || sameText(v.name, m.nickname)) {
+      return { row: m, reason: 'ชื่อที่เรียกซ้ำกัน' };
+    }
+    if (nickKey && nickKey === mKey) return { row: m, reason: 'เป็นตัวยาเดียวกัน' };
+  }
+  return null;
+}
+
+// รายการยาที่น่าจะซ้ำกันในยาประจำที่มีอยู่แล้ว: GET /api/meds/duplicates
+built.meds.router.get('/duplicates', (req, res) => {
+  const meds = db.prepare('SELECT * FROM my_meds WHERE user_id = ? ORDER BY id').all(req.userId);
+  const groups = new Map();
+  for (const m of meds) {
+    const k = drugKey(m.name);
+    if (!k) continue;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(built.meds.toJSON(m));
+  }
+  res.json({ groups: [...groups.values()].filter((g) => g.length > 1) });
 });
 
 // ชื่อที่คนทั่วไปเรียก (จากข้อมูลยาที่ AI เคยสรุปเก็บไว้) ใช้แสดงในรายการเตือนกินยา
